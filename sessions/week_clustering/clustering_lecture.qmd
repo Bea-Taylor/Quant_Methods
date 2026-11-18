@@ -1,9 +1,9 @@
 ---
 title: "Clustering analysis"
 author: 
-  - name: "Huanfa Chen"
-email: "huanfa.chen@ucl.ac.uk"
-date-as-string: "29th November 2025"
+  - name: "Bea Taylor"
+email: "beatrice.taylor@ucl.ac.uk"
+date-as-string: "15th December 2026"
 from: markdown+emoji
 other: "CASA0007 Quantitative Methods"
 format:
@@ -30,11 +30,16 @@ Looked at:
 
 # This week 
 
-## Objectives
+## Learning Objectives
+By the end of this lecture you should be able to:
 
-- Understand the motivation and principle of clustering analysis.
-- Understand K-Means and hierarchical clustering.
-- Interpret the results of clustering analysis.
+::: {.incremental}
+1. Explain the motivation and principle of clustering analysis.
+2. Understand K-Means and hierarchical clustering.
+3. Interpret the results of clustering analysis.
+:::
+
+# Context & Motivation
 
 ## What is clustering
 
@@ -42,25 +47,37 @@ Looked at:
 - A *cluster* is a group of similar data points
 
 <div style="text-align:center;">
-  <img src="images/clustering_illustration.png" alt="clusering_illustration" style="max-width:80%;">
-  <div style="font-size:0.8em; color: #555; margin-top:4px;">
-    Image credit: 
-  </div>
+  <img src="images/clustering_example.png" alt="clusering_illustration" style="max-width:80%;">
 </div>
 
 ## Motivation of clustering
 
 - Discover groups of similar data points
+  - Items within a cluster are more similar to each other (intra-cluster) than to items in other clusters (inter-cluster). 
+  - Identifies shared characteristics that might not be obvious from inspecting the data 
 - Assist visualisation
+
+## Applications of clustering 
+
+1. **Recommendation algorithms** related films/tv shows are clustered together to identify new recommendations. 
+2. **Document analysis** after applying natural language processing (NLP) text documents are grouped according to shared patterns. 
+3. **City planning** shared characteristics of housing or buildings are identified to facilitate better city planning. 
+ 
+[Bhatia, P. (2026). Clustering. In Machine Learning with Python: Principles and Practical Techniques (pp. 611–698). Chapter, Cambridge: Cambridge University Press.]{style="font-size:0.6em; color:#555;"}
 
 ## Examples of clustering - Booth map
 
 <div style="text-align:center;">
   <img src="images/Booth_map.jpg" alt="LOAC" style="max-width:80%;">
-  <div style="font-size:0.8em; color: #555; margin-top:4px;">
-    Image credit: https://booth.lse.ac.uk/map
-  </div>
 </div>
+
+[https://booth.lse.ac.uk/map](https://booth.lse.ac.uk/map)
+
+:::{.notes}
+Charles Booth - philanthropist interested in helping London's poor. Maybe not the way we'd approach it today - the grouping was primarily along economic lines, but also had a moral element 'criminal classes'. Creating these maps from 1880-1900. 
+
+More recent criticism of the sepcific colour palette used - makes poverty look like a tumour or disease to be eradicated. 
+:::
 
 ## Examples of clustering - London Output Area Classification
 
@@ -69,10 +86,11 @@ Looked at:
 
 <div style="text-align:center;">
   <img src="images/LOAC.jpg" alt="LOAC" style="max-width:60%;">
-  <div style="font-size:0.8em; color: #555; margin-top:4px;">
-    Image credit: https://mapmaker.geods.ac.uk/
-  </div>
 </div>
+
+[https://mapmaker.geods.ac.uk/](https://mapmaker.geods.ac.uk/)
+
+# The algorithm 
 
 ## Process of conducting clustering analysis
 
@@ -84,7 +102,8 @@ Looked at:
 - Finalise the clustering model
 :::
 
-# K-Means
+# Algorithm 1: K-Means
+[In K-means *n* inputs are clustered into *k* clusters based on their features, by minimising the sum of squared distances.]{style="color:#49a0c4"} 
 
 ## Steps {.nostretch}
 
@@ -97,46 +116,95 @@ Looked at:
 :::
 
 ::: {.column width="60%"}
-Iterative process (*Expectation-Maximisation algorithm*)
+Iterative process using Expectation-Maximisation.
 
-- Place k centroids [randomly]{style="color:blue"} within space
+- Place k centroids [randomly]{style="color:#e16fca"} within space
 - Assign data points to nearest centroid
-- Recalculate centroids as the new [mean]{style="color:blue"} of the cluster
+- Recalculate centroids as the new [mean]{style="color:#e16fca"} of the cluster
 - Continue until centroid assignments no longer change
 
 :::
 ::::
 
-## Implications of *centroid as mean of data points in a cluster*
+## Implications of K-means 
+
+Since K-means identifies the cluster *centroid as mean of data points in a cluster*: 
 
 ::: {.incremental}
 - K-Means is incapable of handling categorical variables, as we can't calculate the mean of a categorical variable
-- K-Means is *sensitive* to outliers, as an outlier significantly impacts the mean of a dataset
+- K-Means is sensitive to outliers, as an outlier significantly impacts the mean of a dataset
 :::
 
-## Problems with K-Means and solutions
+## Problems and solutions
 
 ::: {.incremental}
 
-- Sensitive to outliers [(solution: use another clustering method, or remove outliers)]{style="color:blue"}
-- Incapable of handling categorical variables [(solution: k-modes or k-prototypes)]{style="color:blue"}
-- Requires knowledge of the number of clusters (*k*), which we may not know in advance [(solution: Elbow method to find *k*)]{style="color:blue"}
-- Sensitive to centroid initialisation, which can lead to poor solutions [(solution: try multiple random initialisation and pick up the best one; initialise centroid based on data distribution)]{style="color:blue"}
+- Sensitive to outliers 
+  - **Solution** use another clustering method, or remove outliers
+- Incapable of handling categorical variables 
+  - **Solution** k-modes or k-prototypes
+- Requires knowledge of the number of clusters (*k*), which we may not know in advance 
+  - **Solution** use elbow method to find *k*
+- Sensitive to centroid initialisation, which can lead to poor solutions 
+  - **Solution** try multiple random initialisation and pick up the best one; initialise centroid based on data distribution
 
 :::
 
-## K-Means implementation in *sklearn*
+## Python implementation 
 
-- class sklearn.cluster.KMeans(n_clusters=8, *, [init='k-means++']{style="color:blue"}, [n_init='auto']{style="color:blue"}, max_iter=300, tol=0.0001, verbose=0, random_state=None, copy_x=True, algorithm='lloyd')
-- By default, this function uses *init='kmeans++'*, which selects initial cluster centroids using sampling based on an empirical probability distribution of the points’ contribution to the overall inertia
+:::: columns
 
-## K-Means implementation in *sklearn*: output
+::: {.column width="50%"}
 
-- cluster_centers_: ndarray of shape (n_clusters, n_features). Coordinates of cluster centers.
-- labels_: ndarray of shape (n_samples,). Labels of each point
-- [inertia_]{style="color:blue"}: float. [Sum of squared distances of samples to their closest cluster center]{style="color:blue"}, weighted by the sample weights if provided.
-- n_iter_: int. Number of iterations run.
-- n_features_in_: int. Number of features seen during fit.
+<div style="text-align:center;">
+  <img src="images/scikit-learn-logo-without-subtitle.svg" alt="Skleanr logo" style="max-width:80%;">
+</div>
+
+:::
+
+::: {.column width="50%"}
+The go to package for classical machine learning algorithms is scikit-learn (sklearn) 
+
+ - open source
+ - built on basic libraries 
+ - tools for regression, dimensionality reduction and clustering 
+
+:::
+::::
+
+
+## K-Means implementation in *sklearn*: input
+
+```python
+import sklearn 
+
+# data 
+X = pd.read_csv('path/to/data')
+
+# set input parameters 
+km = sklearn.cluster.KMeans(n_clusters=8, *, init='k-means++', n_init='auto', 
+    max_iter=300, tol=0.0001, verbose=0, random_state=None, copy_x=True, 
+    algorithm='lloyd')
+
+# apply clustering to the data 
+km.fit(X)
+```
+
+- note: `init='kmeans++'`{.python}
+- This selects initial cluster centroids using sampling based on an empirical probability distribution of the points’ contribution to the overall inertia
+
+## K-Means implementation in *sklearn*: output {.smaller}
+
+- `cluster_centers_`{.python} 
+  - ndarray of shape (n_clusters, n_features) - coordinates of cluster centers.
+- `labels_`{.python} 
+  - ndarray of shape (n_samples,). Labels of each point
+- `inertia_`{.python}
+  - float. Sum of squared distances of samples to their closest cluster center, weighted by the sample weights if provided.
+- `n_iter_`{.python}
+  - int. Number of iterations run.
+- `n_features_in_`{.python}
+  - int. Number of features seen during fit.
 
 ## Selecting K
 
@@ -152,15 +220,16 @@ Iterative process (*Expectation-Maximisation algorithm*)
   </div>
 </div>
 
-# Hierarchical clustering
+# Algorithm 2: Hierarchical clustering
+[Hierarchical clustering builds clusters based on similarities between inputs based on a tree-type structure.]{style="color:#49a0c4"} 
 
 ## Definition
+Two ways of hierarchical clustering:
 
-- Two ways of hierarchical clustering
-  - [*agglomerative*]{style="color:blue"}: bottom-up; begin with one cluster per data point and gradually merge into larger clusters.
-  - *divisive*: top-down; begin with one big cluster and gradually split into smaller clusters 
+1. **agglomerative** bottom-up; begin with one cluster per data point and gradually merge into larger clusters.
+2. **divisive** top-down; begin with one big cluster and gradually split into smaller clusters. 
 
-## Process
+## Steps
 - Start with every point in its own cluster
 - Merge points according to a linkage criterion (or distance)
 - Compute centroid of new clusters
@@ -169,9 +238,11 @@ Iterative process (*Expectation-Maximisation algorithm*)
 ## Advantage of hierarchical clustering
 
 - No prior knowledge of data required
-- Users can choose the level in a hierarchy structure or use Elbow methosd (similar to K-Means)
+- Users can choose the level in a hierarchy structure or use Elbow method (similar to K-Means)
 
-## Linkage criterion (distance between two clusters)
+## Parameters
+
+These are the linkage criterion (distance between two clusters)
 
 - **ward**: to minimizes the variance of the clusters being merged (default setting for sklearn *AgglomerativeClustering*)
 - **average**: the average of the distances of each data points of the two clusters
@@ -179,6 +250,8 @@ Iterative process (*Expectation-Maximisation algorithm*)
 - **single**: the minimum of the distances between all observations of the two sets
 
 ## Example of hierarchical clustering
+
+
 
 <div style="text-align:center;">
   <img src="images/hierarchical_illustration_step1.png" alt="roseplot" style="max-width:120%;">
@@ -203,22 +276,73 @@ Iterative process (*Expectation-Maximisation algorithm*)
 </div>
 
 
+# Clustering to address research questions 
+
+## Quiz
+
+From the [Planning London Datahub](https://www.london.gov.uk/programmes-strategies/planning/digital-planning/planning-london-datahub) I have a dataset of all housing in London with 20 features. True or false, is clustering a suitable method for the following?
+
+::: {.incremental}
+1. I want to understand what common types of development there are. 
+2. I want to predict a development's size in square metres from its other features.
+3. I want to reduce the number of variables.
+4. I want to identify outliers.
+:::
+
+## Answers {.smaller}
+
+From the [Planning London Datahub](https://www.london.gov.uk/programmes-strategies/planning/digital-planning/planning-london-datahub) I have a dataset of all housing developments in London with 20 features. True or false: is clustering a suitable method for each of the following?
+
+::: {.incremental}
+1. I want to understand what common types of development there are. \
+  [**True**: finding natural groupings is the classic use of clustering.]{style="color:#49a0c4"} 
+2. I want to predict a development's size in square metres from its other features. \
+  [**False**: that's supervised learning (regression), as there is a target variable.]{style="color:#49a0c4"} 
+3. I want to reduce the number of variables. \
+  [**False**: that's dimensionality reduction (e.g. PCA), not grouping observations.]{style="color:#49a0c4"} 
+4. I want to identify outliers. \
+  [**True**: outliers are the points left unassigned to any cluster (noise). Using hierarchical clustering you could read an outlier off of the dendogram, or use an alternative clustering algorithm such as DBSCAN which explicitly identifies outliers.]{style="color:#49a0c4"} 
+:::
+
 # Interpreting clustering (clustering method-agnostic)
 
 ## Cluster centroid as representative
+
+:::: columns
+
+::: {.column width="60%"}
+
 <div style="text-align:center;">
   <img src="images/kmeans_cluster_centroid_roseplot.png" alt="roseplot" style="max-width:100%;">
   <div style="font-size:0.8em; color: #555; margin-top:4px;">
   </div>
 </div>
 
+:::
+
+::: {.column width="40%"}
+
+- schools dataset 
+- cluster centroid for each feature 
+- dominant features of each cluster 
+- might assign more descriptive names to clusters 
+
+:::
+::::
+
+
+
 ## Mapping
+
+
 <div style="text-align:center;">
-  <img src="images/kmeans_cluster_mapping.png" alt="elbow" style="max-width:100%;">
+  <img src="images/kmeans_cluster_mapping.png" alt="Map of london schools coloured by cluster assignmnet" style="max-width:100%;">
   <div style="font-size:0.8em; color: #555; margin-top:4px;">
-    To check if schools belonging to a cluster are geographically clustered
+    To check if schools belonging to a cluster are geographically clustered. 
   </div>
 </div>
+
+# Summary 
 
 ## Key takeaways 
 
@@ -228,4 +352,4 @@ Iterative process (*Expectation-Maximisation algorithm*)
 
 ## Practical 
 - The practical will focus on clustering analysis of the school data.
-- Have you questions prepared! 
+- Have your questions prepared! 
