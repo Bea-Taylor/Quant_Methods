@@ -730,8 +730,15 @@ $1 - `r sprintf("%.3f", exp(g1))` = `r sprintf("%.2f", 1 - exp(g1))`$ —
 num <- function(x, fmt = "%.2f") gsub("-", "−", sprintf(fmt, x))
 ```
 
-Because that is literally what it is. **Work out the odds for two schools, and
-divide.** Our model, from a few slides back:
+Because that is literally what it is. An **odds ratio** is one set of odds
+**divided by** another:
+
+$$\text{odds ratio} = \frac{\text{odds for a school with Progress 8 of } x+1}{\text{odds for a school with Progress 8 of } x}$$
+
+::: {style="font-size: 0.85em"}
+So we need some odds to divide. **This slide works them out; the next one does
+the dividing.** Our model, from a few slides back:
+:::
 
 $$\log(\text{odds}) = `r sprintf("%.2f", g0)` + (`r sprintf("%.2f", g1)` \times x)$$
 
@@ -751,17 +758,20 @@ So put three values of $x$ through it, one step at a time:
 | **−1** | `r num(g1)` × (−1) = **`r num(-g1, "%+.2f")`** | `r num(g0)` + (`r num(-g1, "%+.2f")`) = **`r num(g0 - g1)`** | **`r num(exp(g0 - g1), "%.4f")`** |
 | **0** | `r num(g1)` × (0) = **0.00** | `r num(g0)` + (0.00) = **`r num(g0)`** | **`r num(exp(g0), "%.4f")`** |
 | **+1** | `r num(g1)` × (+1) = **`r num(g1, "%+.2f")`** | `r num(g0)` + (`r num(g1, "%+.2f")`) = **`r num(g0 + g1)`** | **`r num(exp(g0 + g1), "%.4f")`** |
+
+Three schools, each **one Progress 8 point apart**, and the odds for each. Now
+we can divide.
 :::
 
 ## And now divide {.smaller transition="convex-in none-out" transition-speed="fast"}
 
-Take the **odds** column from that table and divide each row by the one above
-it:
+Take the **odds** column from that table and divide each school's odds by the
+odds of the school **one point below it**:
 
 ::: {style="font-size: 0.95em"}
-$$\frac{`r sprintf("%.4f", exp(g0))`}{`r sprintf("%.4f", exp(g0 - g1))`} = `r sprintf("%.3f", exp(g1))`
+$$\underbrace{\frac{`r sprintf("%.4f", exp(g0))`}{`r sprintf("%.4f", exp(g0 - g1))`}}_{\text{odds at 0}\ \div\ \text{odds at }-1} = `r sprintf("%.3f", exp(g1))`
 \qquad
-\frac{`r sprintf("%.4f", exp(g0 + g1))`}{`r sprintf("%.4f", exp(g0))`} = `r sprintf("%.3f", exp(g1))`$$
+\underbrace{\frac{`r sprintf("%.4f", exp(g0 + g1))`}{`r sprintf("%.4f", exp(g0))`}}_{\text{odds at }+1\ \div\ \text{odds at 0}} = `r sprintf("%.3f", exp(g1))`$$
 :::
 
 . . .
