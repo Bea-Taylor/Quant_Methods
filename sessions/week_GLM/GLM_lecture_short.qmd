@@ -1060,6 +1060,54 @@ Anything whose interval crosses **1** is doing nothing detectable. Note
 how much work Progress 8 is doing compared with everything else.
 :::
 
+# Break — 10 minutes {#break background-color="#4e3c56"}
+
+::: {style="text-align:center;"}
+<div id="break-timer" title="Click to restart"
+     style="font-size:3.2em; font-weight:700; color:white; cursor:pointer;
+            font-variant-numeric:tabular-nums; margin:0.4em 0;">10:00</div>
+:::
+
+::: {style="font-size:0.75em; color:white;"}
+**Part 1 — done:** why OLS fails on a yes/no, the link function, and how to
+read a logistic model as odds ratios.
+
+**Part 2 — after the break:** is the model any good? Does it fit, and does it
+make good decisions?
+:::
+
+```{=html}
+<script>
+(function () {
+  var total = 10 * 60, left = total, timer = null;
+  function show() {
+    var el = document.getElementById("break-timer");
+    if (!el) return;
+    var m = Math.floor(left / 60), s = left % 60;
+    el.textContent = left > 0 ? m + ":" + (s < 10 ? "0" : "") + s : "Back to it!";
+  }
+  function start() {
+    clearInterval(timer); left = total; show();
+    timer = setInterval(function () {
+      left = Math.max(0, left - 1); show();
+      if (left === 0) clearInterval(timer);
+    }, 1000);
+  }
+  function hook() {
+    // The countdown starts when the break slide comes up, and keeps running if
+    // you step away from it; clicking the clock starts it again from 10:00.
+    Reveal.on("slidechanged", function (e) {
+      if (e.currentSlide.id === "break" && timer === null) start();
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target.id === "break-timer") start();
+    });
+  }
+  window.addEventListener("load", hook);
+})();
+</script>
+```
+
 ## How do you score a model like this? {.smaller transition="convex-in none-out" transition-speed="fast"}
 
 For three weeks we judged models with **R²** — the share of the variation in
