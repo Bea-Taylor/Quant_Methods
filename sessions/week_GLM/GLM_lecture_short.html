@@ -746,7 +746,11 @@ P8MEA       -2.698673 0.13672741 -19.73761  1.025074e-86</code></pre>
 </section>
 <section id="why-it-is-called-a-ratio" class="slide level2 smaller" data-transition="convex-in none-out" data-transition-speed="fast">
 <h2>Why it is called a <em>ratio</em></h2>
-<p>Because that is literally what it is. <strong>Work out the odds for two schools, and divide.</strong> Our model, from a few slides back:</p>
+<p>Because that is literally what it is. An <strong>odds ratio</strong> is one set of odds <strong>divided by</strong> another:</p>
+<p><span class="math display">\[\text{odds ratio} = \frac{\text{odds for a school with Progress 8 of } x+1}{\text{odds for a school with Progress 8 of } x}\]</span></p>
+<div style="font-size: 0.85em">
+<p>So we need some odds to divide. <strong>This slide works them out; the next one does the dividing.</strong> Our model, from a few slides back:</p>
+</div>
 <p><span class="math display">\[\log(\text{odds}) = -2.32 + (-2.70 \times x)\]</span></p>
 <div style="font-size: 0.85em">
 <p>where <strong><span class="math inline">\(x\)</span> is the school’s Progress 8 score</strong> — the only thing that changes from school to school. −2.32 is the <strong>intercept</strong> and −2.70 is the <strong>coefficient on Progress 8</strong>; both stay put.</p>
@@ -790,16 +794,17 @@ P8MEA       -2.698673 0.13672741 -19.73761  1.025074e-86</code></pre>
 </tr>
 </tbody>
 </table>
+<p>Three schools, each <strong>one Progress 8 point apart</strong>, and the odds for each. Now we can divide.</p>
 </div>
 </div>
 </section>
 <section id="and-now-divide" class="slide level2 smaller" data-transition="convex-in none-out" data-transition-speed="fast">
 <h2>And now divide</h2>
-<p>Take the <strong>odds</strong> column from that table and divide each row by the one above it:</p>
+<p>Take the <strong>odds</strong> column from that table and divide each school’s odds by the odds of the school <strong>one point below it</strong>:</p>
 <div style="font-size: 0.95em">
-<p><span class="math display">\[\frac{0.0979}{1.4552} = 0.067
+<p><span class="math display">\[\underbrace{\frac{0.0979}{1.4552}}_{\text{odds at 0}\ \div\ \text{odds at }-1} = 0.067
 \qquad
-\frac{0.0066}{0.0979} = 0.067\]</span></p>
+\underbrace{\frac{0.0066}{0.0979}}_{\text{odds at }+1\ \div\ \text{odds at 0}} = 0.067\]</span></p>
 </div>
 <div class="fragment">
 <div style="font-size: 0.95em">
@@ -1072,6 +1077,49 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <div style="font-size: 0.8em">
 <p>Anything whose interval crosses <strong>1</strong> is doing nothing detectable. Note how much work Progress 8 is doing compared with everything else.</p>
 </div>
+</section></section>
+<section>
+<section id="break" class="title-slide slide level1 center" data-background-color="#4e3c56">
+<h1>Break — 10 minutes</h1>
+<div style="text-align:center;">
+<div id="break-timer" title="Click to restart" style="font-size:3.2em; font-weight:700; color:white; cursor:pointer;
+            font-variant-numeric:tabular-nums; margin:0.4em 0;">
+10:00
+</div>
+</div>
+<div style="font-size:0.75em; color:white;">
+<p><strong>Part 1 — done:</strong> why OLS fails on a yes/no, the link function, and how to read a logistic model as odds ratios.</p>
+<p><strong>Part 2 — after the break:</strong> is the model any good? Does it fit, and does it make good decisions?</p>
+</div>
+<script>
+(function () {
+  var total = 10 * 60, left = total, timer = null;
+  function show() {
+    var el = document.getElementById("break-timer");
+    if (!el) return;
+    var m = Math.floor(left / 60), s = left % 60;
+    el.textContent = left > 0 ? m + ":" + (s < 10 ? "0" : "") + s : "Back to it!";
+  }
+  function start() {
+    clearInterval(timer); left = total; show();
+    timer = setInterval(function () {
+      left = Math.max(0, left - 1); show();
+      if (left === 0) clearInterval(timer);
+    }, 1000);
+  }
+  function hook() {
+    // The countdown starts when the break slide comes up, and keeps running if
+    // you step away from it; clicking the clock starts it again from 10:00.
+    Reveal.on("slidechanged", function (e) {
+      if (e.currentSlide.id === "break" && timer === null) start();
+    });
+    document.addEventListener("click", function (e) {
+      if (e.target.id === "break-timer") start();
+    });
+  }
+  window.addEventListener("load", hook);
+})();
+</script>
 </section>
 <section id="how-do-you-score-a-model-like-this" class="slide level2 smaller" data-transition="convex-in none-out" data-transition-speed="fast">
 <h2>How do you score a model like this?</h2>
@@ -1259,7 +1307,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 <section id="the-pseudo-r²s" class="slide level2 smaller" data-transition="convex-in none-out" data-transition-speed="fast">
 <h2>The pseudo-R²s</h2>
-<p>People badly want an R², so several substitutes exist. The two you will meet in software output:</p>
+<p>People (like me!) badly want an R², so several substitutes exist. The two you will meet in software output:</p>
 <div style="font-size: 0.95em">
 <p><strong>Cox &amp; Snell</strong> — built from the likelihood ratio between your model and the null model. For us: <strong>0.183</strong>.</p>
 </div>
@@ -1378,8 +1426,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </section>
-<section id="one-trap-worth-knowing-about" class="slide level2" data-transition="convex-in none-out" data-transition-speed="fast">
-<h2>One trap worth knowing about</h2>
+<section id="a-warning-for-python-heads" class="slide level2" data-transition="convex-in none-out" data-transition-speed="fast">
+<h2>A warning for Python-heads</h2>
 <div style="font-size: 0.95em">
 <p>Fit with <code>smf.logit()</code> instead of <code>smf.glm()</code> and Python <em>does</em> hand you a <code>.prsquared</code>. It is tempting. <strong>Do not assume it is the one we just calculated.</strong></p>
 </div>
@@ -1407,13 +1455,13 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </section>
-<section id="and-how-much-to-trust-them" class="slide level2 smaller" data-transition="convex-in none-out" data-transition-speed="fast">
-<h2>…and how much to trust them</h2>
+<section id="should-we-trust-pseudo-r²s" class="slide level2 smaller" data-transition="convex-in none-out" data-transition-speed="fast">
+<h2>Should we trust pseudo-R²s?</h2>
 <div style="font-size: 0.95em">
-<p>Report them if the journal or the marker expects them — but know what you are saying.</p>
+<p>Report them if you wish — but know what you are saying.</p>
 <ul>
-<li class="fragment"><strong>They are not “variance explained”.</strong> Nothing here is variance. The name is borrowed, and the interpretation does not come with it</li>
-<li class="fragment"><strong>They are not comparable across datasets</strong>, and barely across models. A Nagelkerke of 0.32 is not “half as good” as one of 0.64</li>
+<li class="fragment"><strong>They are not “variance explained”.</strong> Nothing here is variance. The R² name is borrowed, and the interpretation does not come with it</li>
+<li class="fragment"><strong>Pseudo-R²s are not comparable across datasets</strong>, and barely across models. A Nagelkerke of 0.32 is not “half as good” as one of 0.64</li>
 <li class="fragment"><strong>There is no accepted threshold</strong> for a good one. Values that would be embarrassing in OLS are routine here</li>
 </ul>
 </div>
@@ -1433,21 +1481,24 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p>Everything in this section applies to <strong>any model you will ever fit</strong> — the OLS models from Vol 1 and 2, the mixed effects models from Vol 3, and every machine learning method you go on to meet.</p>
 <div class="fragment">
 <div style="font-size: 0.95em">
-<p><strong>What transfers, unchanged:</strong></p>
+<p><strong>What we can do, unchanged, in all these models:</strong></p>
 <ul>
 <li><strong>Hold data back.</strong> Fit on some, judge on the rest. A model marked on its own training data flatters itself, whatever kind of model it is</li>
 <li><strong>Compare against a baseline.</strong> Never ask <em>“is this good?”</em> — ask <em>“is this better than the dumbest thing I could have done?”</em></li>
-<li><strong>Fit and prediction are different questions.</strong> A model can describe this data well and still be useless on the next school</li>
+<li><strong>Fit and prediction are different questions.</strong> A model can describe <strong><em>this data</em></strong> well and still be useless on the next school or with a different but related dataset</li>
 </ul>
 </div>
 </div>
 </section>
 <section id="but-the-scoreboard-changes" class="slide level2 smaller" data-transition="convex-in none-out" data-transition-speed="fast">
 <h2>…but the scoreboard changes</h2>
-<p><strong>What does <em>not</em> transfer is how you keep score.</strong> Accuracy, the confusion matrix and AUC all need a <strong>categorical</strong> outcome — none of them means anything if you are predicting a number.</p>
+<ul>
+<li><strong>How you keep the score changes and depends on the model</strong></li>
+<li>Accuracy, the confusion matrix and AUC all need a <strong>categorical</strong> outcome — none of them means anything if you are predicting a number.</li>
+</ul>
 <div class="fragment">
 <div style="font-size: 0.95em">
-<p>Swap the outcome type and you swap the metric:</p>
+<p>Swap the outcome type and you swap the model-scoring metric:</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -1523,11 +1574,13 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <section id="overfitting" class="slide level2" data-transition="convex-in none-out" data-transition-speed="fast">
 <h2>Overfitting</h2>
 <div style="font-size: 0.95em">
-<p>The red model did not learn the <strong>pattern</strong>. It learned the <strong>noise</strong> — the particular wobbles of the particular fifteen points it was handed, which the next fifteen do not share.</p>
+<ul>
+<li>The red model did not learn the <strong>pattern</strong>. It learned the <strong>noise</strong> — the particular wobbles of the particular fifteen points it was handed, which the next fifteen do not share.</li>
+</ul>
 </div>
 <div class="fragment">
 <div style="font-size: 0.95em">
-<p>And here is the uncomfortable part. <strong>You can always make the fit better.</strong> Add a predictor, add an interaction, add a squared term — the fit to the data in front of you never gets worse. Push it far enough and you reach error 0.00, like the red line.</p>
+<p><strong>WARNING - You can always make the fit better.</strong> - Add a predictor, add an interaction, add a squared term — the fit to the data in front of you never gets worse. Push it far enough and you reach error 0.00, like the red line.</p>
 </div>
 </div>
 <div class="fragment">
@@ -1650,7 +1703,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <div class="fragment">
 <div class="fragment" style="font-size: 1.15em; color: #C94C4C">
-<p><strong>Now watch.</strong></p>
+<p><strong>BUT… Now watch.</strong></p>
 </div>
 </div>
 </section>
@@ -1666,10 +1719,15 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 <div style="font-size: 0.92em">
-<p>A model that makes <strong>the same prediction every single time</strong> scores 85.3%. Ours beats it by <strong>0.9 percentage points</strong>.</p>
+<ul>
+<li>A model that makes <strong>the same prediction every single time</strong> scores 85.3%. Ours beats it by <strong>0.9 percentage points</strong>.</li>
+</ul>
 </div>
 <div style="font-size: 0.8em">
-<p><strong>And that red bar is a model you have already met.</strong> <code>glm(below_good ~ 1)</code> fits an intercept and nothing else, so it predicts the base rate — 0.151 — for every school. Under 0.5, so it answers “not below Good” to all of them. Its deviance is the <strong>null deviance</strong> (1883) from the fit section: R has been fitting this model for you every time you call <code>glm()</code>.</p>
+<ul>
+<li><strong>And that red bar is a model you have already met: the null model.</strong></li>
+<li><code>glm(below_good ~ 1)</code> fits an intercept and nothing else, so it predicts the base rate — 0.151 — for every school. Under 0.5, so it answers “not below Good” to all of them. Its deviance is the <strong>null deviance</strong> (1883) from the fit section: R has been fitting this model for you every time you call <code>glm()</code>.</li>
+</ul>
 </div>
 </section>
 <section id="step-4-why-accuracy-lied-to-us" class="slide level2 smaller" data-transition="convex-in none-out" data-transition-speed="fast">
@@ -1791,7 +1849,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <div class="fragment">
 <div style="font-size: 0.95em">
-<p>Remember accuracy said this model was barely better than useless. <strong>It ranks well; we were just reading it at the wrong cut-off.</strong></p>
+<p>Remember accuracy alone said this model was barely better than useless. <strong>Looking at the AUC tells a different story - it ranks well; we were just reading it at the wrong cut-off.</strong></p>
 </div>
 </div>
 </section>
@@ -1861,7 +1919,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <div class="fragment">
 <div class="fragment" style="font-size: 1.05em; color: #C94C4C">
-<p><strong>The model cannot tell you which of those matters more. You have to.</strong></p>
+<p><strong>The model cannot tell you which of those matters more. You have to make the decision depending on your context.</strong></p>
 </div>
 </div>
 </section></section>
@@ -2090,7 +2148,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <div class="fragment">
 <div style="background-color:#2e6260; color:white; padding:9px; border-radius:5px; font-size:0.9em;">
-<p><strong>In one line: a decent ranking device, and a poor labelling device.</strong> Those are different claims, and the deck spent an hour on why.</p>
+<p><strong>In one line: a decent ranking device, and a poor labelling device.</strong> Refer back to this slide deck if you need reminding why.</p>
 </div>
 </div>
 </section>
