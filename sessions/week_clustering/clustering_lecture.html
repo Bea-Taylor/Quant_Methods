@@ -13,7 +13,7 @@
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
-  <meta name="author" content="Huanfa Chen">
+  <meta name="author" content="Bea Taylor">
   <title>Quantitative Methods – Clustering analysis</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -38,6 +38,71 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-50bc5dbd4e6112eda73857acb04a6f15.css">
   <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -151,9 +216,9 @@
 <h1 class="title">Clustering analysis</h1>
 
 
-<p><span style="margin:0px; font-weight:700;" class="author">Huanfa Chen</span> - huanfa.chen@ucl.ac.uk </p>
+<p><span style="margin:0px; font-weight:700;" class="author">Bea Taylor</span> - beatrice.taylor@ucl.ac.uk </p>
 
-<p style="opacity: 0.8">29th November 2025</p>
+<p style="opacity: 0.8">15th December 2026</p>
 
 <p style="opacity:0.8;">CASA0007 Quantitative Methods</p>
 
@@ -174,13 +239,19 @@
 <h1>This week</h1>
 
 </section>
-<section id="objectives" class="slide level2">
-<h2>Objectives</h2>
-<ul>
-<li>Understand the motivation and principle of clustering analysis.</li>
-<li>Understand K-Means and hierarchical clustering.</li>
-<li>Interpret the results of clustering analysis.</li>
-</ul>
+<section id="learning-objectives" class="slide level2">
+<h2>Learning Objectives</h2>
+<p>By the end of this lecture you should be able to:</p>
+<ol type="1">
+<li class="fragment">Explain the motivation and principle of clustering analysis.</li>
+<li class="fragment">Understand K-Means and hierarchical clustering.</li>
+<li class="fragment">Interpret the results of clustering analysis.</li>
+</ol>
+</section></section>
+<section>
+<section id="context-motivation" class="title-slide slide level1 center">
+<h1>Context &amp; Motivation</h1>
+
 </section>
 <section id="what-is-clustering" class="slide level2">
 <h2>What is clustering</h2>
@@ -189,27 +260,49 @@
 <li>A <em>cluster</em> is a group of similar data points</li>
 </ul>
 <div style="text-align:center;">
-<img src="images/clustering_illustration.png" alt="clusering_illustration" style="max-width:80%;">
-<div style="font-size:0.8em; color: #555; margin-top:4px;">
-<pre><code>Image credit: </code></pre>
-</div>
+<p><img src="images/clustering_example.png" alt="clusering_illustration" style="max-width:80%;"></p>
 </div>
 </section>
 <section id="motivation-of-clustering" class="slide level2">
 <h2>Motivation of clustering</h2>
 <ul>
-<li>Discover groups of similar data points</li>
+<li>Discover groups of similar data points
+<ul>
+<li>Items within a cluster are more similar to each other (intra-cluster) than to items in other clusters (inter-cluster).</li>
+<li>Identifies shared characteristics that might not be obvious from inspecting the data</li>
+</ul></li>
 <li>Assist visualisation</li>
 </ul>
+</section>
+<section id="applications-of-clustering" class="slide level2">
+<h2>Applications of clustering</h2>
+<ol type="1">
+<li><strong>Recommendation algorithms</strong> related films/tv shows are clustered together to identify new recommendations.</li>
+<li><strong>Document analysis</strong> after applying natural language processing (NLP) text documents are grouped according to shared patterns.</li>
+<li><strong>City planning</strong> shared characteristics of housing or buildings are identified to facilitate better city planning.</li>
+</ol>
+<p><span style="font-size:0.6em; color:#555;">Bhatia, P. (2026). Clustering. In Machine Learning with Python: Principles and Practical Techniques (pp.&nbsp;611–698). Chapter, Cambridge: Cambridge University Press.</span></p>
 </section>
 <section id="examples-of-clustering---booth-map" class="slide level2">
 <h2>Examples of clustering - Booth map</h2>
 <div style="text-align:center;">
-<img src="images/Booth_map.jpg" alt="LOAC" style="max-width:80%;">
-<div style="font-size:0.8em; color: #555; margin-top:4px;">
-<pre><code>Image credit: https://booth.lse.ac.uk/map</code></pre>
+<p><img src="images/Booth_map.jpg" alt="LOAC" style="max-width:80%;"></p>
 </div>
-</div>
+<p><a href="https://booth.lse.ac.uk/map">https://booth.lse.ac.uk/map</a></p>
+<aside class="notes">
+<p>Charles Booth - philanthropist interested in helping London’s poor. Maybe not the way we’d approach it today - the grouping was primarily along economic lines, but also had a moral element ‘criminal classes’. Creating these maps from 1880-1900.</p>
+<p>More recent criticism of the sepcific colour palette used - makes poverty look like a tumour or disease to be eradicated.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="examples-of-clustering---london-output-area-classification" class="slide level2">
 <h2>Examples of clustering - London Output Area Classification</h2>
@@ -218,11 +311,14 @@
 <li>Clusters have obvious spatial patterns but aren’t spatially connected</li>
 </ul>
 <div style="text-align:center;">
-<img src="images/LOAC.jpg" alt="LOAC" style="max-width:60%;">
-<div style="font-size:0.8em; color: #555; margin-top:4px;">
-<pre><code>Image credit: https://mapmaker.geods.ac.uk/</code></pre>
+<p><img src="images/LOAC.jpg" alt="LOAC" style="max-width:60%;"></p>
 </div>
-</div>
+<p><a href="https://mapmaker.geods.ac.uk/">https://mapmaker.geods.ac.uk/</a></p>
+</section></section>
+<section>
+<section id="the-algorithm" class="title-slide slide level1 center">
+<h1>The algorithm</h1>
+
 </section>
 <section id="process-of-conducting-clustering-analysis" class="slide level2">
 <h2>Process of conducting clustering analysis</h2>
@@ -235,9 +331,9 @@
 </ul>
 </section></section>
 <section>
-<section id="k-means" class="title-slide slide level1 center">
-<h1>K-Means</h1>
-
+<section id="algorithm-1-k-means" class="title-slide slide level1 center">
+<h1>Algorithm 1: K-Means</h1>
+<p><span style="color:#49a0c4">In K-means <em>n</em> inputs are clustered into <em>k</em> clusters based on their features, by minimising the sum of squared distances.</span></p>
 </section>
 <section id="steps" class="slide level2 nostretch">
 <h2>Steps</h2>
@@ -245,46 +341,102 @@
 <div class="column" style="width:40%;">
 <p><a href="images/kmeans_iterations.gif" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="images/kmeans_iterations.gif"></a></p>
 </div><div class="column" style="width:60%;">
-<p>Iterative process (<em>Expectation-Maximisation algorithm</em>)</p>
+<p>Iterative process using Expectation-Maximisation.</p>
 <ul>
-<li>Place k centroids <span style="color:blue">randomly</span> within space</li>
+<li>Place k centroids <span style="color:#e16fca">randomly</span> within space</li>
 <li>Assign data points to nearest centroid</li>
-<li>Recalculate centroids as the new <span style="color:blue">mean</span> of the cluster</li>
+<li>Recalculate centroids as the new <span style="color:#e16fca">mean</span> of the cluster</li>
 <li>Continue until centroid assignments no longer change</li>
 </ul>
 </div></div>
 </section>
-<section id="implications-of-centroid-as-mean-of-data-points-in-a-cluster" class="slide level2">
-<h2>Implications of <em>centroid as mean of data points in a cluster</em></h2>
+<section id="implications-of-k-means" class="slide level2">
+<h2>Implications of K-means</h2>
+<p>Since K-means identifies the cluster <em>centroid as mean of data points in a cluster</em>:</p>
 <ul>
 <li class="fragment">K-Means is incapable of handling categorical variables, as we can’t calculate the mean of a categorical variable</li>
-<li class="fragment">K-Means is <em>sensitive</em> to outliers, as an outlier significantly impacts the mean of a dataset</li>
+<li class="fragment">K-Means is sensitive to outliers, as an outlier significantly impacts the mean of a dataset</li>
 </ul>
 </section>
-<section id="problems-with-k-means-and-solutions" class="slide level2">
-<h2>Problems with K-Means and solutions</h2>
+<section id="problems-and-solutions" class="slide level2">
+<h2>Problems and solutions</h2>
 <ul>
-<li class="fragment">Sensitive to outliers <span style="color:blue">(solution: use another clustering method, or remove outliers)</span></li>
-<li class="fragment">Incapable of handling categorical variables <span style="color:blue">(solution: k-modes or k-prototypes)</span></li>
-<li class="fragment">Requires knowledge of the number of clusters (<em>k</em>), which we may not know in advance <span style="color:blue">(solution: Elbow method to find <em>k</em>)</span></li>
-<li class="fragment">Sensitive to centroid initialisation, which can lead to poor solutions <span style="color:blue">(solution: try multiple random initialisation and pick up the best one; initialise centroid based on data distribution)</span></li>
-</ul>
-</section>
-<section id="k-means-implementation-in-sklearn" class="slide level2">
-<h2>K-Means implementation in <em>sklearn</em></h2>
+<li class="fragment">Sensitive to outliers
 <ul>
-<li>class sklearn.cluster.KMeans(n_clusters=8, *, <span style="color:blue">init=‘k-means++’</span>, <span style="color:blue">n_init=‘auto’</span>, max_iter=300, tol=0.0001, verbose=0, random_state=None, copy_x=True, algorithm=‘lloyd’)</li>
-<li>By default, this function uses <em>init=‘kmeans++’</em>, which selects initial cluster centroids using sampling based on an empirical probability distribution of the points’ contribution to the overall inertia</li>
+<li class="fragment"><strong>Solution</strong> use another clustering method, or remove outliers</li>
+</ul></li>
+<li class="fragment">Incapable of handling categorical variables
+<ul>
+<li class="fragment"><strong>Solution</strong> k-modes or k-prototypes</li>
+</ul></li>
+<li class="fragment">Requires knowledge of the number of clusters (<em>k</em>), which we may not know in advance
+<ul>
+<li class="fragment"><strong>Solution</strong> use elbow method to find <em>k</em></li>
+</ul></li>
+<li class="fragment">Sensitive to centroid initialisation, which can lead to poor solutions
+<ul>
+<li class="fragment"><strong>Solution</strong> try multiple random initialisation and pick up the best one; initialise centroid based on data distribution</li>
+</ul></li>
 </ul>
 </section>
-<section id="k-means-implementation-in-sklearn-output" class="slide level2">
+<section id="python-implementation" class="slide level2">
+<h2>Python implementation</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div style="text-align:center;">
+<p><img src="images/scikit-learn-logo-without-subtitle.svg" alt="Skleanr logo" style="max-width:80%;"></p>
+</div>
+</div><div class="column" style="width:50%;">
+<p>The go to package for classical machine learning algorithms is scikit-learn (sklearn)</p>
+<ul>
+<li>open source</li>
+<li>built on basic libraries</li>
+<li>tools for regression, dimensionality reduction and clustering</li>
+</ul>
+</div></div>
+</section>
+<section id="k-means-implementation-in-sklearn-input" class="slide level2">
+<h2>K-Means implementation in <em>sklearn</em>: input</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> sklearn </span>
+<span id="cb1-2"><a aria-label="2"></a></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="co"># data </span></span>
+<span id="cb1-4"><a aria-label="4"></a>X <span class="op">=</span> pd.read_csv(<span class="st">'path/to/data'</span>)</span>
+<span id="cb1-5"><a aria-label="5"></a></span>
+<span id="cb1-6"><a aria-label="6"></a><span class="co"># set input parameters </span></span>
+<span id="cb1-7"><a aria-label="7"></a>km <span class="op">=</span> sklearn.cluster.KMeans(n_clusters<span class="op">=</span><span class="dv">8</span>, <span class="op">*</span>, init<span class="op">=</span><span class="st">'k-means++'</span>, n_init<span class="op">=</span><span class="st">'auto'</span>, </span>
+<span id="cb1-8"><a aria-label="8"></a>    max_iter<span class="op">=</span><span class="dv">300</span>, tol<span class="op">=</span><span class="fl">0.0001</span>, verbose<span class="op">=</span><span class="dv">0</span>, random_state<span class="op">=</span><span class="va">None</span>, copy_x<span class="op">=</span><span class="va">True</span>, </span>
+<span id="cb1-9"><a aria-label="9"></a>    algorithm<span class="op">=</span><span class="st">'lloyd'</span>)</span>
+<span id="cb1-10"><a aria-label="10"></a></span>
+<span id="cb1-11"><a aria-label="11"></a><span class="co"># apply clustering to the data </span></span>
+<span id="cb1-12"><a aria-label="12"></a>km.fit(X)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>note: <code class="sourceCode python">init<span class="op">=</span><span class="st">'kmeans++'</span></code></li>
+<li>This selects initial cluster centroids using sampling based on an empirical probability distribution of the points’ contribution to the overall inertia</li>
+</ul>
+</section>
+<section id="k-means-implementation-in-sklearn-output" class="slide level2 smaller">
 <h2>K-Means implementation in <em>sklearn</em>: output</h2>
 <ul>
-<li>cluster_centers_: ndarray of shape (n_clusters, n_features). Coordinates of cluster centers.</li>
-<li>labels_: ndarray of shape (n_samples,). Labels of each point</li>
-<li><span style="color:blue">inertia_</span>: float. <span style="color:blue">Sum of squared distances of samples to their closest cluster center</span>, weighted by the sample weights if provided.</li>
-<li>n_iter_: int. Number of iterations run.</li>
-<li>n_features_in_: int. Number of features seen during fit.</li>
+<li><code class="sourceCode python">cluster_centers_</code>
+<ul>
+<li>ndarray of shape (n_clusters, n_features) - coordinates of cluster centers.</li>
+</ul></li>
+<li><code class="sourceCode python">labels_</code>
+<ul>
+<li>ndarray of shape (n_samples,). Labels of each point</li>
+</ul></li>
+<li><code class="sourceCode python">inertia_</code>
+<ul>
+<li>float. Sum of squared distances of samples to their closest cluster center, weighted by the sample weights if provided.</li>
+</ul></li>
+<li><code class="sourceCode python">n_iter_</code>
+<ul>
+<li>int. Number of iterations run.</li>
+</ul></li>
+<li><code class="sourceCode python">n_features_in_</code>
+<ul>
+<li>int. Number of features seen during fit.</li>
+</ul></li>
 </ul>
 </section>
 <section id="selecting-k" class="slide level2">
@@ -307,22 +459,20 @@
 </div>
 </section></section>
 <section>
-<section id="hierarchical-clustering" class="title-slide slide level1 center">
-<h1>Hierarchical clustering</h1>
-
+<section id="algorithm-2-hierarchical-clustering" class="title-slide slide level1 center">
+<h1>Algorithm 2: Hierarchical clustering</h1>
+<p><span style="color:#49a0c4">Hierarchical clustering builds clusters based on similarities between inputs based on a tree-type structure.</span></p>
 </section>
 <section id="definition" class="slide level2">
 <h2>Definition</h2>
-<ul>
-<li>Two ways of hierarchical clustering
-<ul>
-<li><span style="color:blue"><em>agglomerative</em></span>: bottom-up; begin with one cluster per data point and gradually merge into larger clusters.</li>
-<li><em>divisive</em>: top-down; begin with one big cluster and gradually split into smaller clusters</li>
-</ul></li>
-</ul>
+<p>Two ways of hierarchical clustering:</p>
+<ol type="1">
+<li><strong>agglomerative</strong> bottom-up; begin with one cluster per data point and gradually merge into larger clusters.</li>
+<li><strong>divisive</strong> top-down; begin with one big cluster and gradually split into smaller clusters.</li>
+</ol>
 </section>
-<section id="process" class="slide level2">
-<h2>Process</h2>
+<section id="steps-1" class="slide level2">
+<h2>Steps</h2>
 <ul>
 <li>Start with every point in its own cluster</li>
 <li>Merge points according to a linkage criterion (or distance)</li>
@@ -334,11 +484,12 @@
 <h2>Advantage of hierarchical clustering</h2>
 <ul>
 <li>No prior knowledge of data required</li>
-<li>Users can choose the level in a hierarchy structure or use Elbow methosd (similar to K-Means)</li>
+<li>Users can choose the level in a hierarchy structure or use Elbow method (similar to K-Means)</li>
 </ul>
 </section>
-<section id="linkage-criterion-distance-between-two-clusters" class="slide level2">
-<h2>Linkage criterion (distance between two clusters)</h2>
+<section id="parameters" class="slide level2">
+<h2>Parameters</h2>
+<p>These are the linkage criterion (distance between two clusters)</p>
 <ul>
 <li><strong>ward</strong>: to minimizes the variance of the clusters being merged (default setting for sklearn <em>AgglomerativeClustering</em>)</li>
 <li><strong>average</strong>: the average of the distances of each data points of the two clusters</li>
@@ -374,27 +525,71 @@
 </div>
 </section></section>
 <section>
+<section id="clustering-to-address-research-questions" class="title-slide slide level1 center">
+<h1>Clustering to address research questions</h1>
+
+</section>
+<section id="quiz" class="slide level2">
+<h2>Quiz</h2>
+<p>From the <a href="https://www.london.gov.uk/programmes-strategies/planning/digital-planning/planning-london-datahub">Planning London Datahub</a> I have a dataset of all housing in London with 20 features. True or false, is clustering a suitable method for the following?</p>
+<ol type="1">
+<li class="fragment">I want to understand what common types of development there are.</li>
+<li class="fragment">I want to predict a development’s size in square metres from its other features.</li>
+<li class="fragment">I want to reduce the number of variables.</li>
+<li class="fragment">I want to identify outliers.</li>
+</ol>
+</section>
+<section id="answers" class="slide level2 smaller">
+<h2>Answers</h2>
+<p>From the <a href="https://www.london.gov.uk/programmes-strategies/planning/digital-planning/planning-london-datahub">Planning London Datahub</a> I have a dataset of all housing developments in London with 20 features. True or false: is clustering a suitable method for each of the following?</p>
+<ol type="1">
+<li class="fragment">I want to understand what common types of development there are.<br>
+<span style="color:#49a0c4"><strong>True</strong>: finding natural groupings is the classic use of clustering.</span></li>
+<li class="fragment">I want to predict a development’s size in square metres from its other features.<br>
+<span style="color:#49a0c4"><strong>False</strong>: that’s supervised learning (regression), as there is a target variable.</span></li>
+<li class="fragment">I want to reduce the number of variables.<br>
+<span style="color:#49a0c4"><strong>False</strong>: that’s dimensionality reduction (e.g.&nbsp;PCA), not grouping observations.</span></li>
+<li class="fragment">I want to identify outliers.<br>
+<span style="color:#49a0c4"><strong>True</strong>: outliers are the points left unassigned to any cluster (noise). Using hierarchical clustering you could read an outlier off of the dendogram, or use an alternative clustering algorithm such as DBSCAN which explicitly identifies outliers.</span></li>
+</ol>
+</section></section>
+<section>
 <section id="interpreting-clustering-clustering-method-agnostic" class="title-slide slide level1 center">
 <h1>Interpreting clustering (clustering method-agnostic)</h1>
 
 </section>
 <section id="cluster-centroid-as-representative" class="slide level2">
 <h2>Cluster centroid as representative</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
 <div style="text-align:center;">
 <img src="images/kmeans_cluster_centroid_roseplot.png" alt="roseplot" style="max-width:100%;">
 <div style="font-size:0.8em; color: #555; margin-top:4px;">
 
 </div>
 </div>
+</div><div class="column" style="width:40%;">
+<ul>
+<li>schools dataset</li>
+<li>cluster centroid for each feature</li>
+<li>dominant features of each cluster</li>
+<li>might assign more descriptive names to clusters</li>
+</ul>
+</div></div>
 </section>
 <section id="mapping" class="slide level2">
 <h2>Mapping</h2>
 <div style="text-align:center;">
-<img src="images/kmeans_cluster_mapping.png" alt="elbow" style="max-width:100%;">
+<img src="images/kmeans_cluster_mapping.png" alt="Map of london schools coloured by cluster assignmnet" style="max-width:100%;">
 <div style="font-size:0.8em; color: #555; margin-top:4px;">
-<pre><code>To check if schools belonging to a cluster are geographically clustered</code></pre>
+<pre><code>To check if schools belonging to a cluster are geographically clustered. </code></pre>
 </div>
 </div>
+</section></section>
+<section>
+<section id="summary" class="title-slide slide level1 center">
+<h1>Summary</h1>
+
 </section>
 <section id="key-takeaways" class="slide level2">
 <h2>Key takeaways</h2>
@@ -408,7 +603,7 @@
 <h2>Practical</h2>
 <ul>
 <li>The practical will focus on clustering analysis of the school data.</li>
-<li>Have you questions prepared!</li>
+<li>Have your questions prepared!</li>
 </ul>
 
 
