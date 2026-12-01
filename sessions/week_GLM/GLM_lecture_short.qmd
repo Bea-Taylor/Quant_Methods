@@ -730,8 +730,15 @@ $1 - `r sprintf("%.3f", exp(g1))` = `r sprintf("%.2f", 1 - exp(g1))`$ —
 num <- function(x, fmt = "%.2f") gsub("-", "−", sprintf(fmt, x))
 ```
 
-Because that is literally what it is. **Work out the odds for two schools, and
-divide.** Our model, from a few slides back:
+Because that is literally what it is. An **odds ratio** is one set of odds
+**divided by** another:
+
+$$\text{odds ratio} = \frac{\text{odds for a school with Progress 8 of } x+1}{\text{odds for a school with Progress 8 of } x}$$
+
+::: {style="font-size: 0.85em"}
+So we need some odds to divide. **This slide works them out; the next one does
+the dividing.** Our model, from a few slides back:
+:::
 
 $$\log(\text{odds}) = `r sprintf("%.2f", g0)` + (`r sprintf("%.2f", g1)` \times x)$$
 
@@ -751,17 +758,20 @@ So put three values of $x$ through it, one step at a time:
 | **−1** | `r num(g1)` × (−1) = **`r num(-g1, "%+.2f")`** | `r num(g0)` + (`r num(-g1, "%+.2f")`) = **`r num(g0 - g1)`** | **`r num(exp(g0 - g1), "%.4f")`** |
 | **0** | `r num(g1)` × (0) = **0.00** | `r num(g0)` + (0.00) = **`r num(g0)`** | **`r num(exp(g0), "%.4f")`** |
 | **+1** | `r num(g1)` × (+1) = **`r num(g1, "%+.2f")`** | `r num(g0)` + (`r num(g1, "%+.2f")`) = **`r num(g0 + g1)`** | **`r num(exp(g0 + g1), "%.4f")`** |
+
+Three schools, each **one Progress 8 point apart**, and the odds for each. Now
+we can divide.
 :::
 
 ## And now divide {.smaller transition="convex-in none-out" transition-speed="fast"}
 
-Take the **odds** column from that table and divide each row by the one above
-it:
+Take the **odds** column from that table and divide each school's odds by the
+odds of the school **one point below it**:
 
 ::: {style="font-size: 0.95em"}
-$$\frac{`r sprintf("%.4f", exp(g0))`}{`r sprintf("%.4f", exp(g0 - g1))`} = `r sprintf("%.3f", exp(g1))`
+$$\underbrace{\frac{`r sprintf("%.4f", exp(g0))`}{`r sprintf("%.4f", exp(g0 - g1))`}}_{\text{odds at 0}\ \div\ \text{odds at }-1} = `r sprintf("%.3f", exp(g1))`
 \qquad
-\frac{`r sprintf("%.4f", exp(g0 + g1))`}{`r sprintf("%.4f", exp(g0))`} = `r sprintf("%.3f", exp(g1))`$$
+\underbrace{\frac{`r sprintf("%.4f", exp(g0 + g1))`}{`r sprintf("%.4f", exp(g0))`}}_{\text{odds at }+1\ \div\ \text{odds at 0}} = `r sprintf("%.3f", exp(g1))`$$
 :::
 
 . . .
@@ -1050,6 +1060,58 @@ Anything whose interval crosses **1** is doing nothing detectable. Note
 how much work Progress 8 is doing compared with everything else.
 :::
 
+# Break — 10 minutes {#break background-color="#4e3c56"}
+
+::: {style="text-align:center;"}
+<div id="break-timer" title="Click to restart"
+     style="font-size:3.2em; font-weight:700; color:white; cursor:pointer;
+            font-variant-numeric:tabular-nums; margin:0.4em 0;">10:00</div>
+:::
+
+::: {style="font-size:0.75em; color:white;"}
+**Part 1 — done:** why OLS fails on a yes/no, the link function, and how to
+read a logistic model as odds ratios.
+
+**Part 2 — after the break:** is the model any good? Does it fit, and does it
+make good decisions?
+:::
+
+```{=html}
+<script>
+(function () {
+  var total = 10 * 60, left = total, timer = null;
+  function show() {
+    var el = document.getElementById("break-timer");
+    if (!el) return;
+    var m = Math.floor(left / 60), s = left % 60;
+    el.textContent = left > 0 ? m + ":" + (s < 10 ? "0" : "") + s : "Back to it!";
+  }
+  function start() {
+    clearInterval(timer); left = total; show();
+    timer = setInterval(function () {
+      left = Math.max(0, left - 1); show();
+      if (left === 0) clearInterval(timer);
+    }, 1000);
+  }
+  function arrive(slide) {
+    if (slide && slide.id === "break" && timer === null) start();
+  }
+  function hook() {
+    // The countdown starts when the break slide comes up - including when the
+    // deck is opened or reloaded straight onto it - and keeps running if you
+    // step away; clicking the clock starts it again from 10:00.
+    Reveal.on("slidechanged", function (e) { arrive(e.currentSlide); });
+    if (Reveal.isReady()) arrive(Reveal.getCurrentSlide());
+    else Reveal.on("ready", function (e) { arrive(e.currentSlide); });
+    document.addEventListener("click", function (e) {
+      if (e.target.id === "break-timer") start();
+    });
+  }
+  window.addEventListener("load", hook);
+})();
+</script>
+```
+
 ## How do you score a model like this? {.smaller transition="convex-in none-out" transition-speed="fast"}
 
 For three weeks we judged models with **R²** — the share of the variation in
@@ -1247,7 +1309,7 @@ between a raw and a logged predictor.
 
 ## The pseudo-R²s {.smaller transition="convex-in none-out" transition-speed="fast"}
 
-People badly want an R², so several substitutes exist. The two you will meet
+People (like me!) badly want an R², so several substitutes exist. The two you will meet
 in software output:
 
 ::: {style="font-size: 0.95em"}
@@ -1335,7 +1397,7 @@ nag = cs / (1 - np.exp(2 * model.llnull / n))          # Nagelkerke
 ```
 :::
 
-## One trap worth knowing about {transition="convex-in none-out" transition-speed="fast"}
+## A warning for Python-heads {transition="convex-in none-out" transition-speed="fast"}
 
 ::: {style="font-size: 0.95em"}
 Fit with `smf.logit()` instead of `smf.glm()` and Python *does* hand you a
@@ -1365,19 +1427,16 @@ Whichever you report, **name it**. "Pseudo-R² = 0.3" tells your reader almost
 nothing on its own.
 :::
 
-## ...and how much to trust them {.smaller transition="convex-in none-out" transition-speed="fast"}
+## Should we trust pseudo-R²s? {.smaller transition="convex-in none-out" transition-speed="fast"}
 
 ::: {style="font-size: 0.95em"}
-Report them if the journal or the marker expects them — but know what you are
-saying.
+Report them if you wish — but know what you are saying.
 
 ::: incremental
--   **They are not "variance explained".** Nothing here is variance. The name
-    is borrowed, and the interpretation does not come with it
--   **They are not comparable across datasets**, and barely across models. A
+-   **They are not "variance explained".** Nothing here is variance. The R² name is borrowed, and the interpretation does not come with it
+-   **Pseudo-R²s are not comparable across datasets**, and barely across models. A
     Nagelkerke of 0.32 is not "half as good" as one of 0.64
--   **There is no accepted threshold** for a good one. Values that would be
-    embarrassing in OLS are routine here
+-   **There is no accepted threshold** for a good one. Values that would be embarrassing in OLS are routine here
 :::
 :::
 
@@ -1400,26 +1459,22 @@ learning method you go on to meet.
 . . .
 
 ::: {style="font-size: 0.95em"}
-**What transfers, unchanged:**
+**What we can do, unchanged, in all these models:**
 
-- **Hold data back.** Fit on some, judge on the rest. A model marked on its own
-  training data flatters itself, whatever kind of model it is
-- **Compare against a baseline.** Never ask *"is this good?"* — ask *"is this
-  better than the dumbest thing I could have done?"*
-- **Fit and prediction are different questions.** A model can describe this
-  data well and still be useless on the next school
+- **Hold data back.** Fit on some, judge on the rest. A model marked on its own  training data flatters itself, whatever kind of model it is
+- **Compare against a baseline.** Never ask *"is this good?"* — ask *"is this better than the dumbest thing I could have done?"*
+- **Fit and prediction are different questions.** A model can describe ***this data*** well and still be useless on the next school or with a different but related dataset
 :::
 
 ## ...but the scoreboard changes {.smaller transition="convex-in none-out" transition-speed="fast"}
 
-**What does *not* transfer is how you keep score.** Accuracy, the confusion
-matrix and AUC all need a **categorical** outcome — none of them means
-anything if you are predicting a number.
+-  **How you keep the score changes and depends on the model** 
+-  Accuracy, the confusion matrix and AUC all need a **categorical** outcome — none of them means anything if you are predicting a number.
 
 . . .
 
 ::: {style="font-size: 0.95em"}
-Swap the outcome type and you swap the metric:
+Swap the outcome type and you swap the model-scoring metric:
 
 | If the outcome is… | Baseline to beat | Typical metrics |
 |---|---|---|
@@ -1445,8 +1500,7 @@ Same shape as the fit recipe. **Six steps, and the order matters:**
 3.  **Compare against a baseline** — never quote accuracy on its own
 4.  **Read the confusion matrix** — *which kind* of mistake is it making?
 5.  **Check the ranking with AUC** — this needs no cut-off at all
-6.  **Only then pick a cut-off** — and that is a policy decision, not a
-    statistical one
+6.  **Only then pick a cut-off** — and that is a policy decision, not a statistical one
 :::
 
 . . .
@@ -1459,8 +1513,7 @@ part lives.
 ## First, the thing we are guarding against {.smaller transition="convex-in none-out" transition-speed="fast"}
 
 Here are fifteen points, and two models fitted to them. The **red** one is
-better at its job — it passes through every single point and makes **no error
-at all**.
+better at its job — it passes through every single point and makes **no error at all**.
 
 ```{r}
 #| label: overfitting-figure
@@ -1527,17 +1580,15 @@ is now **the worse of the two**, by a distance.
 ## Overfitting {transition="convex-in none-out" transition-speed="fast"}
 
 ::: {style="font-size: 0.95em"}
-The red model did not learn the **pattern**. It learned the **noise** — the
-particular wobbles of the particular fifteen points it was handed, which the
-next fifteen do not share.
+-  The red model did not learn the **pattern**. It learned the **noise** — the
+particular wobbles of the particular fifteen points it was handed, which the next fifteen do not share.
 :::
 
 . . .
 
 ::: {style="font-size: 0.95em"}
-And here is the uncomfortable part. **You can always make the fit better.**
-Add a predictor, add an interaction, add a squared term — the fit to the data
-in front of you never gets worse. Push it far enough and you reach error
+**WARNING - You can always make the fit better.**
+-  Add a predictor, add an interaction, add a squared term — the fit to the data in front of you never gets worse. Push it far enough and you reach error
 `r sprintf("%.2f", e1w)`, like the red line.
 :::
 
@@ -1601,8 +1652,7 @@ We will use **0.5**, which is just this rule:
 . . .
 
 ::: {style="background-color:#2e6260; color:white; padding:10px; border-radius:5px; font-size:0.9em;"}
-**0.5 is not "half the time".** It is a line drawn on each school's own
-probability, one school at a time — and most schools are nowhere near it.
+**0.5 is not "half the time".** It is a line drawn on each school's own probability, one school at a time — and most schools are nowhere near it.
 
 Applied to all `r comma(n_test)` test schools, it flags
 **`r n_flag_half`** of them. Not `r comma(round(n_test / 2))`.
@@ -1638,8 +1688,7 @@ tibble(
 
 ::: {style="font-size: 0.82em"}
 **C** was missed and **D** was a false alarm. Each school is judged on
-**its own** probability — the cut-off simply sorts them either side of the
-line, one at a time.
+**its own** probability — the cut-off simply sorts them either side of the line, one at a time.
 :::
 
 . . .
@@ -1669,7 +1718,7 @@ auc_below <- auc_of(p_below, test$below_good)
 . . .
 
 ::: {.fragment style="font-size: 1.15em; color: #C94C4C"}
-**Now watch.**
+**BUT... Now watch.**
 :::
 
 ## The single most important slide today {transition="convex-in none-out" transition-speed="fast"}
@@ -1698,18 +1747,15 @@ tibble(
 ```
 
 ::: {style="font-size: 0.92em"}
-A model that makes **the same prediction every single time** scores
+- A model that makes **the same prediction every single time** scores
 `r sprintf("%.1f%%", 100 * baseline)`. Ours beats it by
 **`r sprintf("%.1f", 100 * (accuracy - baseline))` percentage points**.
 :::
 
 ::: {style="font-size: 0.8em"}
-**And that red bar is a model you have already met.** `glm(below_good ~ 1)`
-fits an intercept and nothing else, so it predicts the base rate —
-`r sprintf("%.3f", mean(train$below_good))` — for every school. Under 0.5, so
-it answers "not below Good" to all of them. Its deviance is the **null
-deviance** (`r sprintf("%.0f", dev0)`) from the fit section: R has been
-fitting this model for you every time you call `glm()`.
+- **And that red bar is a model you have already met: the null model.** 
+- `glm(below_good ~ 1)` fits an intercept and nothing else, so it predicts the base rate —
+`r sprintf("%.3f", mean(train$below_good))` — for every school. Under 0.5, so it answers "not below Good" to all of them. Its deviance is the **null deviance** (`r sprintf("%.0f", dev0)`) from the fit section: R has been fitting this model for you every time you call `glm()`.
 :::
 
 ## Step 4: why accuracy lied to us {.smaller transition="convex-in none-out" transition-speed="fast"}
@@ -1898,8 +1944,7 @@ likely to be below Good*.
 . . .
 
 ::: {style="font-size: 0.95em"}
-Remember accuracy said this model was barely better than useless. **It ranks
-well; we were just reading it at the wrong cut-off.**
+Remember accuracy alone said this model was barely better than useless. **Looking at the AUC tells a different story - it ranks well; we were just reading it at the wrong cut-off.**
 :::
 
 ## Step 6: now choose your cut-off {.smaller transition="convex-in none-out" transition-speed="fast"}
@@ -1934,9 +1979,7 @@ point on the curve that is simply best.**
 ## The bit AUC cannot do for you {transition="convex-in none-out" transition-speed="fast"}
 
 ::: {style="font-size: 0.95em"}
-**AUC told you the curve was worth picking from.** A model with an AUC of 0.5
-has nothing to offer at *any* cut-off. Ours ranks well, so some point on it is
-worth using.
+**AUC told you the curve was worth picking from.** A model with an AUC of 0.5 has nothing to offer at *any* cut-off. Ours ranks well, so some point on it is worth using.
 :::
 
 . . .
@@ -1945,16 +1988,14 @@ worth using.
 **But AUC cannot tell you where to sit on it**, because that is not a
 statistical question:
 
-- If a missed school means children let down — **catch more**, and accept the
-  false alarms.
-- If a false alarm means a wasted inspection — **flag fewer**, and accept the
-  misses.
+- If a missed school means children let down — **catch more**, and accept the false alarms.
+- If a false alarm means a wasted inspection — **flag fewer**, and accept the misses.
 :::
 
 . . .
 
 ::: {.fragment style="font-size: 1.05em; color: #C94C4C"}
-**The model cannot tell you which of those matters more. You have to.**
+**The model cannot tell you which of those matters more. You have to make the decision depending on your context.**
 :::
 
 # Wrapping up {background-color="#4e3c56"}
@@ -1979,8 +2020,7 @@ Two things to know if you reach for the count model:
 
 -   An **offset** — `offset(log(pupils))` — turns a model of counts into a
     model of *rates*, which is almost always what you want
--   Check for **overdispersion** (residual deviance ÷ residual df). Much above
-    1 and you want `quasipoisson` or `MASS::glm.nb()`
+-   Check for **overdispersion** (residual deviance ÷ residual df). Much above 1 and you want `quasipoisson` or `MASS::glm.nb()`
 :::
 
 . . .
@@ -2120,8 +2160,7 @@ intervals crossing 1 — *doing nothing detectable*.
 . . .
 
 ::: {style="background-color:#2e6260; color:white; padding:9px; border-radius:5px; font-size:0.9em;"}
-**In one line: a decent ranking device, and a poor labelling device.** Those
-are different claims, and the deck spent an hour on why.
+**In one line: a decent ranking device, and a poor labelling device.** Refer back to this slide deck if you need reminding why.
 :::
 
 ## ...and here is what it cannot tell you {transition="convex-in none-out" transition-speed="fast"}
@@ -2208,13 +2247,11 @@ Which means choosing "a school with a Good rating" is **partly** choosing an
 intake. Advantaged intakes make favourable labels slightly more likely, the
 labels attract advantaged families, and the sorting repeats.
 
-**That is the mechanism the admissions policy in Volume 1 was trying to
-interrupt** — and we have arrived at it from completely the other end.
+**That is the mechanism the admissions policy in Volume 1 was trying to interrupt** — and we have arrived at it from completely the other end.
 :::
 
 ::: {style="font-size: 0.78em"}
-Careful: this is association, not causation, and it is emphatically *not* a
-claim that inspectors are getting it wrong.
+Careful: this is association, not causation, and it is emphatically *not* a claim that inspectors are getting it wrong.
 :::
 
 ## The bit the software will never do for you {transition="convex-in none-out" transition-speed="fast"}
