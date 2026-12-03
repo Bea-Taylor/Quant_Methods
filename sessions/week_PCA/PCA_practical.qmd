@@ -6,15 +6,20 @@ format:
   ipynb: default
 filters:
   - qna
-  - quarto
+  - multicode
+  - quarto # keep Quarto's built-ins as the last filter or it won't work
 ---
 
 This week, we will focus on conducting dimensionality reduction on the performance and disadvantage variables of schools in England, trying to understand which variables (or variable combinations) are important in distinguishing these schools.
 
 We will use the method of principal component analysis (PCA).
 
-```{python}
+Every code step is shown in both **Python** and **R** - use the tabs above each code block to switch between them. The results are the same in both languages (see the note in Task two about the signs of the components).
 
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
+
+```{python}
 import numpy as np
 import pandas as pd
 
@@ -23,21 +28,53 @@ import matplotlib.pyplot as plt
 pd.set_option('display.max_columns', None)
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+#| message: false
+library(tidyverse)
+```
+:::
+
 ## Dataset
 
 We're going to use the filtered school data that has been used in previous practicals.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 # read in the dataset from Github
 df_school = pd.read_csv("https://raw.githubusercontent.com/huanfachen/QM/refs/heads/main/sessions/L6_data/Performancetables_130242/2022-2023/england_filtered.csv")
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# read in the dataset from Github
+df_school <- read.csv("https://raw.githubusercontent.com/huanfachen/QM/refs/heads/main/sessions/L6_data/Performancetables_130242/2022-2023/england_filtered.csv")
+```
+:::
+
 Check the shape and columns of this data frame.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
+
 ```{python}
 print(f"df_school has {df_school.shape[0]} rows and {df_school.shape[1]} columns.")
 print("First 5 rows:\n")
 print(df_school.head(5))
 ```
+
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+cat(sprintf("df_school has %d rows and %d columns.\n", nrow(df_school), ncol(df_school)))
+cat("First 5 rows:\n\n")
+head(df_school, 5)
+```
+:::
 
 The metadata of this data is available [here](https://github.com/huanfachen/QM/blob/main/sessions/L6_data/Performancetables_130249/2022-2023/census_meta.csv). For convenience, the columns are described as below:  
 1. **URN**: Unique Reference Number identifying a school.  
@@ -93,6 +130,9 @@ As the focus is to explore the performance and disadvantage ratio of schools, we
 
 Please note - we remove the count variables (e.g. NORB and NORG), as the count variables are affected by the pupil size of each school. We also remove variables that are redundant due to perfect correlation with those retained, such as PNUMENGFL, which is equal to 1-PNUMEAL.
 
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
+
 ```{python}
 # Extract the selected columns
 df_school_reduced = df_school[
@@ -107,29 +147,82 @@ df_school_reduced = df_school[
 print(df_school_reduced.head())
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# Extract the selected columns
+df_school_reduced <- df_school |>
+  select(
+    PTFSM6CLA1A, PTNOTFSM6CLA1A, PNUMEAL, PNUMFSMEVER,
+    ATT8SCR_FSM6CLA1A, ATT8SCR_NFSM6CLA1A, ATT8SCR_BOYS, ATT8SCR_GIRLS,
+    P8MEA_FSM6CLA1A, P8MEA_NFSM6CLA1A
+  )
+
+# Display the first few rows
+head(df_school_reduced)
+```
+:::
+
 ## Task one: to address missing values and to standardise variables
 
 We expect that all variabels in df_school_reduced are of numerical type. It is safe to check it before further analysis.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 print("Numeric columns: {}".format(df_school_reduced.select_dtypes(include='number').columns.tolist()))
 print("Non-numeric columns: {}".format(df_school_reduced.select_dtypes(exclude='number').columns.tolist()))
 ```
 
-To convert all columns to numeric, we can use the following code. Note that numeric columns are not affected.
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+is_num <- sapply(df_school_reduced, is.numeric)
+cat("Numeric columns:", names(df_school_reduced)[is_num], "\n")
+cat("Non-numeric columns:", names(df_school_reduced)[!is_num], "\n")
+```
+:::
+
+To convert all columns to numeric, we can use the following code. Note that numeric columns are not affected, and any value that cannot be read as a number becomes missing.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
+
 ```{python}
 df_school_reduced = df_school_reduced.apply(pd.to_numeric, errors='coerce')
 ```
 
-Now, let's check whether our dataset has any missing values — this is important because PCA in sklearn package cannot handle `NaN` values directly.  
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+df_school_reduced <- df_school_reduced |>
+  mutate(across(everything(), ~ suppressWarnings(as.numeric(.x))))
+```
+:::
+
+Now, let's check whether our dataset has any missing values — this is important because PCA (`PCA()` from sklearn in Python, `prcomp()` in R) cannot handle missing values directly.  
 
 To display the number of missing entries for each column:
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 # Check missing values column by column
 missing_counts = df_school_reduced.isnull().sum()
 print("Missing values per column:\n", missing_counts)
 ```
+
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# Check missing values column by column
+missing_counts <- colSums(is.na(df_school_reduced))
+cat("Missing values per column:\n")
+missing_counts
+```
+:::
 
 :::{.callout-note}
 
@@ -140,11 +233,16 @@ There are two common ways to deal with missing values:
 
 :::
 
-To fill in these missing values, we will use the KNNImputer() from sklearn.impute.
+To fill in these missing values, we will use k-nearest-neighbour (KNN) imputation.
 
 This method finds the k closest rows (neighbors) to the one with the missing value and uses their values to compute an average for imputation.
 
 It’s a smarter approach than simply filling with the mean or median because it considers patterns across all variables.
+
+In Python we use `KNNImputer()` from `sklearn.impute`. Base R has no KNN imputer, so in R we write a short function that does the same thing: it measures the distance between schools using only the variables both schools have, then fills each gap with the average of the 5 nearest schools that do have that value. A few schools have every variable missing, so there is nothing to measure distance with: for those, both versions use the column mean instead.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 from sklearn.impute import KNNImputer
@@ -163,21 +261,76 @@ df_school_reduced = pd.DataFrame(
 print("Are all missing values handled?:", df_school_reduced.isnull().sum().sum() == 0)
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# KNN imputation: fill each missing value with the mean of the k nearest rows
+# (k=5 is a common choice, but can be tuned)
+knn_impute <- function(df, k = 5) {
+  X <- as.matrix(df)
+  out <- X
+  n_vars <- ncol(X)
+  col_means <- colMeans(X, na.rm = TRUE)
+
+  for (i in which(rowSums(is.na(X)) > 0)) {
+    # squared differences between row i and every row (NA where either is missing)
+    diffs <- sweep(X, 2, X[i, ])^2
+    n_shared <- rowSums(!is.na(diffs))
+    # distance over the shared variables, scaled up to all variables
+    d <- sqrt(rowSums(diffs, na.rm = TRUE) * n_vars / n_shared)
+    d[i] <- NA                # a row is not its own neighbour
+    d[n_shared == 0] <- NA    # no variables in common
+
+    for (j in which(is.na(X[i, ]))) {
+      donors <- which(!is.na(X[, j]) & !is.na(d))
+      if (length(donors) == 0) {
+        # nothing to compare against (e.g. a row that is entirely missing):
+        # fall back to the column mean, as sklearn's KNNImputer does
+        out[i, j] <- col_means[j]
+        next
+      }
+      nearest <- donors[order(d[donors])][seq_len(min(k, length(donors)))]
+      out[i, j] <- mean(X[nearest, j])
+    }
+  }
+  as.data.frame(out)
+}
+
+df_school_reduced <- knn_impute(df_school_reduced, k = 5)
+
+# Double-check that there are no more missing values
+cat("Are all missing values handled?:", sum(is.na(df_school_reduced)) == 0, "\n")
+```
+:::
+
 Then, we will compare all variables in terms of their range, mean, and variance.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 df_school_reduced.describe()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+summary(df_school_reduced)
+```
+:::
+
 The results show that most variables (except two Progress 8 variables) are on a scale of 0-100, while the Progress 8 variables are between -3 and 3. 
 
 Recall the definition of Progress 8: it measures the academic progress pupils make between the end of primary school (Key Stage 2) and the end of secondary school (Key stage 4) compared to other pupils nationally with similar starting points. In practice, this values often lie between -2.0 (very low progress) and +2.0 (exceptional progress).
 
-Therefore, we need to normalise these variables so that they are comparable before conducting PCA. Here, we will use the StandardScaler from sklearn package. According to [the documentation](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html), it standardises each feature by removing the mean and scaling to unit variance, which is also called z-score standardisation.
+Therefore, we need to normalise these variables so that they are comparable before conducting PCA. In Python, we will use the StandardScaler from sklearn package; in R, the built-in `scale()` function does the same job. According to [the documentation](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html), it standardises each feature by removing the mean and scaling to unit variance, which is also called z-score standardisation.
 
 z = (x - u) / s
 
-Please note: using StandardScaler().fit_transform() on a DataFrame will output a numpy array, which differs from DataFrame and has no column names. If we would like to maintain a dataframe format, the numpy array should be wrapped back to DataFrame.
+Please note: using StandardScaler().fit_transform() on a DataFrame will output a numpy array, which differs from DataFrame and has no column names. If we would like to maintain a dataframe format, the numpy array should be wrapped back to DataFrame. Similarly, `scale()` in R returns a matrix, so we wrap it with `as.data.frame()`.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 # standardisation of df_school_reduced. This is essential for PCA.
@@ -192,18 +345,41 @@ df_school_reduced = pd.DataFrame(
 )
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# standardisation of df_school_reduced. This is essential for PCA.
+df_school_reduced <- as.data.frame(scale(df_school_reduced))
+```
+:::
+
 We can double check the scale of variables after the standardisation.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 df_school_reduced.describe()
 df_school_reduced.info()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+summary(df_school_reduced)
+# standard deviation of each variable
+round(sapply(df_school_reduced, sd), 3)
+```
+:::
+
 After the standardisation, all variables have zero mean and unit variance (close to 1) so that they are comparable.
 
 ## Task two: to conduct PCA
 
-We will use the following code to conduct PCA. First, a PCA object is created using ```PCA()```. Then, this object is applied to fit and transform df_school_reduced.
+We will use the following code to conduct PCA. In Python, a PCA object is first created using ```PCA()```, and then applied to fit and transform df_school_reduced. In R, ```prcomp()``` does both steps at once.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 from sklearn.decomposition import PCA
@@ -214,15 +390,40 @@ pca_np_school_reduced = pca.fit_transform(df_school_reduced)
 print("Type of PCA output:{}".format(pca_np_school_reduced.__class__))
 ```
 
-```pca``` stores the relationship between the original and new variables, while ```pca_np_school_reduced``` is a numpy array that stores the new coordinates under the new variables for each school.
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# the data are already centred and scaled, so we switch those options off
+pca <- prcomp(df_school_reduced, center = FALSE, scale. = FALSE)
+pca_scores <- pca$x
+# type of output
+cat("Type of PCA output:", class(pca_scores), "\n")
+```
+:::
+
+In Python, ```pca``` stores the relationship between the original and new variables, while ```pca_np_school_reduced``` is a numpy array that stores the new coordinates under the new variables for each school. In R, ```pca$rotation``` holds the relationship between the original and new variables, and ```pca$x``` (which we saved as ```pca_scores```) holds the new coordinates.
 
 How many new variables (or Principle Components) have been generated? 
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 print("Number of PCs: {}".format(pca_np_school_reduced.shape[1]))
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+cat("Number of PCs:", ncol(pca_scores), "\n")
+```
+:::
+
 What are the importance of each PC? In other words, to what extent does each PC explain the variance of performance and disadvantage of schools?
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
+
 ```{python}
 print('Explained variance ratio of each PC:')
 print(pca.explained_variance_ratio_.round(3))
@@ -230,14 +431,45 @@ print(pca.explained_variance_ratio_.round(3))
 print('Sum of explained variance ratio of all PCs：{}'.format(pca.explained_variance_ratio_.sum())) 
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# variance of each PC divided by the total variance
+explained_var <- pca$sdev^2 / sum(pca$sdev^2)
+
+cat("Explained variance ratio of each PC:\n")
+round(explained_var, 3)
+# the sum of explained variance should be equal to 1.0 or 100%
+cat("Sum of explained variance ratio of all PCs:", sum(explained_var), "\n")
+```
+:::
+
 The first PC (which is also the most important PC) accounts for 61.0% of the variance of the original dataset, while the second and third PC accounts for 25.4% and 5.25%, respectively. In total, the top two PCs accounts for 86.4% of the variance between schools.
 
 To check the relationship between the original and new variables:
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 df_PC = pd.DataFrame(pca.components_, columns = df_school_reduced.columns.to_list()) # the list_var_X is used as the column names
 df_PC
 ```
+
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# prcomp stores one PC per column, so we transpose to get one PC per row
+df_PC <- as.data.frame(t(pca$rotation))
+round(df_PC, 3)
+```
+:::
+
+:::{.callout-note}
+
+The signs of the components can differ between Python and R: a PC whose coefficients are all flipped (multiplied by -1) describes exactly the same direction, so both answers are correct. If your R and Python coefficients have opposite signs, the PC scores (and the scatter plots below) will be mirrored too. The explained variance is identical.
+
+:::
 
 To interpret, the first row represents how the first PC is generated from a linear combination of the original variables:
 
@@ -245,6 +477,9 @@ To interpret, the first row represents how the first PC is generated from a line
 - The ATT8SCR_GIRLS variable contributes to the PC1 more than the other variables. *Can you explain this?*
 
 We can choose the number of PCs using a Scree plot and elbow method, which is based on variance explained of each PC.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 # Explained variance ratio
@@ -310,14 +545,68 @@ plt.legend()
 plt.show()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+num_components <- length(explained_var)
+
+# print explained_var and accumulative explained variance
+df_explained_var <- data.frame(
+  n_pc = 1:num_components,
+  explained_var = explained_var,
+  cum_var = cumsum(explained_var)
+)
+
+cat("Table of explained variance\n")
+round(df_explained_var, 3)
+
+# Scree plot (Explained variance ratio)
+ggplot(df_explained_var, aes(x = n_pc, y = explained_var)) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = 1:num_components) +
+  labs(title = "Scree Plot", x = "Principal Component", y = "Explained Variance ratio") +
+  theme_minimal()
+
+# Elbow detection using "turning point" (discrete second derivative)
+if (num_components < 3) {
+  # Fallback: choose 1 component if fewer than 3 PCs
+  k <- 1
+} else {
+  # Second differences of the explained variance
+  ddy <- diff(diff(explained_var))   # length: num_components - 2
+
+  # ddy[i] is the curvature at PC i + 1, so the elbow is one PC after the max
+  k <- which.max(abs(ddy)) + 1
+}
+
+cat("Chosen k based on turning-point elbow detection:", k, "\n")
+
+# visualise elbow on Scree plot
+ggplot(df_explained_var, aes(x = n_pc, y = explained_var)) +
+  geom_line() +
+  geom_point() +
+  geom_point(data = df_explained_var[k, ], colour = "red", size = 4) +
+  scale_x_continuous(breaks = 1:num_components) +
+  labs(
+    title = "Scree Plot with Turning-Point Elbow",
+    subtitle = paste0("Turning-point elbow (k=", k, ")"),
+    x = "Principal Component", y = "Explained Variance Ratio"
+  ) +
+  theme_minimal()
+```
+:::
+
 The Scree plot and Elbow method suggested using k=3 PCs for further analysis.
 
 ## Task three: to validate and visualise the selected PCs
 
 How do school look like and distribute in the top two PCs? To visualise them, we can use the following code and two PCs.
 
-```{python}
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
+```{python}
 plt.figure(figsize=(7, 5))
 plt.scatter(pca_np_school_reduced[:, 0], 
 pca_np_school_reduced[:, 1], 
@@ -329,13 +618,30 @@ plt.title("PCA Scatter Plot")
 plt.show()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# axis labels showing the variance explained by each PC
+pc1_label <- sprintf("PC1 (%.2f%% variance)", explained_var[1] * 100)
+pc2_label <- sprintf("PC2 (%.2f%% variance)", explained_var[2] * 100)
+
+ggplot(as.data.frame(pca_scores), aes(x = PC1, y = PC2)) +
+  geom_point(alpha = 0.1) +
+  labs(x = pc1_label, y = pc2_label, title = "PCA Scatter Plot") +
+  theme_minimal()
+```
+:::
+
 :::{.callout-note}
 
-If you would like to reduce the overlap between dots, you can try lowering the `alpha` parameter of `plt.scatter()`. The lower alpha, the more transparent.
+If you would like to reduce the overlap between dots, you can try lowering the `alpha` parameter of `plt.scatter()` (Python) or `geom_point()` (R). The lower alpha, the more transparent.
 
 :::
 
 This plot doesn't tell much. We can include additional variable to this plot, such as the overall attainment 8 score for all pupils. This would reveal how the overall attainment looks like in this new feature space.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 # Create DataFrame from PCA output
@@ -367,10 +673,30 @@ plt.title("PCA Scatter Plot Colored by ATT8SCR")
 plt.colorbar(scatter, label='ATT8SCR')
 
 plt.show()
-
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# Create a data frame from the PCA output
+df_pca_school_reduced <- as.data.frame(pca_scores)
+
+# Append ATT8SCR column from df_school (same row order)
+df_pca_school_reduced$ATT8SCR <- df_school$ATT8SCR
+
+# Plot scatter using the viridis colour scale
+ggplot(df_pca_school_reduced, aes(x = PC1, y = PC2, colour = ATT8SCR)) +
+  geom_point(alpha = 0.8) +
+  scale_colour_viridis_c() +
+  labs(x = pc1_label, y = pc2_label, title = "PCA Scatter Plot Colored by ATT8SCR") +
+  theme_minimal()
+```
+:::
+
 While the code above is equivalent to the code in the next cell, the code in the next cell is more concise and elegant.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 # Create DataFrame from PCA output and append ATT8SCR
@@ -397,12 +723,29 @@ ax.set_title("PCA Scatter Plot Colored by ATT8SCR")
 plt.show()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# Create the data frame, append ATT8SCR and plot in one pipeline
+as.data.frame(pca_scores) |>
+  mutate(ATT8SCR = df_school$ATT8SCR) |>
+  ggplot(aes(x = PC1, y = PC2, colour = ATT8SCR)) +
+  geom_point(alpha = 0.8) +
+  scale_colour_viridis_c() +
+  labs(x = pc1_label, y = pc2_label, title = "PCA Scatter Plot Colored by ATT8SCR") +
+  theme_minimal()
+```
+:::
+
 This plot shows that PC1 is higher correlated with the overall Attainment 8 score.
 
-How about visualising **absence** in this new feature space?
+How about visualising **absence** in this new feature space? Fill in the `??` in the code below, then check your answer.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ::: qna
-#### Question
+##### Question
 
 ``` python
 # Append PERCTOT column from df_school
@@ -426,10 +769,9 @@ ax.set_title("PCA Scatter Plot Colored by PERCTOT")
 plt.show()
 ```
 
-#### Answer
+##### Answer
 
 ```{python}
-
 df_pca_school_reduced = df_pca_school_reduced.assign(PERCTOT = df_school.PERCTOT)
 
 # Plot using DataFrame's plot.scatter
@@ -449,7 +791,38 @@ ax.set_title("PCA Scatter Plot Colored by PERCTOT")
 
 plt.show()
 ```
+:::
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+::: qna
+##### Question
+
+``` r
+# Append PERCTOT column from df_school
+df_pca_school_reduced <- df_pca_school_reduced |> ???(PERCTOT = df_school$???)
+
+# Plot coloured by PERCTOT
+ggplot(df_pca_school_reduced, aes(x = ??, y = ??, colour = ??)) +
+  geom_point(alpha = 0.8) +
+  scale_colour_viridis_c() +
+  labs(x = pc1_label, y = pc2_label, title = "PCA Scatter Plot Colored by PERCTOT") +
+  theme_minimal()
+```
+
+##### Answer
+
+```{r}
+df_pca_school_reduced <- df_pca_school_reduced |> mutate(PERCTOT = df_school$PERCTOT)
+
+# Plot coloured by PERCTOT
+ggplot(df_pca_school_reduced, aes(x = PC1, y = PC2, colour = PERCTOT)) +
+  geom_point(alpha = 0.8) +
+  scale_colour_viridis_c() +
+  labs(x = pc1_label, y = pc2_label, title = "PCA Scatter Plot Colored by PERCTOT") +
+  theme_minimal()
+```
+:::
 :::
 
 ## You're Done!

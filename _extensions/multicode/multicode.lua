@@ -112,9 +112,23 @@ function Div(el)
   local tab_level = 3
   local classes = pandoc.List({ 'panel-tabset', 'qna-question' })
   if not has_class(el, 'qna') then classes:insert('multicode') end
-  local attr = pandoc.Attr('', classes, {})
+  -- Put every multicode tabset in one group, so choosing a language in one
+  -- block switches them all (Quarto also remembers the choice across pages).
+  -- Override per block with ::: {.multicode group="other"}.
+  local group = 'language'
+  if el.attributes and el.attributes['group'] then
+    group = pandoc.utils.stringify(el.attributes['group'])
+  end
+  if has_class(el, 'qna') then group = nil end
+  local attr = pandoc.Attr('', classes, group and { group = group } or {})
 
   if #tabs == 1 then
+    -- A notebook only ever keeps one language, so the tab title (usually a
+    -- language logo) is noise there - and the logo image would not resolve
+    -- inside the .ipynb anyway. Emit just the content.
+    if quarto and quarto.doc and quarto.doc.is_format and quarto.doc.is_format('ipynb') then
+      return tabs[1].content
+    end
     -- Single section (no tabs): header + content, with qna-like class
     local hdr = pandoc.Header(tab_level, tabs[1].title, pandoc.Attr('', {'qna-question'}, {}))
     local out = { hdr }

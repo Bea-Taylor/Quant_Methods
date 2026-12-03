@@ -35,7 +35,8 @@ To save a copy of notebook to your own GitHub Repo: follow the GitHub link, clic
 
 To access the practical:
 
-1. [Preview](PCA_practical.html)
-2. [Download](PCA_practical.ipynb)
+1. [Preview](PCA_practical.html) - every code step is shown in both Python and R; use the tabs to switch
+2. [Download](PCA_practical.ipynb) the Python version as a Jupyter notebook (.ipynb), to run the code on your own computer
+3. [GitHub copy](https://github.com/Bea-Taylor/Quant_Methods/blob/main/practicals/PCA_practical.ipynb) of the same notebook, in the course repository
 
 ## Further resources
