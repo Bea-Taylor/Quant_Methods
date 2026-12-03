@@ -13,9 +13,9 @@ This week will introduce how to simplify complex datasets by reducing the number
 
 By the end of this week, you will be able to:
 
-1. Understand the principle of dimensionality reduction.
-2. Understand the method of principle component analysis.
-3. Visualise and describe the results of PCA.
+1. Explain the motivation of dimensionality reduction
+2. Describe the method of Principal Component Analysis
+3. Apply Principal Component Analysis to school datasets or other datasets
 
 ## Lecture 
 
@@ -40,3 +40,8 @@ To access the practical:
 3. [GitHub copy](https://github.com/Bea-Taylor/Quant_Methods/blob/main/practicals/PCA_practical.ipynb) of the same notebook, in the course repository
 
 ## Further resources
+If you want a bit more information about the topics covered in the lecture try these resources: 
+
+- Overview of Supervised vs. unsupervised learning on [GeeksforGeeks](https://www.geeksforgeeks.org/machine-learning/supervised-unsupervised-learning/) 
+- Python tutorial from DataCamp on [Principle Component Analysis](https://www.datacamp.com/tutorial/principal-component-analysis-in-python)
+- For more detail on the maths of PCA see Chapter 10 of this book: [Mathematics for Machine Learning](https://mml-book.github.io/book/mml-book.pdf). Marc Peter Deisenroth, A. Aldo Faisal, Cheng Soon Ong. 
