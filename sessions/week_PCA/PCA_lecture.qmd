@@ -84,7 +84,7 @@ Principal component analysis (PCA) and Clustering are both types of unsupervised
 
 ::: {.incremental}
 - A tabular data of *M rows, N numerical columns* has a dimensionality of **N** (not *M*)
-- Note: A column representing seasons in a year has a dimensionality of **4**, or **3** (if using one-hot encoding and K-1 dummy variables), rather than **1**
+- Note: A column representing seasons in a year has a dimensionality of **4** (if using one-hot encoding), or **3** (if using one-hot encoding and K-1 dummy variables), rather than **1**
 :::
 
 ## Quiz {.smaller}
@@ -145,7 +145,7 @@ You are given the following dataset with 1000 rows and 3 columns.
 
 ::: {.column width="50%"}
 
-What is the dimensionality of the feature space for this dataset after one-hot encoding of the *month* column (with one category dropped)?
+What is the dimensionality of the feature space for this dataset after one-hot encoding of the *month* column (with one hot encoding with k-1 dummy variables)?
 
 - **A.** 2
 - **B.** 11  
@@ -201,14 +201,16 @@ When data has a large number of dimensions:
 Mathematically, this is related to identifying the basis of a vector space. We want to remove redundant information to make the description as simple as possible.  </div>
 
 ## Dimensionality reduction
-
-::: {.incremental}
 - We can reduce the dimensionality of data by generating a new set of (fewer) dimensions  
 - Doesn't change the number of data points
-- Often there is a cost of information loss
+
+. . .
+
+Caveats: 
+
 - It is *unsupervised learning* --- hence there is no ground truth to validate the result
-- Can be conceptualised as *data compression*
-:::
+- Often there is a cost of information loss - can be conceptualised as *data compression*
+
 
 ## Dimensionality reduction as compression
 
