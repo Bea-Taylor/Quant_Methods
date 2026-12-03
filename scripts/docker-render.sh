@@ -18,7 +18,13 @@ export R_PROFILE_USER=/dev/null
 if [ "${1:-}" = "preview" ]; then
   shift
   echo "==> quarto preview $*"
-  exec quarto preview --no-browser --host 0.0.0.0 "$@"
+  # The input file must come before any flags, or quarto ignores it and
+  # previews the whole project instead. A single-file preview also ignores
+  # _quarto.yml's preview port and picks a random one, so pin it to 4200 -
+  # the only port scripts/render.sh publishes from the container.
+  port_args=(--port 4200)
+  [[ " $* " == *" --port "* ]] && port_args=()
+  exec quarto preview "$@" --no-browser --host 0.0.0.0 "${port_args[@]}"
 elif [ "$#" -eq 0 ]; then
   echo "==> quarto render (whole project)"
   quarto render

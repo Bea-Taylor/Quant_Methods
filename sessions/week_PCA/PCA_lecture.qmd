@@ -18,14 +18,14 @@ format:
 ---
 
 ## Last week
-**Lecture 8 was on multilevel regression**
+**Lecture 8 was on generalised linear models**
 
 Looked at:
 
 ::: {.incremental}
-- Understand Ordinary Least Squares (OLS) and Linear Mixed Effects (LME) models 
-- Understand the difference between *Fixed Effects* and *Random Effects*
-- Can use Python or R to run OLS and LME
+- Understand the purpose of the link function 
+- Fitting binary logistic regression 
+- Model evaluation using ROC and AUC  
 :::
 
 ## This week
@@ -42,12 +42,18 @@ By the end of this lecture you should be able to:
 
 ::: {.incremental}
 1. Explain the motivation of dimensionality reduction
-2. Describe the principle of Principal Component Analysis
-3. Apply PCA to school datasets or other datasets
+2. Describe the method of Principal Component Analysis
+3. Apply Principal Component Analysis to school datasets or other datasets
 :::
 
 # Supervised vs unsupervised learning
-Two main categories of machine learning. 
+
+<div class="fragment fade-in" data-fragment-index="1" style="text-align:center;">
+  <img src="images/supervised_unsupervised.png" alt="Machine learning types." style="max-width:70%">
+  <div style="font-size:0.8em; color: #555; margin-top:4px;">
+    Two of the main types of machine learning.  
+  </div>
+</div>
 
 ## Supervised learning
 [Machine learning techniques that use labelled datasets to train models to identify underlying patterns.]{style="color:#49a0c4"} 
@@ -155,12 +161,30 @@ What is the dimensionality of the feature space for this dataset after one-hot e
 
 When data has a large number of dimensions: 
 
+:::: {.columns}
+
+::: {.column width="60%"}
+
 ::: {.incremental}
 - Analysis is hard, e.g. multicollinearity & variable selection in linear models
 - Interpretation is challenging
 - Visualisation is impossible
 - Storage is expensive
 :::
+:::
+
+::: {.column width="40%"}
+<div style="text-align:center;">
+  <img 
+    src="https://imgs.xkcd.com/comics/dimensions.png" 
+    alt="XKCD - Dimensions" 
+    style="height:340px; width:auto;">
+  <div style="font-size:0.5em; color: #555; margin-top:4px;">Image credit: <a href="https://xkcd.com/1524/">xkcd</a></div>
+</div>
+
+:::
+::::
+
 
 ## Exploitable properties 
 
@@ -170,14 +194,20 @@ When data has a large number of dimensions:
 - The data often lies in an underlying lower-dimensional space
 :::
 
+. . .
+
+<div style="background-color:#2e6260; color:white; padding:8px; border-radius:5px; margin-top:10px;"> <em>Note</em> 
+
+Mathematically, this is related to identifying the basis of a vector space. We want to remove redundant information to make the description as simple as possible.  </div>
+
 ## Dimensionality reduction
 
 ::: {.incremental}
 - We can reduce the dimensionality of data by generating a new set of (fewer) dimensions  
 - Doesn't change the number of data points
 - Often there is a cost of information loss
-- It is *unsupervised learning*, and there is no ground truth to validate the result
-- Can be viewed as *data compression*
+- It is *unsupervised learning* --- hence there is no ground truth to validate the result
+- Can be conceptualised as *data compression*
 :::
 
 ## Dimensionality reduction as compression
@@ -216,9 +246,9 @@ TIFF - very high quality raster based image format. Standard output for high spe
 
 :::
 
-# Principal component analysis (PCA)
+# Principal Component Analysis (PCA)
 
-## PCA
+## Principal Component Analysis
 
 - A method for linear dimensionality reduction
 - Each new dimension is a linear combination of original ones
@@ -227,12 +257,33 @@ TIFF - very high quality raster based image format. Standard output for high spe
 
 [*Pearson, Karl. "LIII. On lines and planes of closest fit to systems of points in space." The London, Edinburgh, and Dublin philosophical magazine and journal of science 2.11 (1901): 559-572]{style="font-size:0.6em; color:#555;"}
 
-## Illustration
+## Example (in 2D)
 
 - simplified example of PCA from 2D to 1D
-- Aim to find a 'direction' (i.e. a line) that keeps the most information (or variance) between data points in 2D
+- aim to find a 'direction' (i.e. a line) that keeps the most information (or variance) between data points in 2D
+
+## The dataset
+
+:::: {.columns style="display: flex; align-items: center;"}
+
+::: {.column width="40%"}
+
+- aim to find a direction that keeps the most variance between data points in 2D
+
+| x1    | x2    |
+|------:|------:|
+| 1.37  | 2.58  |
+| -2.30 | -5.21 |
+| -4.59 | -8.04 |
+| 4.13  | 8.20  |
+| ...   | ...   |
+
+:::
+
+::: {.column width="60%"}
 
 ```{python}
+#| fig-align: right
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -243,18 +294,18 @@ rng = np.random.default_rng(0)
 
 # ---- generate data ----
 
-n = 80
+n = 60
 x = rng.uniform(-5, 5, size=n) # x in [-5, 5]
-noise = rng.normal(0, 0.15, size=n) # small Gaussian noise
+noise = rng.normal(0, 0.6, size=n) # small Gaussian noise
 y = 2 * x + 0.1 + noise # y = 2x + 0.1 + noise
 
 df = pd.DataFrame({"x1": x, "x2": y})
 
 # ---- make scatterplot ----
 
-fig, ax = plt.subplots(figsize=(4, 4))
+fig, ax = plt.subplots(figsize=(5.5, 5.5))
 
-ax.scatter(df["x1"], df["x2"], s=25, color="navy")
+ax.scatter(df["x1"], df["x2"], s=25, color="#808080", alpha=0.8)
 
 # Axes through origin
 
@@ -272,11 +323,15 @@ plt.tight_layout()
 plt.show()
 ```
 
+:::
+
+::::
+
 ## Which direction is the best?
 
 :::: {.columns}
 
-::: {.column width="50%"}
+::: {.column width="60%"}
 ```{python}
 import numpy as np
 import matplotlib.pyplot as plt
@@ -319,16 +374,16 @@ P_l  = project_onto_direction(P, u_line)
 P_d  = project_onto_direction(P, u_diag)
 
 # ---- plotting ----
-fig, ax = plt.subplots(figsize=(5, 5))
+fig, ax = plt.subplots(figsize=(5.5, 5.5))
 
 # original points
-ax.scatter(x, y, s=25, color="black", label="Data")
+ax.scatter(x, y, s=25, color="#808080", label="Data", alpha=0.8)
 
 # projection points
-ax.scatter(P_x[0], P_x[1], s=20, color="tab:blue", label="Proj. on $x_1$ axis", alpha=0.2)
-ax.scatter(P_y[0], P_y[1], s=20, color="tab:orange", label="Proj. on $x_2$ axis", alpha=0.2)
-ax.scatter(P_l[0], P_l[1], s=20, color="tab:green", label=r"Proj. on $y=2x+0.1$", alpha=0.2)
-ax.scatter(P_d[0], P_d[1], s=20, color="tab:red", label=r"Proj. on $y=x$", alpha=0.2)
+ax.scatter(P_x[0], P_x[1], s=20, color="tab:blue", label="Proj. on $x_1$ axis", alpha=0.4)
+ax.scatter(P_y[0], P_y[1], s=20, color="tab:orange", label="Proj. on $x_2$ axis", alpha=0.4)
+ax.scatter(P_l[0], P_l[1], s=20, color="tab:green", label=r"Proj. on $y=2x+0.1$", alpha=0.4)
+ax.scatter(P_d[0], P_d[1], s=20, color="tab:red", label=r"Proj. on $y=x$", alpha=0.4)
 
 # draw guide lines for the two non-axis directions
 xx = np.linspace(-5, 5, 100)
@@ -346,14 +401,14 @@ ax.set_xlabel(r"$x_1$")
 ax.set_ylabel(r"$x_2$")
 
 ax.set_aspect("equal", adjustable="box")
-ax.legend(loc="upper left", fontsize=5)
+ax.legend(loc="upper left", fontsize=8)
 plt.tight_layout()
 plt.show()
 ```
 
 :::
 
-::: {.column width="50%"}
+::: {.column width="40%"}
 
 ```{python}
 #| results: asis
@@ -420,17 +475,14 @@ data = {
         var_proj_diag,
     ],
     "Proportion of total": [
-        1.0,
-        prop_x,
-        prop_y,
-        prop_line,
-        prop_diag,
+        f"{p:.1%}"
+        for p in [1.0, prop_x, prop_y, prop_line, prop_diag]
     ],
 }
 
 df = pd.DataFrame(data)
 
-md_table = df.to_markdown(index=False)
+md_table = df.to_markdown(index=False, colalign=("left", "right", "right"))
 
 html = f"""
 <div style="font-size: 15px;">
@@ -445,19 +497,19 @@ display(Markdown(html))
 
 ::::
 
-## PCA automatically searching for informative directions {.smaller}
+## Informative directions {.smaller}
 
 :::: {.columns}
 
-::: {.column width="50%"}
-- PCA automatically searches the most informative direction, called the **first principal component (PC)**
+::: {.column width="40%"}
+- The algorithm automatically searches for the most informative direction, called the **first principal component (PC)**
 - After finding this one, PCA looks for a second PC:
-  - Not overlapping the information already captured by the first PC
+  - Not overlapping the information already captured by the first PC (orthogonal)
   - With as much spread as possible between data points
   - Not needed when 1st PC explains 100% variance
 :::
 
-::: {.column width="50%"}
+::: {.column width="60%"}
 
 ```{python}
 import numpy as np
@@ -523,13 +575,13 @@ m2, b2 = line_params_from_point_and_dir(x_mean, y_mean, pc2[0], pc2[1])
 # ------------------------------------------------------------------
 # 4. Plot scatter + PC lines
 # ------------------------------------------------------------------
-fig, ax = plt.subplots(figsize=(5, 5))
+fig, ax = plt.subplots(figsize=(5.5, 5.5))
 
 ax.set_xlim(-12, 12)
 ax.set_ylim(-12, 12)
 
 # Scatter of original points
-ax.scatter(X[:, 0], X[:, 1], alpha=0.5, label="Data points")
+ax.scatter(X[:, 0], X[:, 1], alpha=0.8, label="Data", color="#808080")
 
 # Plot PC1 and PC2 lines
 ax.plot(pc1_x, pc1_y, color="red",  linewidth=2, label="PC1")
@@ -578,7 +630,7 @@ plt.show()
 ## Generalisation to M-dimensional dataset
 
 ::: {.incremental}
-- The example above is for illustration; [please don't apply PCA to a 2-D dataset in your work]{style="color:red"} 
+- The previous example above is for illustration [**please don't apply PCA to a 2-D dataset in your work**]{style="color:#2e6260"} 
 - For data with M dimensions (not M columns), PCA method will find M (or fewer than M) PCs as a new space to represent the data points
 - These PCs are ranked by variance explained, i.e. #1 PC with maximal variance, followed by #2, #3
 - These PCs are uncorrelated with each other
@@ -591,28 +643,29 @@ remember M dimensions is not the same as M columns.
 
 ## Different ways to understand PCA
 
-1. Maximum variance perspective (we did it!)
-2. Projection perspective
-3. Maths perspective - Eigenvector Computation and Low-Rank Approximations*
+- Maximum variance perspective (this is what we just did!)
+- Projection perspective
+- Maths perspective - Eigenvector Computation and Low-Rank Approximations
+  - Mathematically PCA is built on Linear Algebra principles (week 4). 
+  - See *Chapter 10, Mathematics for Machine Learning*
+  - Or read more in this Medium article: [The Math of Principal Component Analysis (PCA)](https://medium.com/analytics-vidhya/the-math-of-principal-component-analysis-pca-bf7da48247fc)
 
-- See *Chapter 10, Mathematics for Machine Learning*
-
-## Maths perspective
+<!-- ## Maths perspective
 
 - Mathematically PCA is built on Linear Algebra principles (week 4). 
 - The goal is to describe the data using independent vectors. 
-- This is acheived through cosntructing the covariance matrix, which captures the relationships between the different dimensions of the data.
+- This is acheived through constructing the covariance matrix, which captures the relationships between the different dimensions of the data.
 - Read more in this Medium article: [The Math of Principal Component Analysis (PCA)](https://medium.com/analytics-vidhya/the-math-of-principal-component-analysis-pca-bf7da48247fc)
 
 :::{.notes}
 Very briefly thinking back to the linear algebra in week 4. 
-:::
+::: -->
 
 # PCA in practice
 
 ## Illustrating steps of PCA
 <div style="text-align:center;">
-  <img src="images/example_PCA_steps.jpg" alt="Wild of Unsupervised Learning" style="max-width:70%">
+  <img src="images/example_PCA_steps.jpg" alt="Wild of Unsupervised Learning" style="max-width:65%">
   <div style="font-size:0.8em; color: #555; margin-top:4px;">
     Image credit: Mathematics for Machine Learning
   </div>
@@ -623,9 +676,9 @@ Very briefly thinking back to the linear algebra in week 4.
 No hard and fast rule to choose the number of principal components, but there are some general guidelines.
 
 :::{.incremental}
-1. For visualisation: k = 2 or 3  
+1. For visualisation choose $k=2$ or $k=3$  
 2. Keep components with eigenvalues > 1. *Eigenvalue* of a PC is proportional to variance explained by this PC
-3. Scree plot (elbow method): use the point where the bend happens, where the curve changes from *steep* to *flat*
+3. Scree plot (elbow method): use the point where the bend happens, where the curve changes from steep to flat
 :::
 
 ## Scree plots
@@ -741,9 +794,9 @@ num_components = len(explained_var)
 
 # Table of explained variance and cumulative variance
 df_explained_var = pd.DataFrame({
-    "n_pc": np.arange(1, num_components + 1),
-    "explained_var": explained_var,
-    "cum_var": np.cumsum(explained_var)
+    "# PC": np.arange(1, num_components + 1),
+    "explained variance": explained_var,
+    "cumulative variance": np.cumsum(explained_var)
 })
 
 # # print("Table of explained variance")
@@ -782,10 +835,10 @@ else:
 
 # --- Visualise elbow on Scree plot ---
 plt.figure(figsize=(6, 4))
-plt.plot(pcs, explained_var, marker='o', label="Explained Variance Ratio")
+plt.plot(pcs, explained_var, marker='o', label="Explained Variance Ratio", color='#2e6260')
 plt.scatter(
     k, explained_var[k - 1],
-    color='red', s=80, zorder=5,
+    color='#e16fca', s=80, zorder=5,
     label=f"Turning-point elbow (k={k})"
 )
 plt.title("Scree Plot with Turning-Point Elbow")
@@ -816,7 +869,7 @@ plt.show()
 
 ## *PCA* is not *factor analysis*
 
-- PCA aims to find PCs that are combination of original variables for maximising the variance explained.
+- PCA aims to find PCs that are a combination of the original variables to maximise the variance explained.
 - Factor analysis (FA) aims to find hidden factors that underlie or *cause* the observed variables.
 
 <div style="text-align:center;">
@@ -833,6 +886,7 @@ plt.show()
 ::: {.fragment .fade-out fragment-index=1 style="width:100%; margin:0; align-self:start;"}
 Example of PCA on the [MNIST](https://www.kaggle.com/datasets/hojjatk/mnist-dataset) dataset. 
 
+- well known ML dataset 
 - 60,000 examples of handwritten digits 0~9.
 - Each digit is an 28*28 image or 784 pixels (dimensions)
 :::
@@ -851,7 +905,7 @@ Example of PCA on the [MNIST](https://www.kaggle.com/datasets/hojjatk/mnist-data
 ::: {.r-stack}
 
 ::: {.fragment .fade-out fragment-index=1 style="width:100%; margin:0; align-self:start;"}
-[Mapping social vulnerability to floods. A comprehensive framework using a vulnerability index approach and PCA analysis](https://www.sciencedirect.com/science/article/pii/S1470160X23009809)
+["Mapping social vulnerability to floods. A comprehensive framework using a vulnerability index approach and PCA analysis"](https://www.sciencedirect.com/science/article/pii/S1470160X23009809)
 
 - **Research question:** Create an index of social vulnerability to floods in the Somes-Tisa river basin in Romania.
 - **Data:** 76 regions, each with data on 14 indicators 
@@ -873,17 +927,37 @@ Example of PCA on the [MNIST](https://www.kaggle.com/datasets/hojjatk/mnist-data
 
 ## Using PCA is practise 
 
-- large number of variables 
-- want to reduce the variables 
+- large number of variables which you want to reduce 
 - want to understand how the variables relate to each other
 
 ## Quiz 
+
+:::: {.columns}
+
+::: {.column width="60%"}
 
 ::: {.incremental}
 - What is the main goal of PCA?
 - How should you decide how many principal components to retain?
 - I have a dataset with a dimension of 3, should I use PCA to reduce it to 2 dimensions? Why or why not?
 :::
+
+:::
+
+::: {.column width="40%"}
+
+<div style="text-align:center;">
+  <img 
+    src="https://imgs.xkcd.com/comics/k_means_clustering.png" 
+    alt="XKCD - Dimensions" 
+    style="height:340px; width:auto;">
+  <div style="font-size:0.5em; color: #555; margin-top:4px;">Image credit: <a href="https://xkcd.com/1524/">xkcd</a></div>
+</div>
+
+:::
+
+::::
+
 
 ## Key takeaways 
 
@@ -894,6 +968,6 @@ Example of PCA on the [MNIST](https://www.kaggle.com/datasets/hojjatk/mnist-data
 - PCA results can be used for visualisation or as input to regression/clustering.
 
 ## Practical 
-- The practical will focus on calculating and interpreting PCA.  
-- Have your questions prepared! 
+The practical will focus on calculating and interpreting PCA.  
+
 
