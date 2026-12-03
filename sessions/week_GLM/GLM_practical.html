@@ -380,12 +380,12 @@ window.Quarto = {
 <strong>We keep mainstream secondaries only</strong>, so that we are comparing schools that are doing roughly the same job.</li>
 <li>Also note how we generate a new binary variable from OFSTEDRATING for schools that are below Good and the rest. This is created differently in R and Python.</li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org">tidyverse</a></span><span class="op">)</span></span>
@@ -536,12 +536,12 @@ window.Quarto = {
 </section></section><section id="part-1-watching-a-straight-line-fail" class="level1"><h1>Part 1: Watching a straight line fail</h1>
 <section id="task-1---fit-the-linear-probability-model" class="level2"><h2 class="anchored" data-anchor-id="task-1---fit-the-linear-probability-model">Task 1 - Fit the linear probability model</h2>
 <p>Before we do anything clever, do the obvious wrong thing. <code>below_good</code> is a column of 0s and 1s, and nothing stops you putting it on the left of an <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code>. So put it there, regress it on Progress 8, and look at what comes back out.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lpm</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">below_good</span> <span class="op">~</span> <span class="va">P8MEA</span>, data <span class="op">=</span> <span class="va">model_data</span><span class="op">)</span></span>
@@ -622,12 +622,12 @@ F-statistic: 605.9 on 1 and 3168 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </section><section id="task-2---see-it" class="level2"><h2 class="anchored" data-anchor-id="task-2---see-it">Task 2 - See it</h2>
 <p>Numbers are easy to shrug at. Plot it.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">model_data</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">P8MEA</span>, y <span class="op">=</span> <span class="va">below_good</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -672,12 +672,12 @@ F-statistic: 605.9 on 1 and 3168 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section></section><section id="part-2-your-first-logistic-regression" class="level1"><h1>Part 2: Your first logistic regression</h1>
 <section id="task-3---fit-it" class="level2"><h2 class="anchored" data-anchor-id="task-3---fit-it">Task 3 - Fit it</h2>
 <p>The fix is to stop modelling the probability directly, and model the <strong>log-odds</strong> of it instead - a quantity that is perfectly happy running from minus infinity to plus infinity. That is the <em>link function</em>, and in R and Python it is one argument.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">logit1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">below_good</span> <span class="op">~</span> <span class="va">P8MEA</span>, data <span class="op">=</span> <span class="va">model_data</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
@@ -721,8 +721,8 @@ Model:                            GLM   Df Residuals:                     3168
 Model Family:                Binomial   Df Model:                            1
 Link Function:                  Logit   Scale:                          1.0000
 Method:                          IRLS   Log-Likelihood:                -1058.6
-Date:                Tue, 01 Dec 2026   Deviance:                       2117.2
-Time:                        14:57:50   Pearson chi2:                 3.85e+03
+Date:                Thu, 03 Dec 2026   Deviance:                       2117.2
+Time:                        14:29:47   Pearson chi2:                 3.85e+03
 No. Iterations:                     6   Pseudo R-squ. (CS):             0.1622
 Covariance Type:            nonrobust                                         
 ==============================================================================
@@ -772,12 +772,12 @@ P8MEA         -2.6987      0.137    -19.738      0.000      -2.967      -2.431
 </ol>
 </div>
 </div>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">logit1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -819,12 +819,12 @@ dtype: float64</code></pre>
 </div>
 </section><section id="task-5---and-back-to-a-probability" class="level2"><h2 class="anchored" data-anchor-id="task-5---and-back-to-a-probability">Task 5 - And back to a probability</h2>
 <p>Odds are not probabilities, and your reader will want a probability. Going back is one line, and you never have to do it by hand.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">new_schools</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>P8MEA <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">1</span>, <span class="op">-</span><span class="fl">0.5</span>, <span class="fl">0</span>, <span class="fl">0.5</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -888,12 +888,12 @@ dtype: float64</code></pre>
 <p>That is overfitting, and it is why a model’s performance on its own training data is not evidence. You can always improve that number by adding terms. The only honest test is data the model has never seen - which is what the next two lines create.</p>
 </div>
 </div>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Deterministic split on sorted row position - identical in R and Python.</span></span>
@@ -965,8 +965,8 @@ Model:                            GLM   Df Residuals:                     2212
 Model Family:                Binomial   Df Model:                            6
 Link Function:                  Logit   Scale:                          1.0000
 Method:                          IRLS   Log-Likelihood:                -733.58
-Date:                Tue, 01 Dec 2026   Deviance:                       1467.2
-Time:                        14:57:50   Pearson chi2:                 2.75e+03
+Date:                Thu, 03 Dec 2026   Deviance:                       1467.2
+Time:                        14:29:47   Pearson chi2:                 2.75e+03
 No. Iterations:                     7   Pseudo R-squ. (CS):             0.1899
 Covariance Type:            nonrobust                                         
 ================================================================================
@@ -1027,12 +1027,12 @@ PTPRIORHI       -0.0102      0.010     -1.040      0.298      -0.029       0.009
 </div>
 </section><section id="task-7---say-all-six-out-loud" class="level2"><h2 class="anchored" data-anchor-id="task-7---say-all-six-out-loud">Task 7 - Say all six out loud</h2>
 <p>Same recipe as Task 4, applied six times.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/coef.html">coef</a></span><span class="op">(</span><span class="va">logit_full</span><span class="op">)</span><span class="op">)</span>, <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1082,12 +1082,12 @@ dtype: float64</code></pre>
 </section><section id="task-8---centre-the-predictors-and-get-an-intercept-worth-quoting" class="level2"><h2 class="anchored" data-anchor-id="task-8---centre-the-predictors-and-get-an-intercept-worth-quoting">Task 8 - Centre the predictors, and get an intercept worth quoting</h2>
 <p>Task 7 left you with a useless intercept: the odds for a school with a cohort of one pupil, no absence and no disadvantaged pupils. No such school exists.</p>
 <p>There is a standard fix. <strong>Subtract each predictor’s mean from itself</strong>, so that zero stops meaning <em>none</em> and starts meaning <em>average</em>. Progress 8 already arrives this way - that is why it behaved sensibly in Task 3.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">train_c</span> <span class="op">&lt;-</span> <span class="va">train</span> <span class="op">|&gt;</span></span>
@@ -1193,12 +1193,12 @@ dtype: float64</code></pre>
 <section id="task-9---deviance-aic-and-the-pseudo-r-squareds" class="level2"><h2 class="anchored" data-anchor-id="task-9---deviance-aic-and-the-pseudo-r-squareds">Task 9 - Deviance, AIC and the pseudo-R-squareds</h2>
 <p>There is no R-squared here, because there are no residuals in the sense OLS means. What we have instead is a set of numbers built on the <strong>likelihood</strong> - how surprised the model is by the data it saw.</p>
 <p>Every one of these is already sitting in the output you printed at Task 6. The point of this task is to find them there, not to compute them afresh.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/logLik.html">logLik</a></span><span class="op">(</span><span class="va">logit_full</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1329,12 +1329,12 @@ dtype: float64</code></pre>
 <section id="task-10---predict-and-compare-with-doing-nothing" class="level2"><h2 class="anchored" data-anchor-id="task-10---predict-and-compare-with-doing-nothing">Task 10 - Predict, and compare with doing nothing</h2>
 <p>The model does not hand back a yes or a no. For each school it hands back a <strong>probability</strong>, so before counting anything, watch what the 0.5 cut-off does to four individual schools.</p>
 <section id="a---four-schools-one-at-a-time" class="level3"><h3 class="anchored" data-anchor-id="a---four-schools-one-at-a-time">10a - Four schools, one at a time</h3>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p_below</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">logit_full</span>, newdata <span class="op">=</span> <span class="va">test</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
@@ -1415,12 +1415,12 @@ dtype: float64</code></pre>
 </div>
 </section><section id="b---now-count-them-all" class="level3"><h3 class="anchored" data-anchor-id="b---now-count-them-all">10b - Now count them all</h3>
 <p>Here is the whole trap in one step. Count how often you were right, and then count how often you would have been right by <strong>not building a model at all</strong> - by simply saying “not below Good” to every school.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-12-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-1" role="tab" aria-controls="tabset-12-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-2" role="tab" aria-controls="tabset-12-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-12-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-12-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p_below</span>  <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">logit_full</span>, newdata <span class="op">=</span> <span class="va">test</span>, type <span class="op">=</span> <span class="st">"response"</span><span class="op">)</span></span>
@@ -1466,12 +1466,12 @@ dtype: float64</code></pre>
 </div>
 </section><section id="c---that-baseline-is-a-model-you-have-already-fitted" class="level3"><h3 class="anchored" data-anchor-id="c---that-baseline-is-a-model-you-have-already-fitted">10c - That baseline is a model you have already fitted</h3>
 <p>We worked the baseline out arithmetically - <em>what share would I get right by always guessing the commoner answer?</em> But it is also a <strong>model</strong>: an intercept and nothing else. R and <code>statsmodels</code> will fit it for you.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-13-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-13-1" role="tab" aria-controls="tabset-13-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-13-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-13-2" role="tab" aria-controls="tabset-13-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-13-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-13-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb84"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">null_mod</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">below_good</span> <span class="op">~</span> <span class="fl">1</span>, data <span class="op">=</span> <span class="va">train</span>, family <span class="op">=</span> <span class="va">binomial</span><span class="op">)</span></span>
@@ -1535,12 +1535,12 @@ dtype: float64</code></pre>
 </div>
 </section></section><section id="task-11---the-confusion-matrix-shows-you-why" class="level2"><h2 class="anchored" data-anchor-id="task-11---the-confusion-matrix-shows-you-why">Task 11 - The confusion matrix shows you why</h2>
 <p>Accuracy is one number squashed out of four, and the four are more honest.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-14-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-14-1" role="tab" aria-controls="tabset-14-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-14-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-14-2" role="tab" aria-controls="tabset-14-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-14-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-14-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb88"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html">table</a></span><span class="op">(</span>Actual    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="va">test</span><span class="op">$</span><span class="va">below_good</span> <span class="op">==</span> <span class="fl">1</span>, <span class="st">"Below Good"</span>, <span class="st">"Good or better"</span><span class="op">)</span>,</span>
@@ -1587,12 +1587,12 @@ Good or better          24             802</code></pre>
 </section><section id="task-12---roc-and-auc-judge-the-ranking-instead" class="level2"><h2 class="anchored" data-anchor-id="task-12---roc-and-auc-judge-the-ranking-instead">Task 12 - ROC and AUC: judge the ranking instead</h2>
 <p>Everything above hung on the cut-off of <strong>0.5</strong>, and nothing made 0.5 right. So ask a question that does not depend on it at all: does the model put schools in the right <strong>order</strong>?</p>
 <p><strong>ROC</strong> stands for <em>Receiver Operating Characteristic</em>, a name inherited from WWII radar operators and one that tells you nothing useful. <strong>AUC</strong> is the <em>Area Under the Curve</em>.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-15-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-15-1" role="tab" aria-controls="tabset-15-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-15-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-15-2" role="tab" aria-controls="tabset-15-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-15-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-15-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb92"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">roc</span> <span class="op">&lt;-</span> <span class="fu">performance</span><span class="fu">::</span><span class="fu"><a href="https://easystats.github.io/performance/reference/performance_roc.html">performance_roc</a></span><span class="op">(</span><span class="va">logit_full</span>, new_data <span class="op">=</span> <span class="va">test</span><span class="op">)</span></span>
@@ -1661,12 +1661,12 @@ Good or better          24             802</code></pre>
 </div>
 </section><section id="task-13---now-choose-a-cut-off" class="level2"><h2 class="anchored" data-anchor-id="task-13---now-choose-a-cut-off">Task 13 - Now choose a cut-off</h2>
 <p>Only now that you know the model ranks sensibly is the cut-off a sensible question - and it is a <strong>policy</strong> question, not a statistical one.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-16-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-16-1" role="tab" aria-controls="tabset-16-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-16-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-16-2" role="tab" aria-controls="tabset-16-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-16-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-16-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb98"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">thresholds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.5</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>, <span class="fl">0.1</span><span class="op">)</span></span>
@@ -1741,12 +1741,12 @@ Good or better          24             802</code></pre>
 </div>
 <section id="a1---fit-a-mixed-effects-logistic-regression" class="level3"><h3 class="anchored" data-anchor-id="a1---fit-a-mixed-effects-logistic-regression">A1 - Fit a mixed-effects logistic regression</h3>
 <p>A random intercept for local authority, on top of the logistic regression you already have. In R this is <code><a href="https://rdrr.io/pkg/lme4/man/glmer.html">glmer()</a></code> - <code><a href="https://rdrr.io/pkg/lme4/man/lmer.html">lmer()</a></code> with a <code>family</code> argument, exactly the way <code><a href="https://rdrr.io/r/stats/glm.html">glm()</a></code> was <code><a href="https://rdrr.io/r/stats/lm.html">lm()</a></code> with a <code>family</code> argument.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-17-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-17-1" role="tab" aria-controls="tabset-17-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-17-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-17-2" role="tab" aria-controls="tabset-17-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-17-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-17-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb102"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/lme4/lme4/">lme4</a></span><span class="op">)</span></span>
@@ -1843,12 +1843,12 @@ Variance parameters are modeled as log standard deviations</code></pre>
 </div>
 </section><section id="a2---did-the-grouping-actually-help-the-ranking" class="level3"><h3 class="anchored" data-anchor-id="a2---did-the-grouping-actually-help-the-ranking">A2 - Did the grouping actually help the ranking?</h3>
 <p>Here is where today’s scoreboard earns its keep. Fit the same model <strong>without</strong> the random intercept, predict both on the held-out schools, and compare AUC.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-18-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-18-1" role="tab" aria-controls="tabset-18-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-18-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-18-2" role="tab" aria-controls="tabset-18-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-18-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-18-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb108"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">flat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">below_good</span> <span class="op">~</span> <span class="va">P8MEA</span> <span class="op">+</span> <span class="va">PTFSM6CLA1A</span> <span class="op">+</span> <span class="va">PERCTOT</span>,</span>
@@ -1939,12 +1939,12 @@ Variance parameters are modeled as log standard deviations</code></pre>
 </section></section><section id="extension-b---a-different-family-counts-offsets-and-the-negative-binomial" class="level2"><h2 class="anchored" data-anchor-id="extension-b---a-different-family-counts-offsets-and-the-negative-binomial">Extension B - A different family: counts, offsets and the negative binomial</h2>
 <p>Same recipe, different member of the family. Here the outcome is a <strong>count</strong>: how many schools in each local authority are rated below Good?</p>
 <section id="b1---build-the-counts" class="level3"><h3 class="anchored" data-anchor-id="b1---build-the-counts">B1 - Build the counts</h3>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-19-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-19-1" role="tab" aria-controls="tabset-19-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-19-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-19-2" role="tab" aria-controls="tabset-19-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-19-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-19-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb112"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">la</span> <span class="op">&lt;-</span> <span class="va">model_data</span> <span class="op">|&gt;</span></span>
@@ -2000,12 +2000,12 @@ Name: n_below, dtype: float64</code></pre>
 </div>
 </section><section id="b2---poisson-regression-with-an-offset" class="level3"><h3 class="anchored" data-anchor-id="b2---poisson-regression-with-an-offset">B2 - Poisson regression, with an offset</h3>
 <p>An authority with 60 schools will have more schools below Good than one with 8, for reasons that have nothing to do with poverty or absence. The <strong>offset</strong> is how you tell the model to work in rates rather than raw counts: it is a predictor whose coefficient is fixed at 1 rather than estimated.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-20-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-20-1" role="tab" aria-controls="tabset-20-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-20-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-20-2" role="tab" aria-controls="tabset-20-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-20-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-20-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb120"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">pois</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/glm.html">glm</a></span><span class="op">(</span><span class="va">n_below</span> <span class="op">~</span> <span class="va">mean_fsm</span> <span class="op">+</span> <span class="va">mean_abs</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/offset.html">offset</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">n_schools</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -2051,8 +2051,8 @@ Model:                            GLM   Df Residuals:                      147
 Model Family:                 Poisson   Df Model:                            2
 Link Function:                    Log   Scale:                          1.0000
 Method:                          IRLS   Log-Likelihood:                -283.74
-Date:                Tue, 01 Dec 2026   Deviance:                       190.24
-Time:                        14:57:55   Pearson chi2:                     183.
+Date:                Thu, 03 Dec 2026   Deviance:                       190.24
+Time:                        14:29:51   Pearson chi2:                     183.
 No. Iterations:                     5   Pseudo R-squ. (CS):             0.2031
 Covariance Type:            nonrobust                                         
 ==============================================================================
@@ -2082,12 +2082,12 @@ mean_abs       0.2793      0.048      5.807      0.000       0.185       0.374
 </div>
 </section><section id="b3---is-it-overdispersed" class="level3"><h3 class="anchored" data-anchor-id="b3---is-it-overdispersed">B3 - Is it overdispersed?</h3>
 <p>The Poisson model assumes the variance equals the mean. That is a strong assumption and it is usually wrong. Check it before you believe any of the standard errors.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-21-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-21-1" role="tab" aria-controls="tabset-21-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-21-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-21-2" role="tab" aria-controls="tabset-21-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-21-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-21-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb124"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/residuals.html">residuals</a></span><span class="op">(</span><span class="va">pois</span>, type <span class="op">=</span> <span class="st">"pearson"</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/stats/df.residual.html">df.residual</a></span><span class="op">(</span><span class="va">pois</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2100,7 +2100,7 @@ mean_abs       0.2793      0.048      5.807      0.000       0.185       0.374
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pois.pearson_chi2 <span class="op">/</span> pois.df_resid)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code>1.2471515060731997</code></pre>
+<pre><code>1.2471515060731992</code></pre>
 </div>
 </div>
 </div>
@@ -2109,12 +2109,12 @@ mean_abs       0.2793      0.048      5.807      0.000       0.185       0.374
 <p>You should get <strong>1.247</strong>. A value of 1 is what Poisson assumes; much above 2 and the Poisson standard errors are badly optimistic. 1.25 is mild.</p>
 </section><section id="b4---fit-the-negative-binomial-anyway-and-decide-whether-it-was-needed" class="level3"><h3 class="anchored" data-anchor-id="b4---fit-the-negative-binomial-anyway-and-decide-whether-it-was-needed">B4 - Fit the negative binomial anyway, and decide whether it was needed</h3>
 <p>The negative binomial adds one parameter that lets the variance exceed the mean. Fit it, and then make it earn its place.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-22-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-22-1" role="tab" aria-controls="tabset-22-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-22-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-22-2" role="tab" aria-controls="tabset-22-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-22-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-22-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb128"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">nb</span> <span class="op">&lt;-</span> <span class="fu">MASS</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/MASS/man/glm.nb.html">glm.nb</a></span><span class="op">(</span><span class="va">n_below</span> <span class="op">~</span> <span class="va">mean_fsm</span> <span class="op">+</span> <span class="va">mean_abs</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/offset.html">offset</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">n_schools</span><span class="op">)</span><span class="op">)</span>,</span>

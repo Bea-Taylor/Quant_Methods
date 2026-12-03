@@ -394,12 +394,12 @@ Note
 <p>And one more reminder - you will also need to change the variables to the ones you used last week - don’t just copy mine!</p>
 </div>
 </div>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -447,8 +447,8 @@ Note
 Dep. Variable:            log_ATT8SCR   R-squared:                       0.468
 Model:                            OLS   Adj. R-squared:                  0.468
 Method:                 Least Squares   F-statistic:                     2611.
-Date:                Tue, 01 Dec 2026   Prob (F-statistic):               0.00
-Time:                        15:03:23   Log-Likelihood:                 1668.0
+Date:                Thu, 03 Dec 2026   Prob (F-statistic):               0.00
+Time:                        14:34:18   Log-Likelihood:                 1668.0
 No. Observations:                2968   AIC:                            -3332.
 Df Residuals:                    2966   BIC:                            -3320.
 Df Model:                           1                                         
@@ -524,12 +524,12 @@ F-statistic:  2611 on 1 and 2966 DF,  p-value: &lt; 2.2e-16</code></pre>
 <li>Right, we that was a nice and simple starter. We now have a baseline and something to compare your subsequent more sophisticated models to.</li>
 <li>These next steps will be a little trickier and I will be expecting you to use some of the knowledge gained last week to complete the tasks, rather than me giving you all of the right code explicitly.</li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -779,12 +779,12 @@ F-statistic:  2611 on 1 and 2966 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p>For example, if you are using Regions in England as a dummy, setting your reference region as London will mean all other regions are compared to it and they might naturally be lower or higher.</p>
 <p>A good strategy is to select the most or least numerous or important category in your variable, rather than something in the middle. Of course, you may not know which is most important until you run your model, so you may need to go back and reset the reference variable and run the model again.</p>
 <p>Here is some code in R and Python to help you carry out the setting of the reference level (Yes, it’s more straightforward in R!)</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -834,12 +834,12 @@ F-statistic:  2611 on 1 and 2966 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="{callout.note}">
 <p>Note the Python code is far more complicated than the R code, but should prodice similar outputs</p>
 </div>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -880,8 +880,8 @@ F-statistic:  2611 on 1 and 2966 DF,  p-value: &lt; 2.2e-16</code></pre>
 Dep. Variable:            log_ATT8SCR   R-squared:                       0.429
 Model:                            OLS   Adj. R-squared:                  0.424
 Method:                 Least Squares   F-statistic:                     99.29
-Date:                Tue, 01 Dec 2026   Prob (F-statistic):          3.44e-213
-Time:                        15:03:39   Log-Likelihood:                 1138.8
+Date:                Thu, 03 Dec 2026   Prob (F-statistic):          3.44e-213
+Time:                        14:34:29   Log-Likelihood:                 1138.8
 No. Observations:                1868   AIC:                            -2248.
 Df Residuals:                    1853   BIC:                            -2165.
 Df Model:                          14                                         
@@ -978,12 +978,12 @@ F-statistic: 188.3 on 15 and 2935 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 <p>You will notice that the religious character variables nearly all insignificant. As such, lets try collapsing into three groups - “None”, “Christian” and “Non-Christian”</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define mapping function</span></span>
@@ -1024,12 +1024,12 @@ F-statistic: 188.3 on 15 and 2935 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 <p>Now re-run your model</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1077,8 +1077,8 @@ F-statistic: 188.3 on 15 and 2935 DF,  p-value: &lt; 2.2e-16</code></pre>
 Dep. Variable:            log_ATT8SCR   R-squared:                       0.480
 Model:                            OLS   Adj. R-squared:                  0.479
 Method:                 Least Squares   F-statistic:                     912.1
-Date:                Tue, 01 Dec 2026   Prob (F-statistic):               0.00
-Time:                        15:03:39   Log-Likelihood:                 1701.5
+Date:                Thu, 03 Dec 2026   Prob (F-statistic):               0.00
+Time:                        14:34:29   Log-Likelihood:                 1701.5
 No. Observations:                2968   AIC:                            -3395.
 Df Residuals:                    2964   BIC:                            -3371.
 Df Model:                           3                                         
@@ -1174,12 +1174,12 @@ Tip
 </ul>
 <section id="on-your-marks-get-set---go" class="level4"><h4 class="anchored" data-anchor-id="on-your-marks-get-set---go">ON YOUR MARKS, GET SET - GO!!!</h4>
 <p>When you think you have your best model, move on to Task 4 below</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1211,8 +1211,8 @@ Tip
 Dep. Variable:            log_ATT8SCR   R-squared:                       0.844
 Model:                            OLS   Adj. R-squared:                  0.843
 Method:                 Least Squares   F-statistic:                     868.5
-Date:                Tue, 01 Dec 2026   Prob (F-statistic):               0.00
-Time:                        15:03:39   Log-Likelihood:                 3411.9
+Date:                Thu, 03 Dec 2026   Prob (F-statistic):               0.00
+Time:                        14:34:30   Log-Likelihood:                 3411.9
 No. Observations:                2902   AIC:                            -6786.
 Df Residuals:                    2883   BIC:                            -6672.
 Df Model:                          18                                         
@@ -1951,12 +1951,12 @@ F-statistic: 868.5 on 18 and 2883 DF,  p-value: &lt; 2.2e-16</code></pre>
 <p>The deeper problem is that your predictors <strong>overlap</strong>. Disadvantage and absence share a great deal of their explanatory power, and the model has to split that shared portion between them somehow.</p>
 <section id="how-much-is-actually-shared" class="level3"><h3 class="anchored" data-anchor-id="how-much-is-actually-shared">How much is actually shared?</h3>
 <p>Fit each predictor on its own and compare with the full model:</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">r2_of</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">vs</span><span class="op">)</span> <span class="op">{</span></span>
@@ -2001,12 +2001,12 @@ F-statistic: 868.5 on 18 and 2883 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section><section id="splitting-the-shared-variance-fairly---the-lmg-shapley-decomposition" class="level3"><h3 class="anchored" data-anchor-id="splitting-the-shared-variance-fairly---the-lmg-shapley-decomposition">Splitting the shared variance fairly - the LMG / Shapley decomposition</h3>
 <p>Rather than letting the model carve up the shared portion arbitrarily, we can <strong>average each variable’s contribution over every possible order of entry</strong>. Add disadvantage first then absence; then absence first then disadvantage; average what each gained. That average is the <strong>Shapley value</strong>, known in regression as the <strong>LMG decomposition</strong>.</p>
 <p>The function below does it for any number of predictors. There is a package for this - <code>relaimpo::calc.relimp(model, type = "lmg")</code> - but it is not installed here, and writing it out shows you exactly what is being averaged.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lmg_shares</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">outcome</span>, <span class="va">predictors</span>, <span class="va">data</span><span class="op">)</span> <span class="op">{</span></span>

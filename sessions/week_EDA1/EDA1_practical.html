@@ -330,12 +330,12 @@ Note
 <p>Two things in this code are worth understanding rather than copying blindly.</p>
 <p><strong>The <code>na</code> values.</strong> The DfE does not leave blanks. It writes <code>SUPP</code> when a figure has been suppressed because the cohort is too small to publish safely, <code>NE</code> for no entries, <code>LOWCOV</code> for low coverage, and so on. If you do not tell your software these mean “missing”, it will read the whole column as text.</p>
 <p><strong>Dropping rows with no URN.</strong> It’s worth checking why some rows have no school reference number before you filter them out — it turns out they’re local authority and national summary rows, not individual schools. We limit the selection to schools only, which also avoids the silent duplication you’d get from joining on a missing key, because a missing key matches another missing key.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -426,12 +426,12 @@ Note
 </div>
 </section><section id="task-2-first-look-what-have-you-got" class="level1"><h1>Task 2 — First look: what have you got?</h1>
 <p>Before computing anything, find out how big the data is, what the columns are called, and what types your software thinks they are.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(schools.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -632,12 +632,12 @@ $ PERCTOT      &lt;dbl&gt; NA, NA, NA, 8.1, 4.5, NA, NA, NA, 8.2, 42.0, 10.1, 10
 <section id="getting-the-type-wrong-in-code" class="level2"><h2 class="anchored" data-anchor-id="getting-the-type-wrong-in-code">Getting the type wrong, in code</h2>
 <p>Let’s check the data type of each of the columns, the same way you would for any new dataset. The numeric ones came in fine here, because we coerced them with <code><a href="https://readr.tidyverse.org/reference/parse_number.html">parse_number()</a></code> / <code>pd.to_numeric()</code> while reading the data in — but <code>OFSTEDRATING</code> is more subtle. Knowing it is ordinal is not enough. <strong>Your code has to know it too</strong>, and by default it does not.</p>
 <p>Read that column in and ask for its categories in order:</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># As it arrives: just text</span></span>
@@ -674,12 +674,12 @@ $ PERCTOT      &lt;dbl&gt; NA, NA, NA, 8.1, 4.5, NA, NA, NA, 8.2, 42.0, 10.1, 10
 </div>
 </div>
 <p>The fix is to store it as an <strong>ordered</strong> type, stating the order yourself. But there is a trap inside the fix, so we check as we go:</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -771,12 +771,12 @@ $ PERCTOT      &lt;dbl&gt; NA, NA, NA, 8.1, 4.5, NA, NA, NA, 8.2, 42.0, 10.1, 10
 </div>
 </section></section><section id="task-4-missing-values" class="level1"><h1>Task 4 — Missing values</h1>
 <p>Let’s check how much data is missing for each column in the dataframe — this will help us understand the completeness of the data. Earlier you already found that not every row has an Attainment 8 score; now find out whether those gaps are random.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>cols <span class="op">=</span> [<span class="st">"ATT8SCR"</span>, <span class="st">"P8MEA"</span>, <span class="st">"PERCTOT"</span>, <span class="st">"PTFSM6CLA1A"</span>, <span class="st">"OFSTEDRATING"</span>]</span>
@@ -854,12 +854,12 @@ Progress 8 present     3605         1019.0</code></pre>
 </div>
 </section><section id="task-5-describe-one-continuous-variable" class="level1"><h1>Task 5 — Describe one continuous variable</h1>
 <p>Pick a continuous variable. <code>ATT8SCR</code> is the obvious one, but <code>PERCTOT</code> (absence) or <code>PTFSM6CLA1A</code> (% disadvantaged) are just as good, and it is more interesting if the room does not all pick the same one.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>schools[<span class="st">"ATT8SCR"</span>].describe()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -914,12 +914,12 @@ Name: ATT8SCR, dtype: float64</code></pre>
 <p>This is the heart of the practical.</p>
 <p>In the lecture I split Attainment 8 by <strong>school type</strong>, and the low hump turned out to be special schools. Your job is to split it by something <strong>different</strong> and see what you find.</p>
 <p>From here on we work only with mainstream state-funded secondaries, so that we are comparing like with like.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>mainstream <span class="op">=</span> schools[</span>
@@ -948,12 +948,12 @@ Name: ATT8SCR, dtype: float64</code></pre>
 </div>
 <section id="a-worked-example-admissions-policy" class="level2"><h2 class="anchored" data-anchor-id="a-worked-example-admissions-policy">A worked example: admissions policy</h2>
 <p><code>ADMPOL</code> records whether a school selects by ability. Here is the comparison done properly — a table <em>and</em> a plot, because neither is enough on its own.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>

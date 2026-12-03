@@ -321,12 +321,12 @@ window.Quarto = {
 <p><em>Optionally</em> if you want to save the completed notebook to your Github repo, you can <code>add</code>, <code>commit</code>, and <code>push</code> the notebook in Git after you download it. When you’re done for the day, save your changes to the file (This is very important!), then <code>add</code>, <code>commit</code>, and <code>push</code> your work to save the completed notebook.</p>
 </section><section id="task-1-import-the-packages-if-using-python" class="level1"><h1>Task 1 — Import the packages (if using Python)</h1>
 <p>We are going to import some common python packages.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd <span class="co"># pandas is a library for data manipulation</span></span>
@@ -347,12 +347,12 @@ window.Quarto = {
 <p>We are going to look at schools performance data in England.</p>
 <p>The data is sourced from gov.uk <a href="https://www.compare-school-performance.service.gov.uk/download-data">here</a> - HOWEVER I have also saved a copy of the relevant dataset to the Github repo which you can load directly in the code below. In this notebook we’re using the performance table for academic year 2022/23: ‘Performancetables_130242/2022-2023’.</p>
 <p>If you do want to download the data directly from the gov.uk website then you need to choose the academic year ‘2022 to 2023’, then ‘All of England’, then ‘Key stage 4 results (final)’. Then you’ll want to download the ‘Data in CSV format’ and also ‘Explanation of terminology used in the data files’.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_qm_root(start_path: Path <span class="op">=</span> Path.cwd(), anchor: <span class="bu">str</span> <span class="op">=</span> <span class="st">"_quarto.yml"</span>) <span class="op">-&gt;</span> Path:</span>
@@ -481,12 +481,12 @@ e.g.:
 <p>The EBacc has a minimum score of 0, which indicates very poor performance, and a maximum score of 9, which indicates very high performance.</p>
 <section id="tidying-up" class="level2"><h2 class="anchored" data-anchor-id="tidying-up">Tidying up</h2>
 <p>Before we can plot anything, this file needs the same two checks you already did properly last week - data types, and which rows actually belong in the data.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>df.dtypes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -522,12 +522,12 @@ $ EBACCAPS_HI  &lt;dbl&gt; NA, NA, NA, NA, 6.87, 7.21, NA, NA, NA, 5.99, NA, 5.8
 </div>
 </div>
 </div>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>df.loc[:, ebaccs_cols] <span class="op">=</span> df.loc[:, ebaccs_cols].<span class="bu">apply</span>(pd.to_numeric, errors<span class="op">=</span><span class="st">'coerce'</span>)</span>
@@ -557,12 +557,12 @@ See problems(...) for more details.</code></pre>
 </div>
 </div>
 </div>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># record types 4, 5 and 7 are aggregated local authority / national rows,</span></span>
@@ -592,12 +592,12 @@ See problems(...) for more details.</code></pre>
 </div>
 </section></section><section id="task-3-plot-the-distribution" class="level1"><h1>Task 3 — Plot the distribution</h1>
 <p>Let’s try plotting the Average EBacc APS score per pupil.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>n_bins <span class="op">=</span> <span class="dv">10</span></span>
@@ -704,12 +704,12 @@ See problems(...) for more details.</code></pre>
 </ul>
 <p>One way to consider whether it is normally distributed is to overlay the normal distribution on top.</p>
 <p>In Python we can use the package <code>scipy.stats</code> which has functions for generating probability density functions for common distributions. You can see which common distributions <a href="https://docs.scipy.org/doc/scipy/reference/stats.html">here</a>.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scipy.stats <span class="im">as</span> sps <span class="co"># scipy.stats is a library for statistical functions</span></span>
@@ -807,12 +807,12 @@ See problems(...) for more details.</code></pre>
 </li>
 </ul>
 <p>We can plot the Q-Q plot ourselves. Note that before we Q-Q plot the sample data we will need to normalise it - this accounts for the fact that our data is not centred around 0. We will shortly (Task 6) look at normalising the data more explictly.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Drop missing values</span></span>
@@ -886,12 +886,12 @@ See problems(...) for more details.</code></pre>
 <p>Ok, so in case it wasn’t clear from the previous plot we can see that the data definitely isn’t perfectly normal.</p>
 </section></section><section id="task-5-explain-the-skew" class="level1"><h1>Task 5 — Explain the skew</h1>
 <p>If you remember above this dataset includes schools of two different types, we have mainstream schools and special schools. ‘special schools’ refers to schools which cater to students with special educational needs. Let’s see what happens when we split our histogram according to the type of school.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># histogram of # plot histogram of EBACCAPS by RECTYPE</span></span>
@@ -974,12 +974,12 @@ See problems(...) for more details.</code></pre>
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a><span class="co"># special schools</span></span>
 <span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> df[??]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-12-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-1" role="tab" aria-controls="tabset-12-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-2" role="tab" aria-controls="tabset-12-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-12-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-12-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mainstream school</span></span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>df1 <span class="op">=</span> df[??]</span>
@@ -1013,12 +1013,12 @@ See problems(...) for more details.</code></pre>
 <span></span>
 <span><span class="co"># special schools</span></span>
 <span><span class="va">df2</span> <span class="op">&lt;-</span> <span class="va">df</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">RECTYPE</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-13-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-13-1" role="tab" aria-controls="tabset-13-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-13-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-13-2" role="tab" aria-controls="tabset-13-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-13-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-13-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># mainstream school</span></span>
@@ -1183,12 +1183,12 @@ See problems(...) for more details.</code></pre>
 <p>So far we’ve described scores in their own units — an EBacc point. A z-score puts every value on a common scale instead - how many standard deviations a value sits from the mean.</p>
 <p><span class="math display">\[z = \frac{x - \mu}{\sigma}\]</span></p>
 <p>We’ve just seen that mainstream and special schools sit on quite different distributions, so we standardise mainstream schools (<code>df1</code>) against their own mean and standard deviation, rather than mixing the two populations together.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-17-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-17-1" role="tab" aria-controls="tabset-17-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-17-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-17-2" role="tab" aria-controls="tabset-17-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-17-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-17-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>mu1 <span class="op">=</span> df1[<span class="st">'EBACCAPS'</span>].dropna().mean()</span>
@@ -1264,26 +1264,26 @@ See problems(...) for more details.</code></pre>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  .sort_values(<span class="st">'EBACCAPS_z'</span>, ascending<span class="op">=</span><span class="va">True</span>) <span class="op">\</span></span>
 <span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  .head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <pre><code>                                           SCHNAME  EBACCAPS  EBACCAPS_z
-141         The Lloyd Williamson School Foundation       0.0   -2.947927
 1276                    Progress Schools - Toxteth       0.0   -2.947927
-5210                      Kings Education (Oxford)       0.0   -2.947927
-5327                                    Brookes UK       0.0   -2.947927
 3423                    Maranatha Christian School       0.0   -2.947927
-2770                             Kings Bournemouth       0.0   -2.947927
-1536                      Beis Ruchel Girls School       0.0   -2.947927
-301                      Eifa International School       0.0   -2.947927
 1064  The National Mathematics and Science College       0.0   -2.947927
-2346                              Learning4Life-GY       0.0   -2.947927</code></pre>
+2770                             Kings Bournemouth       0.0   -2.947927
+301                      Eifa International School       0.0   -2.947927
+141         The Lloyd Williamson School Foundation       0.0   -2.947927
+2346                              Learning4Life-GY       0.0   -2.947927
+5210                      Kings Education (Oxford)       0.0   -2.947927
+473                                   Kings London       0.0   -2.947927
+5327                                    Brookes UK       0.0   -2.947927</code></pre>
 </div>
 </div>
 </div>
 <p>Standardising doesn’t change the shape of a distribution, only its location and scale — everything just shifts to be centred on 0 with a spread of 1. You can see that by plotting the z-scores themselves:</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-19-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-19-1" role="tab" aria-controls="tabset-19-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-19-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-19-2" role="tab" aria-controls="tabset-19-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-19-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-19-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">6</span>))</span>
@@ -1341,12 +1341,12 @@ See problems(...) for more details.</code></pre>
 </section><section id="task-7-calculate-a-probability-from-the-normal-distribution" class="level1"><h1>Task 7 — Calculate a probability from the normal distribution</h1>
 <p>If we’re willing to accept <code>EBACCAPS</code> is approximately normally distributed, we can answer questions like “what proportion of schools would we expect to score above 6.0?” using nothing but a mean and a standard deviation, without needing the raw data at all.</p>
 <p>The Q-Q plots above showed the whole dataset is clearly not normal — but restricting to mainstream schools removed the second hump caused by special schools, which is why we’ve been standardising <code>df1</code> rather than the full dataset since the z-scores section above. Even mainstream schools weren’t a perfect diagonal line on the Q-Q plot, but the whole point of the probaility distirbution to be able to aprpoximatethe data using a matehmatical distirbution, hence simplifying the analysis. So treat what follows as a working approximation, not a guarantee.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-21-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-21-1" role="tab" aria-controls="tabset-21-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-21-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-21-2" role="tab" aria-controls="tabset-21-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-21-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-21-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mainstream schools:  mu = </span><span class="sc">{</span>mu1<span class="sc">:.2f}</span><span class="ss">, std = </span><span class="sc">{</span>std1<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1366,12 +1366,12 @@ See problems(...) for more details.</code></pre>
 </div>
 </div>
 <p><code>scipy.stats.norm</code> gives us probabilities directly from those two numbers: <code>.cdf(x, mu, std)</code> returns <span class="math inline">\(P(X \leq x)\)</span>, and <code>.sf(x, mu, std)</code> (“survival function”) returns <span class="math inline">\(P(X &gt; x)\)</span>, i.e.&nbsp;<span class="math inline">\(1 - \text{cdf}(x)\)</span>. In R, the equivalent is <code>pnorm(x, mu, std)</code> and <code>pnorm(x, mu, std, lower.tail = FALSE)</code>.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-22-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-22-1" role="tab" aria-controls="tabset-22-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-22-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-22-2" role="tab" aria-controls="tabset-22-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-22-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-22-1-tab">
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>threshold <span class="op">=</span> <span class="fl">6.0</span></span>

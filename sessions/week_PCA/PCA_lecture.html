@@ -162,12 +162,13 @@
 </section>
 <section id="last-week" class="slide level2">
 <h2>Last week</h2>
-<p><strong>Lecture 8 was on multilevel regression</strong></p>
+<p><strong>Lecture 8 was on generalised linear models</strong></p>
 <p>Looked at:</p>
 <ul>
-<li class="fragment">Understand Ordinary Least Squares (OLS) and Linear Mixed Effects (LME) models</li>
-<li class="fragment">Understand the difference between <em>Fixed Effects</em> and <em>Random Effects</em></li>
-<li class="fragment">Can use Python or R to run OLS and LME</li>
+<li class="fragment">Understand the purpose of the link function</li>
+<li class="fragment">Fitting binary logistic regression</li>
+<li class="fragment">Model evaluation using ROC and AUC<br>
+</li>
 </ul>
 </section>
 <section id="this-week" class="slide level2">
@@ -184,14 +185,19 @@
 <p>By the end of this lecture you should be able to:</p>
 <ol type="1">
 <li class="fragment">Explain the motivation of dimensionality reduction</li>
-<li class="fragment">Describe the principle of Principal Component Analysis</li>
-<li class="fragment">Apply PCA to school datasets or other datasets</li>
+<li class="fragment">Describe the method of Principal Component Analysis</li>
+<li class="fragment">Apply Principal Component Analysis to school datasets or other datasets</li>
 </ol>
 </section>
 <section>
 <section id="supervised-vs-unsupervised-learning" class="title-slide slide level1 center">
 <h1>Supervised vs unsupervised learning</h1>
-<p>Two main categories of machine learning.</p>
+<div class="fragment fade-in" data-fragment-index="1" style="text-align:center;">
+<img src="images/supervised_unsupervised.png" alt="Machine learning types." style="max-width:70%">
+<div style="font-size:0.8em; color: #555; margin-top:4px;">
+<pre><code>Two of the main types of machine learning.  </code></pre>
+</div>
+</div>
 </section>
 <section id="supervised-learning" class="slide level2">
 <h2>Supervised learning</h2>
@@ -329,12 +335,22 @@
 <h2>High-dimensional data</h2>
 <p><em>The curse of dimensionality!</em></p>
 <p>When data has a large number of dimensions:</p>
+<div class="columns">
+<div class="column" style="width:60%;">
 <ul>
 <li class="fragment">Analysis is hard, e.g.&nbsp;multicollinearity &amp; variable selection in linear models</li>
 <li class="fragment">Interpretation is challenging</li>
 <li class="fragment">Visualisation is impossible</li>
 <li class="fragment">Storage is expensive</li>
 </ul>
+</div><div class="column" style="width:40%;">
+<div style="text-align:center;">
+<img src="https://imgs.xkcd.com/comics/dimensions.png" alt="XKCD - Dimensions" style="height:340px; width:auto;">
+<div style="font-size:0.5em; color: #555; margin-top:4px;">
+Image credit: <a href="https://xkcd.com/1524/">xkcd</a>
+</div>
+</div>
+</div></div>
 </section>
 <section id="exploitable-properties" class="slide level2">
 <h2>Exploitable properties</h2>
@@ -343,6 +359,12 @@
 <li class="fragment">Many dimensions are correlated</li>
 <li class="fragment">The data often lies in an underlying lower-dimensional space</li>
 </ul>
+<div class="fragment">
+<div style="background-color:#2e6260; color:white; padding:8px; border-radius:5px; margin-top:10px;">
+<p><em>Note</em></p>
+Mathematically, this is related to identifying the basis of a vector space. We want to remove redundant information to make the description as simple as possible.
+</div>
+</div>
 </section>
 <section id="dimensionality-reduction" class="slide level2">
 <h2>Dimensionality reduction</h2>
@@ -351,8 +373,8 @@
 </li>
 <li class="fragment">Doesn’t change the number of data points</li>
 <li class="fragment">Often there is a cost of information loss</li>
-<li class="fragment">It is <em>unsupervised learning</em>, and there is no ground truth to validate the result</li>
-<li class="fragment">Can be viewed as <em>data compression</em></li>
+<li class="fragment">It is <em>unsupervised learning</em> — hence there is no ground truth to validate the result</li>
+<li class="fragment">Can be conceptualised as <em>data compression</em></li>
 </ul>
 </section>
 <section id="dimensionality-reduction-as-compression" class="slide level2">
@@ -407,11 +429,11 @@ Source: Wikipedia.</code></pre>
 </section></section>
 <section>
 <section id="principal-component-analysis-pca" class="title-slide slide level1 center">
-<h1>Principal component analysis (PCA)</h1>
+<h1>Principal Component Analysis (PCA)</h1>
 
 </section>
-<section id="pca" class="slide level2">
-<h2>PCA</h2>
+<section id="principal-component-analysis" class="slide level2">
+<h2>Principal Component Analysis</h2>
 <ul>
 <li>A method for linear dimensionality reduction</li>
 <li>Each new dimension is a linear combination of original ones</li>
@@ -420,37 +442,77 @@ Source: Wikipedia.</code></pre>
 </ul>
 <p><span style="font-size:0.6em; color:#555;">*Pearson, Karl. “LIII. On lines and planes of closest fit to systems of points in space.” The London, Edinburgh, and Dublin philosophical magazine and journal of science 2.11 (1901): 559-572</span></p>
 </section>
-<section id="illustration" class="slide level2">
-<h2>Illustration</h2>
+<section id="example-in-2d" class="slide level2">
+<h2>Example (in 2D)</h2>
 <ul>
 <li>simplified example of PCA from 2D to 1D</li>
-<li>Aim to find a ‘direction’ (i.e.&nbsp;a line) that keeps the most information (or variance) between data points in 2D</li>
+<li>aim to find a ‘direction’ (i.e.&nbsp;a line) that keeps the most information (or variance) between data points in 2D</li>
 </ul>
-<div id="6e7e26ee" class="cell" data-execution_count="1">
+</section>
+<section id="the-dataset" class="slide level2">
+<h2>The dataset</h2>
+<div class="columns" style="display: flex; align-items: center;">
+<div class="column" style="width:40%;">
+<ul>
+<li>aim to find a direction that keeps the most variance between data points in 2D</li>
+</ul>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">x1</th>
+<th style="text-align: right;">x2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1.37</td>
+<td style="text-align: right;">2.58</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">-2.30</td>
+<td style="text-align: right;">-5.21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">-4.59</td>
+<td style="text-align: right;">-8.04</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4.13</td>
+<td style="text-align: right;">8.20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">…</td>
+<td style="text-align: right;">…</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:60%;">
+<div id="c7ddf44e" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-right">
 <figure>
-<p><a href="PCA_lecture_files/figure-revealjs/cell-2-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="PCA_lecture_files/figure-revealjs/cell-2-output-1.png" width="375" height="360"></a></p>
+<p><a href="PCA_lecture_files/figure-revealjs/cell-2-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="PCA_lecture_files/figure-revealjs/cell-2-output-1.png" class="quarto-figure quarto-figure-right" width="519" height="504"></a></p>
 </figure>
 </div>
 </div>
 </div>
+</div></div>
 </section>
 <section id="which-direction-is-the-best" class="slide level2">
 <h2>Which direction is the best?</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
-<div id="6362d40e" class="cell" data-execution_count="2">
+<div class="column" style="width:60%;">
+<div id="ee5e0703" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><a href="PCA_lecture_files/figure-revealjs/cell-3-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="PCA_lecture_files/figure-revealjs/cell-3-output-1.png" width="471" height="456"></a></p>
+<p><a href="PCA_lecture_files/figure-revealjs/cell-3-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="PCA_lecture_files/figure-revealjs/cell-3-output-1.png" width="519" height="504"></a></p>
 </figure>
 </div>
 </div>
 </div>
-</div><div class="column" style="width:50%;">
-<div id="bf6f1b5e" class="cell" data-results="asis" data-execution_count="3">
+</div><div class="column" style="width:40%;">
+<div id="adbdda6b" class="cell" data-results="asis" data-execution_count="3">
 <div class="cell-output cell-output-display cell-output-markdown">
 <div style="font-size: 15px;">
 <table class="caption-top">
@@ -469,28 +531,28 @@ Source: Wikipedia.</code></pre>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Original data (total)</td>
-<td style="text-align: right;">43.8053</td>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">44.9866</td>
+<td style="text-align: right;">100.0%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Projection on <span class="math inline">\(x_1\)</span> axis</td>
-<td style="text-align: right;">8.79708</td>
-<td style="text-align: right;">0.200822</td>
+<td style="text-align: right;">8.95121</td>
+<td style="text-align: right;">19.9%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Projection on <span class="math inline">\(x_2\)</span> axis</td>
-<td style="text-align: right;">35.0083</td>
-<td style="text-align: right;">0.799178</td>
+<td style="text-align: right;">36.0354</td>
+<td style="text-align: right;">80.1%</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Projection on <span class="math inline">\(y=2x+0.1\)</span></td>
-<td style="text-align: right;">43.8013</td>
-<td style="text-align: right;">0.999908</td>
+<td style="text-align: right;">44.9121</td>
+<td style="text-align: right;">99.8%</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Projection on <span class="math inline">\(y=x\)</span></td>
-<td style="text-align: right;">39.4468</td>
-<td style="text-align: right;">0.900502</td>
+<td style="text-align: right;">40.3602</td>
+<td style="text-align: right;">89.7%</td>
 </tr>
 </tbody>
 </table>
@@ -499,25 +561,25 @@ Source: Wikipedia.</code></pre>
 </div>
 </div></div>
 </section>
-<section id="pca-automatically-searching-for-informative-directions" class="slide level2 smaller">
-<h2>PCA automatically searching for informative directions</h2>
+<section id="informative-directions" class="slide level2 smaller">
+<h2>Informative directions</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
+<div class="column" style="width:40%;">
 <ul>
-<li>PCA automatically searches the most informative direction, called the <strong>first principal component (PC)</strong></li>
+<li>The algorithm automatically searches for the most informative direction, called the <strong>first principal component (PC)</strong></li>
 <li>After finding this one, PCA looks for a second PC:
 <ul>
-<li>Not overlapping the information already captured by the first PC</li>
+<li>Not overlapping the information already captured by the first PC (orthogonal)</li>
 <li>With as much spread as possible between data points</li>
 <li>Not needed when 1st PC explains 100% variance</li>
 </ul></li>
 </ul>
-</div><div class="column" style="width:50%;">
-<div id="467b9489" class="cell" data-execution_count="4">
+</div><div class="column" style="width:60%;">
+<div id="5b34eac7" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><a href="PCA_lecture_files/figure-revealjs/cell-5-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="PCA_lecture_files/figure-revealjs/cell-5-output-1.png" width="499" height="383"></a></p>
+<p><a href="PCA_lecture_files/figure-revealjs/cell-5-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="PCA_lecture_files/figure-revealjs/cell-5-output-1.png" width="537" height="446"></a></p>
 </figure>
 </div>
 </div>
@@ -527,7 +589,7 @@ Source: Wikipedia.</code></pre>
 <section id="generalisation-to-m-dimensional-dataset" class="slide level2">
 <h2>Generalisation to M-dimensional dataset</h2>
 <ul>
-<li class="fragment">The example above is for illustration; <span style="color:red">please don’t apply PCA to a 2-D dataset in your work</span></li>
+<li class="fragment">The previous example above is for illustration <span style="color:#2e6260"><strong>please don’t apply PCA to a 2-D dataset in your work</strong></span></li>
 <li class="fragment">For data with M dimensions (not M columns), PCA method will find M (or fewer than M) PCs as a new space to represent the data points</li>
 <li class="fragment">These PCs are ranked by variance explained, i.e.&nbsp;#1 PC with maximal variance, followed by #2, #3</li>
 <li class="fragment">These PCs are uncorrelated with each other</li>
@@ -549,36 +611,26 @@ Source: Wikipedia.</code></pre>
 </section>
 <section id="different-ways-to-understand-pca" class="slide level2">
 <h2>Different ways to understand PCA</h2>
-<ol type="1">
-<li>Maximum variance perspective (we did it!)</li>
-<li>Projection perspective</li>
-<li>Maths perspective - Eigenvector Computation and Low-Rank Approximations*</li>
-</ol>
 <ul>
-<li>See <em>Chapter 10, Mathematics for Machine Learning</em></li>
-</ul>
-</section>
-<section id="maths-perspective" class="slide level2">
-<h2>Maths perspective</h2>
+<li>Maximum variance perspective (this is what we just did!)</li>
+<li>Projection perspective</li>
+<li>Maths perspective - Eigenvector Computation and Low-Rank Approximations
 <ul>
 <li>Mathematically PCA is built on Linear Algebra principles (week 4).</li>
-<li>The goal is to describe the data using independent vectors.</li>
-<li>This is acheived through cosntructing the covariance matrix, which captures the relationships between the different dimensions of the data.</li>
-<li>Read more in this Medium article: <a href="https://medium.com/analytics-vidhya/the-math-of-principal-component-analysis-pca-bf7da48247fc">The Math of Principal Component Analysis (PCA)</a></li>
+<li>See <em>Chapter 10, Mathematics for Machine Learning</em></li>
+<li>Or read more in this Medium article: <a href="https://medium.com/analytics-vidhya/the-math-of-principal-component-analysis-pca-bf7da48247fc">The Math of Principal Component Analysis (PCA)</a></li>
+</ul></li>
 </ul>
-<aside class="notes">
-<p>Very briefly thinking back to the linear algebra in week 4.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<!-- ## Maths perspective
+
+- Mathematically PCA is built on Linear Algebra principles (week 4). 
+- The goal is to describe the data using independent vectors. 
+- This is acheived through constructing the covariance matrix, which captures the relationships between the different dimensions of the data.
+- Read more in this Medium article: [The Math of Principal Component Analysis (PCA)](https://medium.com/analytics-vidhya/the-math-of-principal-component-analysis-pca-bf7da48247fc)
+
+:::{.notes}
+Very briefly thinking back to the linear algebra in week 4. 
+::: -->
 </section></section>
 <section>
 <section id="pca-in-practice" class="title-slide slide level1 center">
@@ -588,7 +640,7 @@ Source: Wikipedia.</code></pre>
 <section id="illustrating-steps-of-pca" class="slide level2">
 <h2>Illustrating steps of PCA</h2>
 <div style="text-align:center;">
-<img src="images/example_PCA_steps.jpg" alt="Wild of Unsupervised Learning" style="max-width:70%">
+<img src="images/example_PCA_steps.jpg" alt="Wild of Unsupervised Learning" style="max-width:65%">
 <div style="font-size:0.8em; color: #555; margin-top:4px;">
 <pre><code>Image credit: Mathematics for Machine Learning</code></pre>
 </div>
@@ -598,10 +650,10 @@ Source: Wikipedia.</code></pre>
 <h2>How to choose k?</h2>
 <p>No hard and fast rule to choose the number of principal components, but there are some general guidelines.</p>
 <ol type="1">
-<li class="fragment">For visualisation: k = 2 or 3<br>
+<li class="fragment">For visualisation choose <span class="math inline">\(k=2\)</span> or <span class="math inline">\(k=3\)</span><br>
 </li>
 <li class="fragment">Keep components with eigenvalues &gt; 1. <em>Eigenvalue</em> of a PC is proportional to variance explained by this PC</li>
-<li class="fragment">Scree plot (elbow method): use the point where the bend happens, where the curve changes from <em>steep</em> to <em>flat</em></li>
+<li class="fragment">Scree plot (elbow method): use the point where the bend happens, where the curve changes from steep to flat</li>
 </ol>
 </section>
 <section id="scree-plots" class="slide level2">
@@ -612,7 +664,7 @@ Source: Wikipedia.</code></pre>
 </section>
 <section id="example-pca-on-performance-disadvantage-attributes-of-school-data" class="slide level2">
 <h2>Example: PCA on performance &amp; disadvantage attributes of school data</h2>
-<div id="b7b570b0" class="cell" data-execution_count="5">
+<div id="4ab81718" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display cell-output-markdown">
 <div style="font-size: 12px;">
 <table class="caption-top">
@@ -677,15 +729,15 @@ Source: Wikipedia.</code></pre>
 <h2>Scree plot</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div id="20f37a0e" class="cell" data-execution_count="6">
+<div id="22f2eeba" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display cell-output-markdown">
 <div style="font-size: 18px;">
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th style="text-align: right;">n_pc</th>
-<th style="text-align: right;">explained_var</th>
-<th style="text-align: right;">cum_var</th>
+<th style="text-align: right;"># PC</th>
+<th style="text-align: right;">explained variance</th>
+<th style="text-align: right;">cumulative variance</th>
 </tr>
 </thead>
 <tbody>
@@ -745,7 +797,7 @@ Source: Wikipedia.</code></pre>
 </div>
 </div>
 </div><div class="column" style="width:50%;">
-<div id="aa6c66e3" class="cell" data-execution_count="7">
+<div id="856a1672" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -775,7 +827,7 @@ Source: Wikipedia.</code></pre>
 <section id="pca-is-not-factor-analysis" class="slide level2">
 <h2><em>PCA</em> is not <em>factor analysis</em></h2>
 <ul>
-<li>PCA aims to find PCs that are combination of original variables for maximising the variance explained.</li>
+<li>PCA aims to find PCs that are a combination of the original variables to maximise the variance explained.</li>
 <li>Factor analysis (FA) aims to find hidden factors that underlie or <em>cause</em> the observed variables.</li>
 </ul>
 <div style="text-align:center;">
@@ -791,6 +843,7 @@ Source: Wikipedia.</code></pre>
 <div class="fragment fade-out" data-fragment-index="1" style="width:100%; margin:0; align-self:start;">
 <p>Example of PCA on the <a href="https://www.kaggle.com/datasets/hojjatk/mnist-dataset">MNIST</a> dataset.</p>
 <ul>
+<li>well known ML dataset</li>
 <li>60,000 examples of handwritten digits 0~9.</li>
 <li>Each digit is an 28*28 image or 784 pixels (dimensions)</li>
 </ul>
@@ -807,7 +860,7 @@ Source: Wikipedia.</code></pre>
 <h2>Example of PCA on a research question</h2>
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="1" style="width:100%; margin:0; align-self:start;">
-<p><a href="https://www.sciencedirect.com/science/article/pii/S1470160X23009809">Mapping social vulnerability to floods. A comprehensive framework using a vulnerability index approach and PCA analysis</a></p>
+<p><a href="https://www.sciencedirect.com/science/article/pii/S1470160X23009809">“Mapping social vulnerability to floods. A comprehensive framework using a vulnerability index approach and PCA analysis”</a></p>
 <ul>
 <li><strong>Research question:</strong> Create an index of social vulnerability to floods in the Somes-Tisa river basin in Romania.</li>
 <li><strong>Data:</strong> 76 regions, each with data on 14 indicators
@@ -829,18 +882,27 @@ Source: Wikipedia.</code></pre>
 <section id="using-pca-is-practise" class="slide level2">
 <h2>Using PCA is practise</h2>
 <ul>
-<li>large number of variables</li>
-<li>want to reduce the variables</li>
+<li>large number of variables which you want to reduce</li>
 <li>want to understand how the variables relate to each other</li>
 </ul>
 </section>
 <section id="quiz-2" class="slide level2">
 <h2>Quiz</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
 <ul>
 <li class="fragment">What is the main goal of PCA?</li>
 <li class="fragment">How should you decide how many principal components to retain?</li>
 <li class="fragment">I have a dataset with a dimension of 3, should I use PCA to reduce it to 2 dimensions? Why or why not?</li>
 </ul>
+</div><div class="column" style="width:40%;">
+<div style="text-align:center;">
+<img src="https://imgs.xkcd.com/comics/k_means_clustering.png" alt="XKCD - Dimensions" style="height:340px; width:auto;">
+<div style="font-size:0.5em; color: #555; margin-top:4px;">
+Image credit: <a href="https://xkcd.com/1524/">xkcd</a>
+</div>
+</div>
+</div></div>
 </section>
 <section id="key-takeaways" class="slide level2">
 <h2>Key takeaways</h2>
@@ -854,11 +916,7 @@ Source: Wikipedia.</code></pre>
 </section>
 <section id="practical" class="slide level2">
 <h2>Practical</h2>
-<ul>
-<li>The practical will focus on calculating and interpreting PCA.<br>
-</li>
-<li>Have your questions prepared!</li>
-</ul>
+<p>The practical will focus on calculating and interpreting PCA.</p>
 
 
 </section></section>

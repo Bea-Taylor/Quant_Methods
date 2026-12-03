@@ -319,12 +319,12 @@ window.Quarto = {
 <p>You can use your data from last week, but I’ve created a nice clean dataset and added a few extra spicy variables about teachers and schools’ workforce in there for fun. All of that data is from here: <a href="https://explore-education-statistics.service.gov.uk/data-catalogue?themeId=b601b9ea-b1c7-4970-b354-d1f695c446f1&amp;sortBy=newest&amp;geographicLevel=SCH" class="uri">https://explore-education-statistics.service.gov.uk/data-catalogue?themeId=b601b9ea-b1c7-4970-b354-d1f695c446f1&amp;sortBy=newest&amp;geographicLevel=SCH</a></p>
 <p>To save time, you might just want to download it directly from this course’s own repository:</p>
 <p><a href="https://raw.githubusercontent.com/Bea-Taylor/Quant_Methods/main/sessions/data/Performancetables_130242/2022-2023/school_data_2223.csv" class="uri">https://raw.githubusercontent.com/Bea-Taylor/Quant_Methods/main/sessions/data/Performancetables_130242/2022-2023/school_data_2223.csv</a></p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a></span>
@@ -391,12 +391,12 @@ window.Quarto = {
 <li>To get us going we are going to run our ‘show-stopper’ model from last week so that we can compare this with a final linear mixed effects version at the end of the practical.</li>
 <li>You should run your best model (without any interaction effects) from last week, however, to help you along my best model from last week looked like this:</li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -428,8 +428,8 @@ window.Quarto = {
 Dep. Variable:            log_ATT8SCR   R-squared:                       0.844
 Model:                            OLS   Adj. R-squared:                  0.843
 Method:                 Least Squares   F-statistic:                     868.5
-Date:                Tue, 01 Dec 2026   Prob (F-statistic):               0.00
-Time:                        15:02:02   Log-Likelihood:                 3411.9
+Date:                Thu, 03 Dec 2026   Prob (F-statistic):               0.00
+Time:                        14:33:15   Log-Likelihood:                 3411.9
 No. Observations:                2902   AIC:                            -6786.
 Df Residuals:                    2883   BIC:                            -6672.
 Df Model:                          18                                         
@@ -531,12 +531,12 @@ F-statistic: 868.5 on 18 and 2883 DF,  p-value: &lt; 2.2e-16</code></pre>
 </li>
 <li>Below is some code to visualise those groups as boxplots.</li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -696,12 +696,12 @@ F-statistic: 868.5 on 18 and 2883 DF,  p-value: &lt; 2.2e-16</code></pre>
 <li>
 <strong>Remember</strong> A high ICC is a strong indication that a multilevel / mixed effects model is a suitable modelling strategy to pursue to try and explain these group-level differences</li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -782,12 +782,12 @@ F-statistic: 868.5 on 18 and 2883 DF,  p-value: &lt; 2.2e-16</code></pre>
 <li><p>You will also remember from the lecture, that we can run our null model using standard statistical software. - In R, we use the <code>lmer</code> package, whereas in Python for now we’ll use <code>statsmodels</code></p></li>
 <li><p>First run the model as below:</p></li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -866,12 +866,12 @@ Fixed effects:
 <ul>
 <li>Once we have run the model we can calculate the ICC:</li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>var_components <span class="op">=</span> null_fit.cov_re.iloc[<span class="dv">0</span>, <span class="dv">0</span>]  <span class="co"># random intercept variance</span></span>
@@ -905,12 +905,12 @@ OFSTEDRATING | 0.560</code></pre>
 <li>You will know by now that I am a big advovate of visualising everything as we go, so here is a visualisation of the null model which shows the different intercept values for the different group</li>
 <li>Remember, we can think of the intercept as the ‘baseline’ expected for our dependent variable</li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -1008,12 +1008,12 @@ OFSTEDRATING | 0.560</code></pre>
 <li>In the lecture you saw that after running the null model (assuming the ICC indicates that a mixed effects model is recommended) the next stage is to test that model by adding in a predictor variable</li>
 <li>You can use any predictor you like and once you get used to running these models, you can even skip this step, but for now we are going to build gradually and I am going to experiment with the % disadvantaged variable</li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -1143,7 +1143,7 @@ dtype: float64</code></pre>
 </div>
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>ax.legend(title<span class="op">=</span><span class="st">"OFSTED rating"</span>, loc<span class="op">=</span><span class="st">"lower center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.25</span>), ncol<span class="op">=</span><span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code>&lt;matplotlib.legend.Legend object at 0x7f3d93bfaa70&gt;</code></pre>
+<pre><code>&lt;matplotlib.legend.Legend object at 0x7f64b401ea70&gt;</code></pre>
 </div>
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>ax.set_xscale(<span class="st">"log"</span>)</span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>ax.set_yscale(<span class="st">"log"</span>)</span>
@@ -1243,12 +1243,12 @@ dtype: float64</code></pre>
 <li>And again, in the lecture we saw that the next stage once you have allowed your intercepts to vary, is to allow your slopes to vary as well</li>
 <li>Here’s the visualisation of those varying slopes and intercepts:</li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-9-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-1" role="tab" aria-controls="tabset-9-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-9-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-9-2" role="tab" aria-controls="tabset-9-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-9-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-9-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -1344,7 +1344,7 @@ dtype: float64</code></pre>
 </div>
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>ax.legend(title<span class="op">=</span><span class="st">"Ofsted rating"</span>, loc<span class="op">=</span><span class="st">"lower center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="op">-</span><span class="fl">0.25</span>), ncol<span class="op">=</span><span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output cell-output-stdout">
-<pre><code>&lt;matplotlib.legend.Legend object at 0x7f3d937b53c0&gt;</code></pre>
+<pre><code>&lt;matplotlib.legend.Legend object at 0x7f64a7de13c0&gt;</code></pre>
 </div>
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
 <span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1456,12 +1456,12 @@ dtype: float64</code></pre>
 <ul>
 <li>And now we can also fit the model using statistical software</li>
 </ul>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-10-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-1" role="tab" aria-controls="tabset-10-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-10-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-10-2" role="tab" aria-controls="tabset-10-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-10-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-10-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -1645,12 +1645,12 @@ boundary (singular) fit: see help('isSingular')</code></pre>
 <section id="nested-1-gor_namelaname" class="level4"><h4 class="anchored" data-anchor-id="nested-1-gor_namelaname">Nested — <code>(1 | gor_name/LANAME)</code>
 </h4>
 <p>Put the <strong>top</strong> level in <code>groups</code>, the <strong>lower</strong> level in <code>vc_formula</code>:</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-11-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-1" role="tab" aria-controls="tabset-11-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-11-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-11-2" role="tab" aria-controls="tabset-11-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-11-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-11-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb80"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lme_nested</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/lme4/man/lmer.html">lmer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">ATT8SCR</span><span class="op">)</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">PTFSM6CLA1A</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">PERCTOT</span><span class="op">)</span> <span class="op">+</span></span>
@@ -1677,12 +1677,12 @@ boundary (singular) fit: see help('isSingular')</code></pre>
 </section><section id="crossed-1-ofstedrating-1-laname" class="level4"><h4 class="anchored" data-anchor-id="crossed-1-ofstedrating-1-laname">Crossed — <code>(1 | OFSTEDRATING) + (1 | LANAME)</code>
 </h4>
 <p>Ofsted rating and local authority are <strong>not</strong> nested - a school’s rating tells you nothing about which authority it sits in. So there is no top level to put in <code>groups</code>. The trick is to give <code>groups</code> a <strong>constant</strong> column and put <em>everything</em> in <code>vc_formula</code>:</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-12-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-1" role="tab" aria-controls="tabset-12-1" aria-selected="true" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-12-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-12-2" role="tab" aria-controls="tabset-12-2" aria-selected="false" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-12-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-12-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb82"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">lme_crossed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/lme4/man/lmer.html">lmer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">ATT8SCR</span><span class="op">)</span> <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">PTFSM6CLA1A</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">PERCTOT</span><span class="op">)</span> <span class="op">+</span></span>
@@ -1788,12 +1788,12 @@ boundary (singular) fit: see help('isSingular')</code></pre>
 </div>
 </div>
 </section><section id="my-final-mixed-effects-model" class="level4"><h4 class="anchored" data-anchor-id="my-final-mixed-effects-model">My final mixed effects model</h4>
-<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode">
+<div class="tabset-margin-container"></div><div class="panel-tabset qna-question multicode" data-group="language">
 <ul class="nav nav-tabs" role="tablist">
 <li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-13-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-13-1" role="tab" aria-controls="tabset-13-1" aria-selected="true" href=""><img src="../images/python-logo-only.png" class="img-fluid" width="30"></a></li>
 <li class="nav-item" role="presentation"><a class="nav-link" id="tabset-13-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-13-2" role="tab" aria-controls="tabset-13-2" aria-selected="false" href=""><img src="../images/Rlogo.png" width="41" height="30"></a></li>
 </ul>
-<div class="tab-content qna-question multicode">
+<div class="tab-content qna-question multicode" data-group="language">
 <div id="tabset-13-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-13-1-tab">
 <div class="cell">
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Sorry, I really tried to get this working properly with pymer, but I couldn't - too much pain. </span></span>
