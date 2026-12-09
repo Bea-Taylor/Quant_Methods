@@ -6,10 +6,11 @@ format:
   ipynb: default
 filters:
   - qna
-  - quarto
+  - multicode
+  - quarto # keep Quarto's built-ins as the last filter or it won't work
 ---
 
-This week, we will focus on clustering analysis on the attainment and disadvantage variables of schools in England, aiming to identify the groups within these schools in terms of attainment and disadvantange dimensions. 
+This week, we will focus on clustering analysis on the attainment and disadvantage variables of schools in England, aiming to identify the groups within these schools in terms of attainment and disadvantange dimensions.
 
 The practical consists of the following steps:
 
@@ -21,9 +22,14 @@ The practical consists of the following steps:
 6. Compare the two clustering results.
 7. Map the schools using their geospatial locations.
 
+Every code step is shown in both **Python** and **R** - use the tabs above each code block to switch between them. The cluster numbers can differ between the two languages (see the note at the end of the K-means section).
+
 ## Setup
 
-We first import the Python libraries needed for data handling, clustering, and plotting.
+We first load the libraries needed for data handling, clustering, and plotting.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 import numpy as np
@@ -40,9 +46,23 @@ sns.set(style="whitegrid", context="notebook")
 plt.rcParams["figure.figsize"] = (8, 6)
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+#| message: false
+library(tidyverse)
+library(sf)
+
+# K-means (kmeans) and hierarchical clustering (hclust) are part of base R
+```
+:::
+
 ## Load school data
 
 We now load the DfE school dataset of 2022-2023.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 url_school = "https://raw.githubusercontent.com/huanfachen/QM/refs/heads/main/sessions/L6_data/Performancetables_130242/2022-2023/england_filtered.csv"
@@ -54,9 +74,26 @@ print(df_school.shape)
 print(df_school.head())
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+url_school <- "https://raw.githubusercontent.com/huanfachen/QM/refs/heads/main/sessions/L6_data/Performancetables_130242/2022-2023/england_filtered.csv"
+
+df_school <- read.csv(url_school)
+
+dim(df_school)
+
+head(df_school)
+```
+:::
+
 ## Load LAD-to-county lookup and filter to London
 
 We need to keep only schools in **Inner London** or **Outer London**. To do this, we join a LAD-to-county lookup table to the school data.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
+
 ```{python}
 # Raw link to the lookup table
 url_lad_county = "https://raw.githubusercontent.com/huanfachen/QM/refs/heads/main/sessions/L10_data/Local_Authority_District_to_County_(December_2024)_Lookup_in_EN.csv"
@@ -66,10 +103,25 @@ df_lad_county = pd.read_csv(url_lad_county)
 print(df_lad_county.head())
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# Raw link to the lookup table
+url_lad_county <- "https://raw.githubusercontent.com/huanfachen/QM/refs/heads/main/sessions/L10_data/Local_Authority_District_to_County_(December_2024)_Lookup_in_EN.csv"
+
+df_lad_county <- read.csv(url_lad_county, fileEncoding = "UTF-8-BOM")
+
+head(df_lad_county)
+```
+:::
+
 Now, we join the lookup to the school data:
 
-- Match `LANAME` in `df_school` with `LAD24NM` in `df_lad_county`.  
+- Match `LANAME` in `df_school` with `LAD24NM` in `df_lad_county`.
 - Keep only rows where `CTY24NM` is **Inner London** or **Outer London**.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 # Merge school data with LAD→County lookup
@@ -87,59 +139,78 @@ df_school_london = df_school_london[london_filter].copy()
 df_school_london["CTY24NM"].value_counts()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# Merge school data with LAD→County lookup
+df_school_london <- df_school |>
+  left_join(
+    df_lad_county |> select(LAD24NM, CTY24NM),
+    by = c("LANAME" = "LAD24NM")
+  ) |>
+  # Filter to Inner and Outer London
+  filter(CTY24NM %in% c("Inner London", "Outer London"))
+
+count(df_school_london, CTY24NM)
+```
+:::
+
 ## Select clustering variables
 
-The metadata of the school data is available [here](https://github.com/huanfachen/QM/blob/main/sessions/L6_data/Performancetables_130249/2022-2023/census_meta.csv). For convenience, the columns are described as below:  
-1. **URN**: Unique Reference Number identifying a school.  
-2. **SCHNAME.x**: School name as recorded in the official register.  
-3. **LEA**: Local Education Authority (code).  
-4. **LANAME**: Name of the Local Authority.  
-5. **TOWN.x**: Town in which the school is located.  
-6. **gor_name**: Government Office Region name.  
-7. **TOTPUPS**: Total number of pupils on roll.  
-8. **ATT8SCR**: Average Attainment 8 score for all pupils.  
-9. **ATT8SCRENG**: Average Attainment 8 score for English subject grouping.  
-10. **ATT8SCRMAT**: Average Attainment 8 score for Maths subject grouping.  
-11. **ATT8SCR_FSM6CLA1A**: Average Attainment 8 score for pupils eligible for Free School Meals in the last 6 years and/or Children Looked After.  
-12. **ATT8SCR_NFSM6CLA1A**: Average Attainment 8 score for pupils not eligible for Free School Meals in the last 6 years and not Children Looked After.  
-13. **ATT8SCR_BOYS**: Average Attainment 8 score for male pupils.  
-14. **ATT8SCR_GIRLS**: Average Attainment 8 score for female pupils.  
-15. **P8MEA**: Progress 8 measure for all pupils.  
-16. **P8MEA_FSM6CLA1A**: Progress 8 measure for disadvantaged pupils (FSM6 and/or CLA1A).  
-17. **P8MEA_NFSM6CLA1A**: Progress 8 measure for non-disadvantaged pupils.  
-18. **PTFSM6CLA1A**: Percentage of pupils eligible for FSM6 and/or CLA1A.  
-19. **PTNOTFSM6CLA1A**: Percentage of pupils not eligible for FSM6 and/or CLA1A.  
-20. **PNUMEAL**: Percentage of pupils whose first language is known or believed to be other than English.  
-21. **PNUMENGFL**: Percentage of pupils whose first language is English.  
-22. **PTPRIORLO**: Percentage of pupils with low prior attainment from Key Stage 2.  
-23. **PTPRIORHI**: Percentage of pupils with high prior attainment from Key Stage 2.  
-24. **NORB**: Number of boys on roll.  
-25. **NORG**: Number of girls on roll.  
-26. **PNUMFSMEVER**: Percentage of pupils who have been eligible for free school meals in the past six years (FSM6 measure).  
-27. **PERCTOT**: Percentage of total pupil absence (authorised and unauthorised combined).  
-28. **PPERSABS10**: Percentage of pupils who are persistently absent (overall absence rate 10% or more).  
-29. **SCHOOLTYPE.x**: Official classification of the school type (e.g., Academy, Community, Voluntary Aided).  
-30. **RELCHAR**: Religious character of the school (e.g., Church of England, Roman Catholic, None).  
-31. **ADMPOL.y**: Admission policy type (e.g., non-selective, selective).  
-32. **ADMPOL_PT**: Percentage breakdown related to admission policy (context-specific).  
-33. **gender_name**: Gender intake of the school (Mixed, Boys, Girls).  
-34. **OFSTEDRATING**: Latest Ofsted inspection overall effectiveness grade.  
-35. **MINORGROUP**: Ethnic minority group classification for aggregation purposes.  
-36. **easting**: Ordnance Survey Easting coordinate of school location.  
-37. **northing**: Ordnance Survey Northing coordinate of school location.  
+The metadata of the school data is available [here](https://github.com/huanfachen/QM/blob/main/sessions/L6_data/Performancetables_130249/2022-2023/census_meta.csv). For convenience, the columns are described as below:
+1. **URN**: Unique Reference Number identifying a school.
+2. **SCHNAME.x**: School name as recorded in the official register.
+3. **LEA**: Local Education Authority (code).
+4. **LANAME**: Name of the Local Authority.
+5. **TOWN.x**: Town in which the school is located.
+6. **gor_name**: Government Office Region name.
+7. **TOTPUPS**: Total number of pupils on roll.
+8. **ATT8SCR**: Average Attainment 8 score for all pupils.
+9. **ATT8SCRENG**: Average Attainment 8 score for English subject grouping.
+10. **ATT8SCRMAT**: Average Attainment 8 score for Maths subject grouping.
+11. **ATT8SCR_FSM6CLA1A**: Average Attainment 8 score for pupils eligible for Free School Meals in the last 6 years and/or Children Looked After.
+12. **ATT8SCR_NFSM6CLA1A**: Average Attainment 8 score for pupils not eligible for Free School Meals in the last 6 years and not Children Looked After.
+13. **ATT8SCR_BOYS**: Average Attainment 8 score for male pupils.
+14. **ATT8SCR_GIRLS**: Average Attainment 8 score for female pupils.
+15. **P8MEA**: Progress 8 measure for all pupils.
+16. **P8MEA_FSM6CLA1A**: Progress 8 measure for disadvantaged pupils (FSM6 and/or CLA1A).
+17. **P8MEA_NFSM6CLA1A**: Progress 8 measure for non-disadvantaged pupils.
+18. **PTFSM6CLA1A**: Percentage of pupils eligible for FSM6 and/or CLA1A.
+19. **PTNOTFSM6CLA1A**: Percentage of pupils not eligible for FSM6 and/or CLA1A.
+20. **PNUMEAL**: Percentage of pupils whose first language is known or believed to be other than English.
+21. **PNUMENGFL**: Percentage of pupils whose first language is English.
+22. **PTPRIORLO**: Percentage of pupils with low prior attainment from Key Stage 2.
+23. **PTPRIORHI**: Percentage of pupils with high prior attainment from Key Stage 2.
+24. **NORB**: Number of boys on roll.
+25. **NORG**: Number of girls on roll.
+26. **PNUMFSMEVER**: Percentage of pupils who have been eligible for free school meals in the past six years (FSM6 measure).
+27. **PERCTOT**: Percentage of total pupil absence (authorised and unauthorised combined).
+28. **PPERSABS10**: Percentage of pupils who are persistently absent (overall absence rate 10% or more).
+29. **SCHOOLTYPE.x**: Official classification of the school type (e.g., Academy, Community, Voluntary Aided).
+30. **RELCHAR**: Religious character of the school (e.g., Church of England, Roman Catholic, None).
+31. **ADMPOL.y**: Admission policy type (e.g., non-selective, selective).
+32. **ADMPOL_PT**: Percentage breakdown related to admission policy (context-specific).
+33. **gender_name**: Gender intake of the school (Mixed, Boys, Girls).
+34. **OFSTEDRATING**: Latest Ofsted inspection overall effectiveness grade.
+35. **MINORGROUP**: Ethnic minority group classification for aggregation purposes.
+36. **easting**: Ordnance Survey Easting coordinate of school location.
+37. **northing**: Ordnance Survey Northing coordinate of school location.
 
 As the focus is to explore the performance and disadvantage of schools, we will keep the following variables, which is the same as Week-9:
 
-1. **PTFSM6CLA1A** – Percentage of pupils eligible for Free School Meals in the past six years (FSM6) and/or Children Looked After (CLA1A).  
-2. **PTNOTFSM6CLA1A** – Percentage of pupils not eligible for FSM6 and not CLA1A.  
-3. **PNUMEAL** – Percentage of pupils whose first language is known or believed to be other than English.  
-4. **PNUMFSMEVER** – Percentage of pupils who have ever been eligible for Free School Meals in the past six years (FSM6 measure).  
-5. **ATT8SCR_FSM6CLA1A** – Average Attainment 8 score for pupils eligible for FSM6 and/or CLA1A.  
-6. **ATT8SCR_NFSM6CLA1A** – Average Attainment 8 score for pupils not eligible for FSM6 and not CLA1A.  
-7. **ATT8SCR_BOYS** – Average Attainment 8 score for male pupils.  
-8. **ATT8SCR_GIRLS** – Average Attainment 8 score for female pupils.  
-9. **P8MEA_FSM6CLA1A** – Progress 8 measure for disadvantaged pupils (FSM6 and/or CLA1A).  
+1. **PTFSM6CLA1A** – Percentage of pupils eligible for Free School Meals in the past six years (FSM6) and/or Children Looked After (CLA1A).
+2. **PTNOTFSM6CLA1A** – Percentage of pupils not eligible for FSM6 and not CLA1A.
+3. **PNUMEAL** – Percentage of pupils whose first language is known or believed to be other than English.
+4. **PNUMFSMEVER** – Percentage of pupils who have ever been eligible for Free School Meals in the past six years (FSM6 measure).
+5. **ATT8SCR_FSM6CLA1A** – Average Attainment 8 score for pupils eligible for FSM6 and/or CLA1A.
+6. **ATT8SCR_NFSM6CLA1A** – Average Attainment 8 score for pupils not eligible for FSM6 and not CLA1A.
+7. **ATT8SCR_BOYS** – Average Attainment 8 score for male pupils.
+8. **ATT8SCR_GIRLS** – Average Attainment 8 score for female pupils.
+9. **P8MEA_FSM6CLA1A** – Progress 8 measure for disadvantaged pupils (FSM6 and/or CLA1A).
 10. **P8MEA_NFSM6CLA1A** – Progress 8 measure for non-disadvantaged pupils.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 cols_for_clustering = [
@@ -152,13 +223,42 @@ df_school_reduced = df_school_london[cols_for_clustering].copy()
 df_school_reduced.head()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+cols_for_clustering <- c(
+  "PTFSM6CLA1A", "PTNOTFSM6CLA1A", "PNUMEAL", "PNUMFSMEVER",
+  "ATT8SCR_FSM6CLA1A", "ATT8SCR_NFSM6CLA1A", "ATT8SCR_BOYS", "ATT8SCR_GIRLS",
+  "P8MEA_FSM6CLA1A", "P8MEA_NFSM6CLA1A"
+)
+
+df_school_reduced <- df_school_london[, cols_for_clustering]
+head(df_school_reduced)
+```
+:::
+
 ## Check and handle missing values
 
 Clustering algorithms cannot directly work with missing values, so we have to handle them. We will use **KNN imputation**, which fills in missing values based on similar rows.
 
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
+
 ```{python}
 df_school_reduced.isna().sum()
 ```
+
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+colSums(is.na(df_school_reduced))
+```
+:::
+
+In Python we use `KNNImputer()` from `sklearn.impute`. Base R has no KNN imputer, so in R we reuse the short `knn_impute()` function from Practical 9, which does the same thing.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 # Use K-nearest neighbours imputation (k = 5)
@@ -175,11 +275,55 @@ df_reduced_imputed = pd.DataFrame(
 df_reduced_imputed.head()
 ```
 
-For each missing value, KNNImputer looks at the 5 most similar schools and uses their values to fill the gap. This helps us keep as many London schools as possible in the analysis.
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# KNN imputation: fill each missing value with the mean of the k nearest rows
+knn_impute <- function(df, k = 5) {
+  X <- as.matrix(df)
+  out <- X
+  n_vars <- ncol(X)
+  col_means <- colMeans(X, na.rm = TRUE)
+
+  for (i in which(rowSums(is.na(X)) > 0)) {
+    # squared differences between row i and every row (NA where either is missing)
+    diffs <- sweep(X, 2, X[i, ])^2
+    n_shared <- rowSums(!is.na(diffs))
+    # distance over the shared variables, scaled up to all variables
+    d <- sqrt(rowSums(diffs, na.rm = TRUE) * n_vars / n_shared)
+    d[i] <- NA                # a row is not its own neighbour
+    d[n_shared == 0] <- NA    # no variables in common
+
+    for (j in which(is.na(X[i, ]))) {
+      donors <- which(!is.na(X[, j]) & !is.na(d))
+      if (length(donors) == 0) {
+        # nothing to compare against (e.g. a row that is entirely missing):
+        # fall back to the column mean, as sklearn's KNNImputer does
+        out[i, j] <- col_means[j]
+        next
+      }
+      nearest <- donors[order(d[donors])][seq_len(min(k, length(donors)))]
+      out[i, j] <- mean(X[nearest, j])
+    }
+  }
+  as.data.frame(out)
+}
+
+# Use K-nearest neighbours imputation (k = 5)
+df_reduced_imputed <- knn_impute(df_school_reduced, k = 5)
+
+head(df_reduced_imputed)
+```
+:::
+
+For each missing value, the KNN imputer looks at the 5 most similar schools and uses their values to fill the gap. This helps us keep as many London schools as possible in the analysis.
 
 ## Standardise variables
 
-Different variables are measured on different scales (e.g. ratio vs scores). To avoid one variable dominating the distance measure, we standardise them so each has mean $$0$$ and standard deviation $$1$$.
+Different variables are measured on different scales (e.g. ratio vs scores). To avoid one variable dominating the distance measure, we standardise them so each has mean $0$ and standard deviation $1$. In Python we use `StandardScaler()`; in R, the built-in `scale()` function does the same job.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 scaler = StandardScaler()
@@ -195,17 +339,36 @@ df_scaled = pd.DataFrame(
 df_scaled.describe().T
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# scale() returns a matrix that remembers the means and standard deviations,
+# which we need later to convert the centroids back to the original units
+scaled_matrix <- scale(df_reduced_imputed)
+
+df_scaled <- as.data.frame(scaled_matrix)
+
+# mean, standard deviation, min and max of each variable
+sapply(df_scaled, function(x) c(mean = mean(x), sd = sd(x), min = min(x), max = max(x))) |>
+  t() |>
+  round(3)
+```
+:::
+
 After scaling, each variable is on a similar scale, which makes distance-based methods like K-means and hierarchical clustering more sensible.
 
 ## K-means clustering
 
-We now run **K-means** on the scaled data. We need to choose the number of clusters $$k$$. We will:
+We now run **K-means** on the scaled data. We need to choose the number of clusters $k$. We will:
 
-1. Try different values of *k*.  
-2. Plot the **inertia** (within-cluster sum of squares).  
-3. Use the **elbow method** to pick a reasonable $$k$$.
+1. Try different values of *k*.
+2. Plot the **inertia** (within-cluster sum of squares).
+3. Use the **elbow method** to pick a reasonable $k$.
 
-### Elbow plot to choose $$k$$
+### Elbow plot to choose $k$
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 inertias = []
@@ -229,12 +392,39 @@ plt.xticks(k_values)
 plt.show()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+set.seed(42)  # K-means starts from random centres, so fix the seed
+k_values <- 2:10  # try k = 2 to 10
+
+# tot.withinss is the inertia (within-cluster sum of squares)
+inertias <- sapply(k_values, function(k) {
+  kmeans(df_scaled, centers = k, nstart = 10)$tot.withinss
+})
+
+ggplot(data.frame(k = k_values, inertia = inertias), aes(x = k, y = inertia)) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = k_values) +
+  labs(
+    x = "Number of clusters (k)",
+    y = "Inertia (within-cluster sum of squares)",
+    title = "K-means: Elbow plot (London schools)"
+  ) +
+  theme_minimal()
+```
+:::
+
 In this elbow plot, each point shows how *tight* the clusters are for that *k*, and we are looking for a “bend” or “elbow” where increasing *k* gives only small improvements. This *k* represents a good trade-off between model complexity (i.e. number of clusters) and performance. Here, we will choose k=5
 
-### Fit K-means with chosen $$k$$
+### Fit K-means with chosen $k$
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
-k_val = 5 
+k_val = 5
 
 kmeans_final = KMeans(
     n_clusters=k_val,
@@ -252,9 +442,35 @@ df_school_london["cluster_kmeans"] = kmeans_labels
 print(df_school_london["cluster_kmeans"].value_counts().sort_index())
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+k_val <- 5
+
+set.seed(42)
+kmeans_final <- kmeans(df_scaled, centers = k_val, nstart = 10)
+
+kmeans_labels <- kmeans_final$cluster
+
+# Store labels in the London school data frame
+df_school_london$cluster_kmeans <- kmeans_labels
+
+table(df_school_london$cluster_kmeans)
+```
+:::
+
+:::{.callout-note}
+
+The cluster numbers are only labels, and they differ between Python and R. Python numbers the clusters from 0, while R numbers them from 1. K-means also starts from randomly chosen centres, and the two languages choose them differently, so "Cluster 3" in Python may be a different group of schools from "Cluster 3" in R. Compare the clusters by what they contain (e.g. their centroids), not by their numbers.
+
+:::
+
 ### Inspect K-means cluster centroids
 
 We will look at the *typical* school in each cluster by examining the cluster centroids back in the original units.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 centroids_scaled = kmeans_final.cluster_centers_
@@ -268,23 +484,43 @@ df_centroids.index = [f"Cluster {i}" for i in range(k_val)]
 
 print(df_centroids)
 ```
- 
+
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+centroids_scaled <- kmeans_final$centers
+
+# undo the standardisation: multiply by the standard deviation, then add the mean
+centroids_original <- centroids_scaled |>
+  sweep(2, attr(scaled_matrix, "scaled:scale"), "*") |>
+  sweep(2, attr(scaled_matrix, "scaled:center"), "+")
+
+df_centroids <- as.data.frame(centroids_original)
+rownames(df_centroids) <- paste("Cluster", 1:k_val)
+
+round(df_centroids, 2)
+```
+:::
+
 ### Plot of K-means cluster centroids
 
 We will use the following code to visualise the cluster centroids in multiple dimensions.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 # adapted from this tutorial: https://towardsdatascience.com/how-to-make-stunning-radar-charts-with-python-implemented-in-matplotlib-and-plotly-91e21801d8ca
 def radar_plot_cluster_centroids(df_cluster_centroid):
     # parameters
     # df_cluster_centroid: a dataframe with rows representing a cluster centroid and columns representing variables
-    
+
     # manually 'close' the line
     categories = df_cluster_centroid.columns.values.tolist()
     categories = [*categories, categories[0]]
-    
+
     label_loc = np.linspace(start=0, stop=2 * np.pi, num=len(categories))
-    
+
     plt.figure(figsize=(12, 8))
     plt.subplot(polar=True)
     for index, row in df_cluster_centroid.iterrows():
@@ -298,15 +534,62 @@ def radar_plot_cluster_centroids(df_cluster_centroid):
     plt.show()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+radar_plot_cluster_centroids <- function(df_cluster_centroid) {
+  # df_cluster_centroid: a data frame with rows representing a cluster centroid
+  # (row names are the cluster labels) and columns representing variables
+
+  # one row per cluster and variable
+  df_long <- df_cluster_centroid |>
+    rownames_to_column("cluster") |>
+    pivot_longer(-cluster, names_to = "variable", values_to = "value") |>
+    mutate(variable = factor(variable, levels = colnames(df_cluster_centroid)))
+
+  # coord_polar() wraps the x axis into a circle but joins points with curves;
+  # setting is_linear to TRUE makes it join them with straight lines instead.
+  # clip = "off" stops long variable names being cut off at the edges.
+  coord_radar <- ggproto(
+    NULL, coord_polar(clip = "off"),
+    is_linear = function(coord) TRUE
+  )
+
+  # geom_polygon 'closes' each line back to its first point
+  ggplot(df_long, aes(x = variable, y = value, group = cluster, colour = cluster)) +
+    geom_polygon(fill = NA, linewidth = 0.8) +
+    coord_radar +
+    labs(title = "Cluster centroid comparison", x = NULL, y = NULL, colour = NULL) +
+    theme_minimal() +
+    theme(axis.text.x = element_text(size = 8))
+}
+```
+:::
+
 Can you observe and describe the difference between cluster centroids?
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 radar_plot_cluster_centroids(df_centroids)
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+#| fig-width: 10
+#| fig-height: 7
+radar_plot_cluster_centroids(df_centroids)
+```
+:::
+
 ### Visualising clusters with selected variables
 
-To visualise all data points coloured by the clusters, we can pick up two variables (such as Attainment 8 for FSM vs non-FSM students) and create a scatterplot. 
+To visualise all data points coloured by the clusters, we can pick up two variables (such as Attainment 8 for FSM vs non-FSM students) and create a scatterplot.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 x_var = "ATT8SCR_FSM6CLA1A"
@@ -326,13 +609,35 @@ plt.tight_layout()
 plt.show()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+#| warning: false
+x_var <- "ATT8SCR_FSM6CLA1A"
+y_var <- "ATT8SCR_NFSM6CLA1A"
+
+# .data[[x_var]] lets us use a column whose name is stored in a variable
+ggplot(df_school_london, aes(x = .data[[x_var]], y = .data[[y_var]],
+                             colour = factor(cluster_kmeans))) +
+  geom_point(alpha = 0.7) +
+  labs(
+    title = sprintf("K-means clusters (k=%d) (London schools)\non %s vs %s", k_val, x_var, y_var),
+    colour = "Cluster"
+  ) +
+  theme_minimal()
+```
+:::
+
 ## Hierarchical (Agglomerative) clustering
 
-We now apply **hierarchical clustering** using `AgglomerativeClustering`. This builds a tree (dendrogram) that shows how clusters are merged step-by-step.
+We now apply **hierarchical clustering**, using `AgglomerativeClustering` in Python and `hclust()` in R. This builds a tree (dendrogram) that shows how clusters are merged step-by-step.
 
 ### Helper function to plot dendrogram
 
-We reconstruct a linkage matrix from the fitted model, following the pattern used in scikit-learn tutorials.
+In Python, we reconstruct a linkage matrix from the fitted model, following the pattern used in scikit-learn tutorials. In R, no helper is needed.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 def plot_dendrogram(model, **kwargs):
@@ -362,9 +667,20 @@ def plot_dendrogram(model, **kwargs):
     dendrogram(linkage_matrix, **kwargs)
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+# No helper needed: hclust() stores the full merge tree, and as.dendrogram()
+# turns it into an object that plot() can draw directly.
+```
+:::
+
 ### Fit hierarchical model
 
-We first fit a model that builds the full tree so that we can draw the dendrogram.
+We first fit a model that builds the full tree so that we can draw the dendrogram. In R, Ward's linkage on Euclidean distances is `method = "ward.D2"`.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 agg_full = AgglomerativeClustering(
@@ -377,9 +693,22 @@ agg_full = AgglomerativeClustering(
 agg_full = agg_full.fit(df_scaled)
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+hc_full <- hclust(
+  dist(df_scaled, method = "euclidean"),
+  method = "ward.D2"
+)
+```
+:::
+
 ### Plot truncated dendrogram
 
 We only show the top few levels so the plot is not too crowded.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 plt.figure(figsize=(10, 6))
@@ -397,10 +726,38 @@ plt.tight_layout()
 plt.show()
 ```
 
-- Each merge in the tree shows two clusters being joined.  
-- A big vertical jump suggests a natural place to cut the tree into a small number of clusters.### Cut tree into a chosen number of clusters
+#### ![](../images/Rlogo.png){width="41" height="30"}
 
-We now choose a number of clusters (e.g. 5, for easier comparison with K-means).
+```{r}
+#| fig-width: 10
+#| fig-height: 6
+dend <- as.dendrogram(hc_full)
+
+# cut the tree between its 15th and 16th highest merges and keep only the part
+# above the cut, so the plot shows the top 16 branches
+merge_heights <- sort(hc_full$height, decreasing = TRUE)
+cut_height <- mean(merge_heights[15:16])
+dend_top <- cut(dend, h = cut_height)$upper
+
+plot(
+  dend_top,
+  main = "Hierarchical Clustering Dendrogram (truncated) - London schools",
+  xlab = "Cluster index (not individual school)",
+  ylab = "Distance",
+  leaflab = "none"
+)
+```
+:::
+
+- Each merge in the tree shows two clusters being joined.
+- A big vertical jump suggests a natural place to cut the tree into a small number of clusters.
+
+### Cut tree into a chosen number of clusters
+
+We now choose a number of clusters (e.g. 5, for easier comparison with K-means). In Python we fit the model again with `n_clusters`; in R we cut the tree we have already built with `cutree()`.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 n_clusters_hier = 5
@@ -418,7 +775,23 @@ df_school_london = df_school_london.assign(cluster_hier=hier_labels)
 df_school_london["cluster_hier"].value_counts().sort_index()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+n_clusters_hier <- 5
+
+hier_labels <- cutree(hc_full, k = n_clusters_hier)
+
+df_school_london$cluster_hier <- hier_labels
+
+table(df_school_london$cluster_hier)
+```
+:::
+
 ### Plot of hierarchical cluster centroids
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 df_hc = df_school_reduced.copy()
@@ -428,9 +801,28 @@ df_hc_centroid = df_hc.groupby('cluster_hier').mean()
 radar_plot_cluster_centroids(df_hc_centroid)
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+#| fig-width: 10
+#| fig-height: 7
+df_hc_centroid <- df_school_reduced |>
+  mutate(cluster_hier = paste("Cluster", hier_labels)) |>
+  group_by(cluster_hier) |>
+  summarise(across(everything(), ~ mean(.x, na.rm = TRUE))) |>
+  column_to_rownames("cluster_hier")
+
+radar_plot_cluster_centroids(df_hc_centroid)
+```
+:::
+
 ### Visualising clusters with selected variables
 
 We reuse the same two attainment variables but colour by hierarchical cluster.
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
+
 ```{python}
 plt.figure()
 sns.scatterplot(
@@ -446,16 +838,35 @@ plt.tight_layout()
 plt.show()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+#| warning: false
+ggplot(df_school_london, aes(x = .data[[x_var]], y = .data[[y_var]],
+                             colour = factor(cluster_hier))) +
+  geom_point(alpha = 0.7) +
+  labs(
+    title = sprintf("Hierarchical clusters (n=%d) (London schools)\non %s vs %s",
+                    n_clusters_hier, x_var, y_var),
+    colour = "Cluster"
+  ) +
+  theme_minimal()
+```
+:::
+
 ## Map London schools by cluster
 
-Finally, we map the London schools in 2D space using their **easting** and **northing** coordinates. 
+Finally, we map the London schools in 2D space using their **easting** and **northing** coordinates.
 
 Each point represents a school, and the colour shows its cluster. This is a simple scatter plot (not a full GIS map), but it still reveals spatial patterns. We will map:
 
-- Once for **K-means** clusters.  
-- Once for **hierarchical** clusters.  
+- Once for **K-means** clusters.
+- Once for **hierarchical** clusters.
 
 ### Map with K-means clusters
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 import geopandas as gpd
@@ -559,12 +970,77 @@ plt.tight_layout()
 # 1. Remove axis tick text (and ticks if you like)
 ax.set_xticks([])
 ax.set_yticks([])
-
 plt.show()
 
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+#| warning: false
+#| fig-width: 8
+#| fig-height: 8
+# --- read and prepare boundaries (do this once in the document) ---
+url_geojson <- "https://raw.githubusercontent.com/huanfachen/QM/refs/heads/main/sessions/L10_data/London_Boroughs.geojson"
+
+gdf_boroughs <- st_read(url_geojson, quiet = TRUE) |>
+  mutate(BOROUGH = str_replace_all(BOROUGH, "&", "and")) |>
+  # Reproject to British National Grid (EPSG:27700)
+  st_transform(27700)
+
+# Join with df_lad_county to get Inner / Outer London label
+gdf_london <- gdf_boroughs |>
+  inner_join(
+    df_lad_county |> select(LAD24NM, CTY24NM),
+    by = c("BOROUGH" = "LAD24NM")
+  )
+
+# Inner London boundary: union of the Inner London boroughs
+inner_london <- gdf_london |>
+  filter(CTY24NM == "Inner London") |>
+  st_union()
+
+# Outer London boundary: union of ALL boroughs gives the whole London footprint
+london_union <- st_union(gdf_london)
+
+# put both boundaries in one sf object so they share a legend
+london_boundaries <- st_sf(
+  boundary = c("Inner London", "Outer London"),
+  geometry = c(inner_london, london_union)
+)
+
+ggplot() +
+  # --- scatter of schools, coloured by K-means cluster ---
+  geom_point(
+    data = df_school_london,
+    aes(x = easting, y = northing, fill = factor(cluster_kmeans)),
+    shape = 21, colour = "black", stroke = 0.2, size = 2, alpha = 0.8
+  ) +
+  # --- Inner London (red) and Outer London (blue) boundaries, dashed ---
+  geom_sf(
+    data = london_boundaries,
+    aes(colour = boundary),
+    fill = NA, linetype = "dashed", linewidth = 0.8
+  ) +
+  scale_fill_viridis_d(name = "K-means cluster") +
+  scale_colour_manual(
+    values = c("Inner London" = "red", "Outer London" = "blue"),
+    name = NULL
+  ) +
+  labs(
+    title = sprintf("London schools mapped by K-means clusters (k=%d)", k_val),
+    x = "Easting", y = "Northing"
+  ) +
+  theme_minimal() +
+  # Remove axis tick text and grid lines
+  theme(axis.text = element_blank(), panel.grid = element_blank())
+```
+:::
+
 ### Map with hierarchical clusters
+
+::: {.multicode}
+#### ![](../images/python-logo-only.png){width="30"}
 
 ```{python}
 import matplotlib.lines as mlines
@@ -621,8 +1097,8 @@ outer_line = mlines.Line2D(
 )
 
 # combine legends
-handles_all = handles_clusters + [inner_line, outer_line]
-labels_all = labels_clusters + ["Inner London", "Outer London"]
+handles_all = handles_h + [inner_line, outer_line]
+labels_all = labels_h + ["Inner London", "Outer London"]
 
 plt.legend(handles_all, labels_all,
            title="Hier. cluster",
@@ -636,16 +1112,57 @@ plt.tight_layout()
 plt.show()
 ```
 
+#### ![](../images/Rlogo.png){width="41" height="30"}
+
+```{r}
+#| warning: false
+#| fig-width: 8
+#| fig-height: 8
+ggplot() +
+  # --- scatter of schools, coloured by hierarchical cluster ---
+  geom_point(
+    data = df_school_london,
+    aes(x = easting, y = northing, fill = factor(cluster_hier)),
+    shape = 21, colour = "black", stroke = 0.2, size = 2, alpha = 0.8
+  ) +
+  # --- Inner London (red) and Outer London (blue) boundaries, dashed ---
+  geom_sf(
+    data = london_boundaries,
+    aes(colour = boundary),
+    fill = NA, linetype = "dashed", linewidth = 0.8
+  ) +
+  scale_fill_viridis_d(name = "Hier. cluster") +
+  scale_colour_manual(
+    values = c("Inner London" = "red", "Outer London" = "blue"),
+    name = NULL
+  ) +
+  labs(
+    title = sprintf("London schools mapped by hierarchical clusters (n=%d)", n_clusters_hier),
+    x = "Easting", y = "Northing"
+  ) +
+  theme_minimal() +
+  # Remove axis tick text and grid lines
+  theme(axis.text = element_blank(), panel.grid = element_blank())
+```
+:::
+
 We've seen two maps of clusters of London schools, each with 5 clusters. Please note that the cluster numbering (0-5) is nominal rather than ordinal; it doesn't indicate an order. In addition, we can't compare Cluster 0 from Kmeans with Cluster 0 from hierarchical clustering.
 
-The Kmeans clustering map shows that most schools in Cluster 3 are in Inner London, while most of the schools in Cluster 0 or 4 are outsider Inner London. 
+The Kmeans clustering map shows that most schools in Cluster 3 are in Inner London, while most of the schools in Cluster 0 or 4 are outsider Inner London.
 
-In comparison, the hierarchical clustering map shows that Cluster 0 are mostly in Inner London. For further analysis, we can link the clustering with spatial or socio-economic variables to check why these clusters are concentrated in space. 
+In comparison, the hierarchical clustering map shows that Cluster 0 are mostly in Inner London. For further analysis, we can link the clustering with spatial or socio-economic variables to check why these clusters are concentrated in space.
+
+:::{.callout-note}
+
+The cluster numbers quoted above refer to the Python results. If you are working in R, your clusters will be numbered from 1 and may be in a different order, so look for the same patterns (e.g. one cluster concentrated in Inner London) rather than the same numbers.
+
+:::
 
 ## You're Done!
 
 In this practical, we've used clustering analysis to inspect the grouping of schools in London.
 
 If you have time, you can now:
+
 - Try different variable subsets or add in more variables on census and/or performance.
 - Add more interpretation about what each cluster represents in educational terms.

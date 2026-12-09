@@ -41,13 +41,25 @@ By the end of this lecture you should be able to:
 
 # Context & Motivation
 
+## Unsupervised learning 
+[Machine learning techniques that identify patterns in unlabeled datasets.]{style="color:#49a0c4"} 
+
+::: {.incremental}
+- Theres is no target variable (label) to predict
+- Want to discover hidden patterns or data groupings, without the need for human input
+:::
+
+. . .
+
+Principal component analysis (PCA) and Clustering are both types of unsupervised learning. 
+
 ## What is clustering
 
 - Type of analysis that divides data points into groups based on some similarity criteria
 - A *cluster* is a group of similar data points
 
 <div style="text-align:center;">
-  <img src="images/clustering_example.png" alt="clusering_illustration" style="max-width:80%;">
+  <img src="images/clustering_example.png" alt="clustering_illustration" style="max-width:80%;">
 </div>
 
 ## Motivation of clustering
@@ -58,12 +70,38 @@ By the end of this lecture you should be able to:
 - Assist visualisation
 
 ## Applications of clustering 
-
 1. **Recommendation algorithms** related films/tv shows are clustered together to identify new recommendations. 
 2. **Document analysis** after applying natural language processing (NLP) text documents are grouped according to shared patterns. 
 3. **City planning** shared characteristics of housing or buildings are identified to facilitate better city planning. 
  
 [Bhatia, P. (2026). Clustering. In Machine Learning with Python: Principles and Practical Techniques (pp. 611–698). Chapter, Cambridge: Cambridge University Press.]{style="font-size:0.6em; color:#555;"}
+
+## Examples of clustering - Spotify wrapped 
+
+:::: columns
+
+::: {.column width="33%"}
+
+<div style="text-align:center;">
+  <img src="images/spotify_wrapped_1.jpeg" alt=" " style="max-width:80%;">
+</div>
+:::
+
+::: {.column width="33%"}
+
+<div style="text-align:center;">
+  <img src="images/spotify_wrapped_2.jpeg" alt=" " style="max-width:80%;">
+</div>
+:::
+
+::: {.column width="33%"}
+
+<div style="text-align:center;">
+  <img src="images/spotify_wrapped_3.jpeg" alt=" " style="max-width:80%;">
+</div>
+:::
+
+::::
 
 ## Examples of clustering - Booth map
 
@@ -79,7 +117,7 @@ Charles Booth - philanthropist interested in helping London's poor. Maybe not th
 More recent criticism of the sepcific colour palette used - makes poverty look like a tumour or disease to be eradicated. 
 :::
 
-## Examples of clustering - London Output Area Classification
+## Examples of clustering - London Output Area Classification {.smaller}
 
 - Clustering OAs on 70+ socio-economic variables (non-spatial); 32000 OAs clustered into 8 groups
 - Clusters have obvious spatial patterns but aren’t spatially connected
@@ -251,27 +289,57 @@ These are the linkage criterion (distance between two clusters)
 
 ## Example of hierarchical clustering
 
-
+<div class="r-stack">
 
 <div style="text-align:center;">
-  <img src="images/hierarchical_illustration_step1.png" alt="roseplot" style="max-width:120%;">
+  <img src="images/hierarchical_illustration_step1.png" alt="Hierarchical clustering step 1" style="width:900px; height:480px; object-fit:contain; background:white;">
+</div>
+
+<div class="fragment fade-in" data-fragment-index="1" style="text-align:center;">
+  <img src="images/hierarchical_illustration_step2.png" alt="Hierarchical clustering step 2" style="width:900px; height:480px; object-fit:contain; background:white;">
+</div>
+
+<div class="fragment fade-in" data-fragment-index="2" style="text-align:center;">
+  <img src="images/hierarchical_illustration_step3.png" alt="Hierarchical clustering step 3" style="width:900px; height:480px; object-fit:contain; background:white;">
+</div>
+
+</div>
+
+
+
+# Interpreting clustering (clustering method-agnostic)
+
+## Cluster centroid as representative
+
+:::: columns
+
+::: {.column width="60%"}
+
+<div style="text-align:center;">
+  <img src="images/kmeans_cluster_centroid_roseplot.png" alt="roseplot" style="max-width:100%;">
   <div style="font-size:0.8em; color: #555; margin-top:4px;">
   </div>
 </div>
 
-## Example of hierarchical clustering (continued)
+:::
+
+::: {.column width="40%"}
+
+- schools dataset 
+- cluster centroid for each feature 
+- can identify dominant features of each cluster 
+- might assign more descriptive names to clusters 
+
+:::
+::::
+
+## Mapping
+
 
 <div style="text-align:center;">
-  <img src="images/hierarchical_illustration_step2.png" alt="roseplot" style="max-width:120%;">
+  <img src="images/kmeans_cluster_mapping.png" alt="Map of london schools coloured by cluster assignmnet" style="max-width:100%;">
   <div style="font-size:0.8em; color: #555; margin-top:4px;">
-  </div>
-</div>
-
-## Example of hierarchical clustering (continued)
-
-<div style="text-align:center;">
-  <img src="images/hierarchical_illustration_step3.png" alt="roseplot" style="max-width:120%;">
-  <div style="font-size:0.8em; color: #555; margin-top:4px;">
+    To check if schools belonging to a cluster are geographically clustered. 
   </div>
 </div>
 
@@ -304,43 +372,30 @@ From the [Planning London Datahub](https://www.london.gov.uk/programmes-strategi
   [**True**: outliers are the points left unassigned to any cluster (noise). Using hierarchical clustering you could read an outlier off of the dendogram, or use an alternative clustering algorithm such as DBSCAN which explicitly identifies outliers.]{style="color:#49a0c4"} 
 :::
 
-# Interpreting clustering (clustering method-agnostic)
+## Example of using clustering on a research question 
 
-## Cluster centroid as representative
+::: {.r-stack}
 
-:::: columns
+::: {.fragment .fade-out fragment-index=1 style="width:100%; margin:0; align-self:start;"}
+["Urban morphology clustering analysis to identify heat-prone neighbourhoods in cities"](https://www.sciencedirect.com/science/article/pii/S2210670724001884)
 
-::: {.column width="60%"}
+- **Research question:** Identify patterns of urban form and how these relate to overheating in Zurich. 
+- **Data:** 10 variables, for gridded map of Zurich  
+  - 9 variables relating to land cover and morphology 
+  - 1 variable of surface temperature
+- **Method:** applied k-means clustering to the 9 variables relating to land cover and morphology. 
 
-<div style="text-align:center;">
-  <img src="images/kmeans_cluster_centroid_roseplot.png" alt="roseplot" style="max-width:100%;">
+:::
+
+<div class="fragment fade-in" data-fragment-index="1" style="text-align:center;">
+  <img src="images/sutzl_fig4.png" alt="Clusters" style="max-width:40%">
   <div style="font-size:0.8em; color: #555; margin-top:4px;">
+    Source: Suetzl, B. S., Strebel, D. A., Rubin, A., Wen, J., & Carmeliet, J. (2024). Urban morphology clustering analysis to identify heat-prone neighbourhoods in cities. Sustainable Cities and Society, 107, 105360.
   </div>
 </div>
 
 :::
 
-::: {.column width="40%"}
-
-- schools dataset 
-- cluster centroid for each feature 
-- dominant features of each cluster 
-- might assign more descriptive names to clusters 
-
-:::
-::::
-
-
-
-## Mapping
-
-
-<div style="text-align:center;">
-  <img src="images/kmeans_cluster_mapping.png" alt="Map of london schools coloured by cluster assignmnet" style="max-width:100%;">
-  <div style="font-size:0.8em; color: #555; margin-top:4px;">
-    To check if schools belonging to a cluster are geographically clustered. 
-  </div>
-</div>
 
 # Summary 
 
@@ -350,6 +405,6 @@ From the [Planning London Datahub](https://www.london.gov.uk/programmes-strategi
 - K-Means and hierarchical clustering are two popular clustering techniques.
 - We can interpret clustering results via visualising the cluster centroids or mapping the clusters.
 
+
 ## Practical 
-- The practical will focus on clustering analysis of the school data.
-- Have your questions prepared! 
+The practical will focus on applying clustering, and interpreting the outputs. 

@@ -2,7 +2,7 @@
 title: "Dimensionality Reduction"
 author: 
   - name: "Bea Taylor"
-email: "bea.taylor@ucl.ac.uk"
+email: "beatrice.taylor@ucl.ac.uk"
 date-as-string: "8th December 2026"
 from: markdown+emoji
 other: "CASA0007 Quantitative Methods"
@@ -13,8 +13,8 @@ format:
     transition: none
     slide-number: TRUE
     preview-links: auto
-    theme: ../../css/casa-slides.scss
-    chalkboard: true
+    # theme: casa-slides
+    # chalkboard: true
 ---
 
 ## Last week
