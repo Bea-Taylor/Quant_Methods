@@ -65,7 +65,7 @@ By the end of this lecture you should be able to:
 :::
 
 ## Unsupervised learning
-[Machine learning techniques that identify patterns in unlabeled datasets.]{style="color:#49a0c4"} 
+[Machine learning techniques that identify patterns in unlabelled datasets.]{style="color:#49a0c4"} 
 
 ::: {.incremental}
 - Theres is no target variable (label) to predict
@@ -83,7 +83,7 @@ Principal component analysis (PCA) and Clustering are both types of unsupervised
 [Dimensionality refers to the number of features or variables in a dataset.]{style="color:#49a0c4"} 
 
 ::: {.incremental}
-- A tabular data of *M rows, N numerical columns* has a dimensionality of **N** (not *M*)
+- A tabular dataset of *M rows, N numerical columns* has a dimensionality of **N** (not *M*)
 - Note: A column representing seasons in a year has a dimensionality of **4** (if using one-hot encoding), or **3** (if using one-hot encoding and K-1 dummy variables), rather than **1**
 :::
 
@@ -96,7 +96,7 @@ Principal component analysis (PCA) and Clustering are both types of unsupervised
 <div style="text-align:center;">
   <img 
     src="https://www.photofacts.nl/fotografie/foto/nh/nando_eosr6mk2.jpg" 
-    alt="Canon EOR R8" 
+    alt="Canon EOS R8" 
     style="width:450px">
   <div style="font-size:0.8em; color: #555; margin-top:4px;">
     Image credit: www.photofacts.nl
@@ -107,9 +107,9 @@ Principal component analysis (PCA) and Clustering are both types of unsupervised
 
 ::: {.column width="50%"}
 
-Canon EOR R8 has a maximum resolution of 6000 * 4000 pixels for JPEG/HEIF, where every pixel corresponds to three colour channels (RGB). 
+Canon EOS R8 has a maximum resolution of 6000 * 4000 pixels for JPEG/HEIF, where every pixel corresponds to three colour channels (RGB). 
 
-What is the dimensionality of an image from EOR R8?
+What is the dimensionality of an image from EOS R8?
 
 - **A.** 6000 * 4000
 - **B.** 6000 * 4000 * 3
@@ -121,7 +121,7 @@ What is the dimensionality of an image from EOR R8?
 ::::
 
 :::{.notes}
-In this case, the image has 6000 * 4000 pixels, and each pixel has 3 color channels (RGB). Therefore, the dimensionality is 6000 * 4000 * 3.
+In this case, the image has 6000 * 4000 pixels, and each pixel has 3 colour channels (RGB). Therefore, the dimensionality is 6000 * 4000 * 3.
 :::
 
 ## Quiz {.smaller}
@@ -349,11 +349,11 @@ ux = np.array([1.0, 0.0])
 # x2 axis: direction (0, 1)
 uy = np.array([0.0, 1.0])
 
-# line y = 2x + 0.1: direction (1, 2), normalized
+# line y = 2x + 0.1: direction (1, 2), normalised
 u_line = np.array([1.0, 2.0])
 u_line = u_line / np.linalg.norm(u_line)
 
-# line y = x: direction (1, 1), normalized
+# line y = x: direction (1, 1), normalised
 u_diag = np.array([1.0, 1.0])
 u_diag = u_diag / np.linalg.norm(u_diag)
 
@@ -860,7 +860,7 @@ plt.show()
 ::: {.incremental}
 - **Rule 1** "5-10 times as many subjects as variables"
   - e.g. with 10 variables, we need at least 50 or 100 data points
-- **Rule 2**: with several hundred observations, PCA are probably reliable.
+- **Rule 2**: with several hundred observations, PCA is probably reliable.
 :::
 
 . . .
@@ -890,7 +890,7 @@ Example of PCA on the [MNIST](https://www.kaggle.com/datasets/hojjatk/mnist-data
 
 - well known ML dataset 
 - 60,000 examples of handwritten digits 0~9.
-- Each digit is an 28*28 image or 784 pixels (dimensions)
+- Each digit is a 28*28 image or 784 pixels (dimensions)
 :::
 
 <div class="fragment fade-in" data-fragment-index="1" style="text-align:center;">
@@ -927,7 +927,7 @@ Example of PCA on the [MNIST](https://www.kaggle.com/datasets/hojjatk/mnist-data
 :::
 
 
-## Using PCA is practise 
+## Using PCA in practice 
 
 - large number of variables which you want to reduce 
 - want to understand how the variables relate to each other
