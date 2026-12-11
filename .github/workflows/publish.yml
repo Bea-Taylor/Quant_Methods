@@ -76,6 +76,12 @@ jobs:
         run: |
           Rscript -e 'install.packages("magick")'
           Rscript -e 'install.packages(c("eurostat", "downlit", "xml2", "giscoR", "ggimage", "see", "huxtable"))'
+          # `see` needs a recent ggplot2, so the line above upgrades ggplot2
+          # past the version in renv.lock. ggplot2 >= 4.0.5 needs S7 >= 1.0
+          # but doesn't say so, and with renv.lock's S7 0.2.0 every plot with
+          # a colour bar fails ("no applicable method for `@` applied to an
+          # object of class NULL"). Upgrade S7 to match.
+          Rscript -e 'install.packages("S7")'
 
       - name: Set up Python
         uses: actions/setup-python@v5

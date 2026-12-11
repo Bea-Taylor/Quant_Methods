@@ -66,11 +66,16 @@ RUN Rscript -e 'install.packages("renv", repos = "https://cloud.r-project.org");
 # into that same default library. The path goes via a file rather than
 # $(...): renv writes some of its startup notices to stdout, so command
 # substitution captures those too.
+#
+# `see` upgrades ggplot2 past the renv.lock version, and ggplot2 >= 4.0.5
+# needs S7 >= 1.0 without declaring it, so S7 is upgraded afterwards too -
+# see the matching step in .github/workflows/publish.yml.
 COPY packages/casaviz.zip casaviz.zip
 RUN Rscript -e 'writeLines(.libPaths()[1], "r-lib-path")' \
     && unzip -q casaviz.zip -d casaviz \
     && R CMD INSTALL -l "$(cat r-lib-path)" casaviz \
     && Rscript -e 'install.packages(c("magick", "eurostat", "downlit", "xml2", "giscoR", "ggimage", "see", "huxtable"), repos = "https://cloud.r-project.org")' \
+    && Rscript -e 'install.packages("S7", repos = "https://cloud.r-project.org")' \
     && rm -rf casaviz casaviz.zip r-lib-path
 
 WORKDIR /project
